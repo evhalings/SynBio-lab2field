@@ -9,7 +9,7 @@ import yaml                          # parses front matter and home.yml
 from jinja2 import Environment, FileSystemLoader  # fills HTML templates with data
 
 from themes import load_themes       # our own files: colors and fonts,
-from water import bubbles, wave      # wavy edges and bubbles,
+from water import droplets, wave     # wavy edges and droplets,
 from webgraph import load_web        # and the layout of the interactive web
 
 ROOT = Path(__file__).parent
@@ -18,6 +18,7 @@ PAGES = ROOT / "content" / "pages"          # researchers, practitioners, about
 HOME = ROOT / "content" / "home.yml"        # landing-page wording
 SITE = ROOT / "content" / "site.yml"        # site name and menu, used everywhere
 WEB = ROOT / "content" / "web.yml"          # circles and lines of the web
+CONNECT = ROOT / "content" / "connect.yml"  # choices on the interest form
 THEMES = ROOT / "content" / "themes.yml"    # color palettes and font sets
 OUT = ROOT / "docs"                         # GitHub Pages will serve this folder
 
@@ -100,7 +101,7 @@ def main() -> None:
         site=site, base_url=base, themes=themes,
         version=static_version(themes["css"]),
         waves={"back": wave(crests=3, height=34, phase=1), "front": wave(crests=4, height=28, phase=0)},
-        make_bubbles=bubbles,           # templates choose how many they want
+        make_droplets=droplets,         # templates choose how many they want
     )
 
     # Load case studies and put them in the order set by `order:` in each
@@ -139,7 +140,8 @@ def main() -> None:
                pairs=base_pairs(home["strands"]["sequence"]))
 
     # The interest form, with the same web underneath it
-    write_page(env, "connect.html", OUT / "connect.html", web=web)
+    write_page(env, "connect.html", OUT / "connect.html",
+               web=web, form=load_yaml(CONNECT))
 
     # Case-study index at /case-studies/index.html
     write_page(env, "case_index.html", OUT / "case-studies" / "index.html",

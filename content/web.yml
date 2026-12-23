@@ -44,7 +44,7 @@ nodes:
   - {id: ewb, kind: partner, label: Engineers Without Borders, text: "Its water infrastructure projects in Central America are the experience behind this guide."}
 
   - {id: water, kind: need, label: Safe drinking water, icon: hub-droplet.svg, text: "Detecting contaminants like fluoride in drinking water, without a lab."}
-  - {id: virus, kind: need, label: Viral outbreaks, icon: hub-pathogen.svg, text: "Testing patients where PCR machines and supplies are hard to get."}
+  - {id: virus, kind: need, label: Viral outbreaks, icon: hub-virus.svg, text: "Testing patients where PCR machines and supplies are hard to get."}
   - {id: malaria, kind: need, label: Malaria, icon: hub-mosquito.svg, text: "Reducing how often mosquitoes pass on malaria parasites."}
   - {id: aflatoxin, kind: need, label: Food safety, icon: hub-seedling.svg, text: "Aflatoxin, a mold toxin, is widespread in crops across sub-Saharan Africa. Quick strip tests exist, but few suit small farms."}
   - {id: sanitation, kind: need, label: Sanitation, icon: hub-soap.svg, text: "Knowing whether a latrine still performs after it has been built."}

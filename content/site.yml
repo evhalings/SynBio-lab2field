@@ -16,8 +16,8 @@ description: >-
 # switcher: true adds the "Try a look" panel for comparing them on the page.
 # Set it to false before publishing: visitors then get only the chosen look.
 look:
-  palette: shoreline
-  fonts: clear
+  palette: lagoon
+  fonts: sharpened
   switcher: true
 
 # Main menu, in order. href is relative; the template adds base_url.

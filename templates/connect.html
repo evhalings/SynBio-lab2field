@@ -16,6 +16,28 @@
 
 {% block main_class %}{% endblock %}
 
+{# One group of choices, ending in "Other".
+   nodes:  circles already on the web. Their value is the circle's id
+   extras: more options from content/connect.yml. Their value is the text itself
+   The text box under "Other" stays hidden (style.css) until Other is ticked. #}
+{% macro choices(legend, name, nodes, extras, question) %}
+<fieldset>
+  <legend>{{ legend }}</legend>
+  <div class="choices">
+    {% for n in nodes %}
+    <label class="choice"><input type="checkbox" name="interest" value="{{ n.id }}"><span>{{ n.label }}</span></label>
+    {% endfor %}
+    {% for text in extras %}
+    <label class="choice"><input type="checkbox" name="{{ name }}" value="{{ text }}"><span>{{ text }}</span></label>
+    {% endfor %}
+    <label class="choice"><input type="checkbox" data-other="{{ name }}"><span>Other</span></label>
+  </div>
+  <label class="field other-text">{{ question }}
+    <input type="text" name="{{ name }}-other" maxlength="120" placeholder="Separate several with commas">
+  </label>
+</fieldset>
+{% endmacro %}
+
 {% block content %}
 <!-- The form has no `action`, because there is nowhere to send it yet. web.js
      catches the submit and draws the answers on the web below, in this browser
@@ -24,34 +46,24 @@
   <p class="form-note">This is a preview. Nothing you enter here is saved or sent, and it disappears when you leave the page.</p>
 
   <div class="form-about">
-    <fieldset>
-      <legend>I am a</legend>
-      <div class="choices">
-        <label class="choice"><input type="radio" name="role" value="Synthetic biologist" checked><span>Synthetic biologist</span></label>
-        <label class="choice"><input type="radio" name="role" value="Global development practitioner"><span>Global development practitioner</span></label>
-      </div>
-    </fieldset>
+    {{ choices("I am a", "role", [], form.roles, "Tell us what you do") }}
     <label class="field">Name or organization
       <input type="text" name="who" maxlength="40" autocomplete="organization">
+    </label>
+    <label class="field">Where do you work?
+      <input type="text" name="place" maxlength="80" placeholder="City, country or region">
     </label>
     <label class="field">What are you working on?
       <textarea name="work" rows="4" maxlength="300"></textarea>
     </label>
+    {{ choices("I'm looking for", "looking", [], form.looking_for, "What would help?") }}
   </div>
 
   <div class="form-interests">
-    {# One group of choices for technologies, one for needs, straight from
-       web.yml, so new nodes appear in the form automatically. #}
-    {% for kind, legend in [("tech", "Technologies I use or want to use"), ("need", "Needs I work on")] %}
-    <fieldset>
-      <legend>{{ legend }}</legend>
-      <div class="choices">
-        {% for n in web.nodes if n.kind == kind %}
-        <label class="choice"><input type="checkbox" name="interest" value="{{ n.id }}"><span>{{ n.label }}</span></label>
-        {% endfor %}
-      </div>
-    </fieldset>
-    {% endfor %}
+    {# Circles that are already on the web come first, straight from web.yml, so
+       new ones appear here automatically. #}
+    {{ choices("Technologies I use or want to use", "tech", web.nodes | selectattr("kind", "equalto", "tech"), form.tech, "Which technology?") }}
+    {{ choices("Needs I work on", "need", web.nodes | selectattr("kind", "equalto", "need"), form.need, "Which need?") }}
     <p class="form-error" role="alert" data-error></p>
     <button class="button button--dark" type="submit">Show me on the web</button>
   </div>
@@ -59,7 +71,7 @@
 
 <section class="band" id="web">
   {{ water.top("band") }}
-  {{ water.bubbles(make_bubbles(16, seed=3)) }}
+  {{ water.droplets(make_droplets(16, seed=3)) }}
   <div class="wide">
     {% include "_web.html" %}
   </div>

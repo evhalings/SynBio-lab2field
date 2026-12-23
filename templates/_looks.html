@@ -11,7 +11,7 @@
         <input type="radio" name="palette" value="{{ p.id }}"{% if p.id == site.look.palette %} checked{% endif %}>
         <b>{{ p.name }}</b>
         <span class="swatches">
-          {% for job in ["page", "soft", "brown", "tint", "sky", "river", "blue", "deep", "green", "lime"] %}<i style="background: {{ p.colors[job] }}"></i>{% endfor %}
+          {% for job in ["deep", "sky", "sky_low", "river", "tint", "page", "soft", "lime", "green", "sun"] %}<i style="background: {{ p.colors[job] }}"></i>{% endfor %}
         </span>
         <small>{{ p.note }}</small>
       </label>
@@ -22,7 +22,7 @@
       {% for f in themes.fonts %}
       <label>
         <input type="radio" name="fonts" value="{{ f.id }}"{% if f.id == site.look.fonts %} checked{% endif %}>
-        <b style="font: {{ f.weight }} 1.35rem '{{ f.display }}'; text-transform: {{ f.case }}">{{ f.name }}</b>
+        <b style="font: {{ f.weight }} 1.35rem '{{ f.display }}'; text-transform: {{ f.case }}; font-stretch: {{ f.width or 100 }}%">{{ f.name }}</b>
         <small style="font-family: '{{ f.body }}'">{{ f.note }}</small>
       </label>
       {% endfor %}

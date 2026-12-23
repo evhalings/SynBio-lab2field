@@ -54,7 +54,7 @@ Include social scientists in design. Explicitly consider how your design would c
     <img class="hub-icon" style="left:88.3%;top:50%"   src="{{ base_url }}/static/img/hub-readout.svg" alt="">
     <img class="hub-icon" style="left:30.8%;top:83.2%" src="{{ base_url }}/static/img/hub-mosquito.svg" alt="">
     <img class="hub-icon" style="left:69.2%;top:83.2%" src="{{ base_url }}/static/img/hub-pipette.svg" alt="">
-    <img class="hub-icon hub-icon--center" style="left:50%;top:50%" src="{{ base_url }}/static/img/hub-pathogen.svg" alt="">
+    <img class="hub-icon hub-icon--center" style="left:50%;top:50%" src="{{ base_url }}/static/img/hub-csb.svg" alt="">
   </div>
 </figure>
 

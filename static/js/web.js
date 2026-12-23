@@ -78,6 +78,7 @@ function select(id) {
   }
 
   const parts = [make("p", node.kind_label, "kicker"), make("h3", node.label), make("p", node.text)];
+  for (const fact of node.facts || []) parts.push(make("p", fact));     // only the visitor has these
   if (node.slug) {
     const a = make("a", "Read the case study", "button button--lime");
     a.href = `${siteRoot}case-studies/${node.slug}.html`;
@@ -132,14 +133,12 @@ new IntersectionObserver((entries, observer) => {
 // ---- The form on connect.html: put the visitor on the web ------------------
 const form = document.querySelector("[data-join]");
 
-function freeSpot(drawing, interests) {
-  // Aim for the average position of the chosen interests, then test a grid of
-  // points and take the closest one that is clear of every other circle.
-  const spots = Object.entries(drawing.spots).filter(([id]) => id !== "you");
-  const chosen = interests.map((id) => drawing.spots[id]);
-  const goalX = chosen.reduce((sum, s) => sum + s[0], 0) / chosen.length;
-  const goalY = chosen.reduce((sum, s) => sum + s[1], 0) / chosen.length;
-  let best = null, bestScore = Infinity;
+function freeSpot(drawing, goal, wanted) {
+  // Test a grid of points and take the one closest to `goal` that is clear of
+  // every circle already there. `wanted` is how much space we would like around
+  // it. Also returns how much room that point really has.
+  const spots = Object.entries(drawing.spots);
+  let best = null, bestScore = Infinity, bestRoom = 0;
   for (let x = 45; x < drawing.width - 45; x += 10) {
     for (let y = 35; y < drawing.height - 60; y += 10) {
       const room = Math.min(...spots.map(([id, s]) => {
@@ -147,11 +146,17 @@ function freeSpot(drawing, interests) {
         return Math.hypot((x - s[0]) * 0.8, y + 10 - labelMiddle) - web.nodes[id].radius;
       }));
       // Being cramped costs far more than being a bit further away
-      const score = Math.hypot(x - goalX, y - goalY) + Math.max(0, 48 - room) * 30;
-      if (score < bestScore) { bestScore = score; best = [x, y]; }
+      const score = Math.hypot(x - goal[0], y - goal[1]) + Math.max(0, wanted - room) * 30;
+      if (score < bestScore) { bestScore = score; best = [x, y]; bestRoom = room; }
     }
   }
-  return best;
+  return { spot: best, room: bestRoom };
+}
+
+function middle(points) {
+  // The average position of a list of [x, y] points
+  const sum = (axis) => points.reduce((total, p) => total + p[axis], 0);
+  return [sum(0) / points.length, sum(1) / points.length];
 }
 
 function svg(tag, attributes) {
@@ -161,23 +166,99 @@ function svg(tag, attributes) {
   return el;
 }
 
+function wrap(text) {
+  // Split a label into at most two lines of about 15 letters, as webgraph.py does
+  const lines = [""];
+  for (const word of text.split(" ")) {
+    const longer = `${lines.at(-1)} ${word}`.trim();
+    if (longer.length <= 15 || !lines.at(-1)) lines[lines.length - 1] = longer;
+    else lines.push(word);
+  }
+  const short = lines.slice(0, 2).map((l) => (l.length > 18 ? l.slice(0, 17) + "…" : l));
+  if (lines.length > 2) short[1] += "…";
+  return short;
+}
+
+function addCircle(picture, id, [x, y]) {
+  const node = web.nodes[id];
+  const group = svg("g", { class: `node node--${node.kind} is-new`, "data-node": id, "data-added": "",
+                           transform: `translate(${x} ${y})`, tabindex: 0, role: "button",
+                           "aria-label": `${node.label}, ${node.kind_label}` });
+  const label = svg("text", { y: node.radius + 18 });
+  wrap(node.label).forEach((line, i) => {
+    const part = svg("tspan", { x: 0, dy: i ? 16 : 0 });
+    part.textContent = line;
+    label.append(part);
+  });
+  group.append(svg("circle", { class: "disc", r: node.radius }), label);
+  picture.append(group);
+}
+
+function chosen(answers, name) {
+  // The ticked options of one group, plus whatever was typed under "Other"
+  const other = form.querySelector(`[data-other="${name}"]`).checked ? answers.get(`${name}-other`) : "";
+  const typed = other.split(",").map((s) => s.trim()).filter((s) => s)
+                     .map((s) => s[0].toUpperCase() + s.slice(1));
+  return [...answers.getAll(name), ...typed];
+}
+
+function removeVisitor() {
+  // Undo the last time the form was used: circles, lines, positions and data
+  for (const el of box.querySelectorAll("[data-added]")) el.remove();
+  web.links = web.links.filter((l) => l.a !== "you");
+  for (const id of Object.keys(web.nodes)) {
+    if (id !== "you" && !id.startsWith("new-")) continue;
+    delete web.nodes[id];
+    for (const drawing of Object.values(web.drawings)) delete drawing.spots[id];
+  }
+}
+
 function joinWeb(event) {
   event.preventDefault();                    // do not reload the page
   const answers = new FormData(form);
-  const interests = answers.getAll("interest");
   const error = form.querySelector("[data-error]");
-  error.textContent = interests.length ? "" : "Choose at least one technology or need to appear on the web.";
-  if (!interests.length) return;
+  error.textContent = "";
 
-  // Remove the previous "you", if the form was used before
-  for (const el of box.querySelectorAll('[data-node="you"], [data-a="you"]')) el.remove();
-  web.links = web.links.filter((l) => l.a !== "you");
+  // "Other" is ticked but its box is empty: point at the box
+  for (const tick of form.querySelectorAll("[data-other]:checked")) {
+    const input = form.querySelector(`[name="${tick.dataset.other}-other"]`);
+    if (!input.value.trim()) {
+      error.textContent = "You chose Other. Tell us what it is, or untick it.";
+      input.focus();
+      return;
+    }
+  }
+
+  removeVisitor();
+  // Topics are either circles we already have (by id) or new ones (by name)
+  const interests = new Set(answers.getAll("interest"));
+  const known = Object.entries(web.nodes);
+  let count = 0;
+  for (const [kind, kindLabel] of [["tech", "Technology, new to the web"], ["need", "Need, new to the web"]]) {
+    for (const label of chosen(answers, kind)) {
+      // Someone may type the name of a circle that exists: use that one
+      const match = known.find(([, n]) => n.label.toLowerCase() === label.toLowerCase());
+      if (match) { interests.add(match[0]); continue; }
+      const id = `new-${count++}`;
+      web.nodes[id] = { kind, kind_label: kindLabel, label, radius: 17,
+                        text: "Not on the web yet. You brought it here." };
+      interests.add(id);
+    }
+  }
+  if (!interests.size) {
+    error.textContent = "Choose or type at least one technology or need to appear on the web.";
+    return;
+  }
 
   // Add the visitor to the same data that select() reads
-  const name = answers.get("who").trim() || "You";
+  const place = answers.get("place").trim();
+  const looking = chosen(answers, "looking");
   web.nodes.you = {
-    kind: "you", kind_label: answers.get("role"), label: name, radius: 24,
-    text: answers.get("work").trim() || nearestCases(interests),
+    kind: "you", radius: 24,
+    kind_label: chosen(answers, "role").join(", ") || "You",
+    label: answers.get("who").trim() || "You",
+    text: answers.get("work").trim() || nearestCases([...interests]),
+    facts: [place && `Based in: ${place}`, looking.length && `Looking for: ${looking.join(", ")}`].filter((f) => f),
   };
   for (const id of interests) {
     web.links.push({ a: "you", b: id, gap: false, note: web.nodes[id].text });
@@ -185,19 +266,31 @@ function joinWeb(event) {
 
   for (const [drawingName, drawing] of Object.entries(web.drawings)) {
     const picture = box.querySelector(`[data-drawing="${drawingName}"]`);
-    const [x, y] = freeSpot(drawing, interests);
-    drawing.spots.you = [x, y];
+    // The visitor goes near the circles they chose, or in the middle if every
+    // topic is new
+    const near = [...interests].filter((id) => drawing.spots[id]).map((id) => drawing.spots[id]);
+    const goal = near.length ? middle(near) : [drawing.width / 2, drawing.height / 2];
+    drawing.spots.you = freeSpot(drawing, goal, 48).spot;
+    const you = drawing.spots.you;
+
+    // New topics go level with the visitor, among others of their kind
     for (const id of interests) {
+      if (!id.startsWith("new-")) continue;
+      const alike = known.filter(([, n]) => n.kind === web.nodes[id].kind).map(([key]) => drawing.spots[key]);
+      const [x, y] = middle(alike);
+      const { spot, room } = freeSpot(drawing, drawing.flow === "x" ? [x, you[1]] : [you[0], y], 66);
+      // A full picture has no space left. The topic still appears in the panel.
+      if (room > 38) drawing.spots[id] = spot;
+    }
+    for (const id of interests) {
+      if (!drawing.spots[id]) continue;
       const [x2, y2] = drawing.spots[id];
       picture.querySelector(".web-links").append(
-        svg("path", { d: `M${x} ${y} L${x2} ${y2}`, class: "is-built", pathLength: 1, "data-a": "you", "data-b": id }));
+        svg("path", { d: `M${you[0]} ${you[1]} L${x2} ${y2}`, class: "is-built", pathLength: 1,
+                      "data-a": "you", "data-b": id, "data-added": "" }));
+      if (id.startsWith("new-")) addCircle(picture, id, [x2, y2]);
     }
-    const group = svg("g", { class: "node node--you", "data-node": "you", transform: `translate(${x} ${y})`,
-                             tabindex: 0, role: "button", "aria-label": `${name}, you` });
-    const label = svg("text", { y: 42 });
-    label.textContent = name.length > 20 ? name.slice(0, 19) + "…" : name;
-    group.append(svg("circle", { class: "disc", r: 24 }), label);
-    picture.append(group);
+    addCircle(picture, "you", you);
   }
 
   select("you");

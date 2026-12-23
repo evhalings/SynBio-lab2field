@@ -19,8 +19,15 @@
 </svg>
 {% endmacro %}
 
-{% macro bubbles(items) %}
-<div class="bubbles" aria-hidden="true">
-  {% for b in items %}<i style="left: {{ b.x }}%; top: {{ b.y }}%; width: {{ b.size }}px; --rise: {{ b.rise }}px"></i>{% endfor %}
+{# Drops of water. Each is the same drawing: a teardrop, and a curved highlight
+   on its lower left. `items` comes from droplets() in water.py. #}
+{% macro droplets(items) %}
+<div class="droplets" aria-hidden="true">
+  {% for d in items %}
+  <svg viewBox="0 0 20 28" style="left: {{ d.x }}%; top: {{ d.y }}%; width: {{ d.size }}px; --fall: {{ d.fall }}px">
+    <path d="M10 1.5C13.5 7.5 18.5 12.5 18.5 18a8.5 8.5 0 0 1-17 0C1.5 12.5 6.5 7.5 10 1.5Z"/>
+    <path class="shine" d="M5 18a5 5 0 0 0 4 5"/>
+  </svg>
+  {% endfor %}
 </div>
 {% endmacro %}

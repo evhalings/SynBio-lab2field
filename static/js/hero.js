@@ -26,7 +26,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // The plate is 12 columns by 8 rows, like a real one. The field is bigger, so
 // columns run from -13 to 24 and rows from -3 to 9; the extras fade in.
 const COLS = 12, ROWS = 8;
-const WELL_COLORS = ["lime", "green", "blue", "river"];   // names from themes.yml
+const WELL_COLORS = ["lime", "green", "page", "river"];   // names from themes.yml
 
 let width, height;        // size of the canvas in CSS pixels
 let progress = 0;         // 0 = lab, 1 = field
@@ -313,6 +313,7 @@ function frame(time) {
   else progress += Math.sign(target - progress) * step;
   wind *= 0.992;
   if (document.activeElement !== slider) slider.value = progress * 100;
+  hero.style.setProperty("--progress", smooth(progress));   // style.css widens the name with it
   draw(time);
   // Book another frame only while something is still changing. Once it is
   // still, the animation costs nothing.
@@ -376,6 +377,7 @@ hero.addEventListener("pointerdown", (event) => {
   wake();
 });
 document.addEventListener("lookchange", () => { readColors(); draw(performance.now()); });
+hero.style.setProperty("--progress", calm ? 1 : 0);
 readColors();
 resize();
 new ResizeObserver(resize).observe(hero);

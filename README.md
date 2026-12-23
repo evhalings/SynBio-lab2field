@@ -26,6 +26,7 @@ python build.py --base-url /SynBio-lab2field
 | The project's name, tagline or menu | `content/site.yml` |
 | Homepage wording | `content/home.yml` |
 | The interactive web: circles and lines | `content/web.yml` |
+| The choices on the "Join the web" form | `content/connect.yml` |
 | A case study | `content/case-studies/*.md` |
 | The other pages | `content/pages/*.md` |
 | Which color palette and fonts to use | `look:` in `content/site.yml` |
@@ -39,7 +40,8 @@ python build.py --base-url /SynBio-lab2field
 | `build.py` | Reads `content/`, fills `templates/`, writes `docs/` |
 | `webgraph.py` | Works out where every circle and line of the web goes |
 | `themes.py` | Turns `content/themes.yml` into CSS and checks that text is readable |
-| `water.py` | Works out the wavy edges and bubbles |
+| `water.py` | Works out the wavy edges and droplets |
+| `make_capsid.py` | Draws the virus icon from the geometry of an icosahedron (run by hand) |
 | `static/js/hero.js` | Homepage animation: lab plate to water to field |
 | `static/js/looks.js` | The "Try a look" panel, only while `switcher: true` |
 | `static/js/web.js` | Clicks on the web, and the preview form |

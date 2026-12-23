@@ -1,8 +1,8 @@
 """Turn content/themes.yml into CSS, and check that every palette is readable.
 
 HOW THE COLORS REACH THE PAGE
-  1. themes.yml says  shoreline -> link: "#22669B"
-  2. css_for() writes  :root { --link: #22669B; ... }
+  1. themes.yml says  lagoon -> link: "#0C6A74"
+  2. css_for() writes  :root { --link: #0C6A74; ... }
   3. style.css says    a { color: var(--link); }
 So the stylesheet never mentions an actual color, and swapping the palette
 swaps every color at once.
@@ -24,7 +24,7 @@ PAIRS = [
     ("heading", "page", 4.5), ("heading", "soft", 4.5), ("heading", "tint", 4.5),
     ("link", "page", 4.5), ("link", "soft", 4.5), ("link", "tint", 4.5),
     ("number", "page", 3), ("number", "soft", 3), ("number", "tint", 3),
-    ("lime_text", "lime", 4.5),
+    ("lime_text", "lime", 4.5), ("lime_text", "river", 3),      # buttons, and as they fill on hover
     ("sky_text", "sky", 4.5), ("sky_accent", "sky", 3),
     ("band_text", "band", 4.5), ("band_accent", "band", 4.5),
     ("panel_text", "panel", 4.5), ("panel_accent", "panel", 4.5),
@@ -36,7 +36,7 @@ def luminance(color: str) -> float:
     """How bright a color looks, from 0 (black) to 1 (white). WCAG formula."""
     total = 0
     for start, weight in ((1, 0.2126), (3, 0.7152), (5, 0.0722)):
-        # "#22669B"[1:3] is "22", a base-16 number from 0 to 255
+        # "#0C6A74"[1:3] is "0C", a base-16 number from 0 to 255
         c = int(color[start:start + 2], 16) / 255
         # Screens do not add light evenly; this undoes that
         c = c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
@@ -63,16 +63,27 @@ def check(palettes: list[dict]) -> None:
 
 
 def palette_rules(palette: dict) -> str:
-    """{"band_text": "#1D3F5E"} -> "--band-text: #1D3F5E;" for each color."""
+    """{"band_text": "#F3FBF1"} -> "--band-text: #F3FBF1;" for each color."""
     return " ".join(f"--{job.replace('_', '-')}: {color};"
                     for job, color in palette["colors"].items())
 
 
 def font_rules(fonts: dict) -> str:
-    """The CSS variables for one font set, with a fallback font after each."""
+    """The CSS variables for one font set, with a fallback font after each.
+
+    fonts.get("title", x) means "the title setting, or x if there is none", so
+    themes.yml only has to list what is unusual about a font set.
+    """
+    width = fonts.get("width", 100)
+    lab, field = fonts.get("title_width", [width, width])
     return (f"--display: '{fonts['display']}', system-ui, sans-serif; "
             f"--body: '{fonts['body']}', system-ui, sans-serif; "
             f"--script: '{fonts.get('script', fonts['display'])}', system-ui, sans-serif; "
+            f"--script-weight: {fonts.get('script_weight', 400)}; "
+            f"--script-case: {'none' if 'script' in fonts else fonts['case']}; "
+            f"--title: '{fonts.get('title', fonts['display'])}', system-ui, sans-serif; "
+            f"--title-scale: {fonts.get('title_scale', fonts['scale'])}; "
+            f"--title-lab: {lab}; --title-field: {field}; --display-width: {width}%; "
             f"--display-weight: {fonts['weight']}; --display-case: {fonts['case']}; "
             f"--display-scale: {fonts['scale']}; --leading: {fonts['leading']};")
 
