@@ -5,6 +5,8 @@ title: Paper Diagnostics for Viral Disease
 summary: A portable viral test used live during the 2015–16 outbreak in Recife, Brazil.
 meta: "Pardee / Collins Labs · Clinical trial: Recife, Brazil"
 lede: A portable test for viral outbreaks — originally developed for Zika — giving lab-grade accuracy without a PCR machine or a cold supply chain.
+image: photo-paper-diagnostic.webp
+image_alt: A paper-based diagnostic test strip held in a hand
 icon: icon-readout.svg
 well: sand
 stat: 98.5%

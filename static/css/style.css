@@ -27,6 +27,7 @@
 
 body {
   margin: 0;
+  overflow-x: clip;             /* sliding strands never cause sideways scroll */
   background: var(--paper);
   color: var(--ink);
   font-family: var(--body);
@@ -101,53 +102,111 @@ h3 { font-size: 1.3rem; }
 }
 
 /* =====================================================================
-   4. HEADER AND FOOTER
+   4. HEADER, FOOTER, BUTTONS
    ===================================================================== */
-/* The header's .container becomes a flex row: title left, nav right.
-   flex-wrap lets the nav drop under the title on narrow phones. */
-.site-header { padding: 1.25rem 0; }
-.site-header .container {
+/* Wider column for the header, footer and homepage bands */
+.wide {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+.site-header {
+  position: sticky; top: 0;     /* stays in view while the page scrolls */
+  z-index: 20;
+  background: var(--deep-teal);
+  padding: 0.75rem 0;
+}
+/* Title left, menu right. flex-wrap lets the menu drop below on phones. */
+.header-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 2rem;
+  gap: 0.5rem 2rem;
 }
 .site-title {
   font-family: var(--display);
   font-weight: 800;
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--deep-teal);
+  letter-spacing: 0.04em;
+  color: var(--paper);
   text-decoration: none;
 }
+.site-title:hover { color: var(--lime); }
 
 .nav-list {
   list-style: none;       /* remove bullets */
   margin: 0; padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  align-items: center;
+  gap: 0.25rem 1.6rem;
 }
-.nav-list a {
+.nav-list a:not(.button) {
+  display: block;
+  padding: 0.6rem 0;
   font-family: var(--display);
-  font-weight: 700;
-  font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--teal);
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+  color: var(--paper);
   text-decoration: none;
 }
-.nav-list a:hover { color: var(--moss); }
+.nav-list a:not(.button):hover { color: var(--lime); }
+
+.menu-button {
+  padding: 0.5rem 1rem;
+  background: none;
+  border: 1.5px solid var(--paper);
+  border-radius: 0.9rem 0.25rem 0.9rem 0.25rem;
+  color: var(--paper);
+  font: 700 1.05rem var(--display);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+@media (min-width: 56rem) { .menu-button { display: none; } }
+/* Below 56rem the menu waits behind the button, once site.js has added
+   the has-menu-button class. */
+@media (max-width: 55.99rem) {
+  .has-menu-button nav { display: none; width: 100%; }
+  .has-menu-button.menu-open nav { display: block; }
+  .has-menu-button .nav-list { flex-direction: column; align-items: flex-start; padding: 0.5rem 0 1rem; }
+}
+
+/* Buttons: leaf corners, three color versions */
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 1.5px solid transparent;
+  border-radius: 1.2rem 0.3rem 1.2rem 0.3rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  /* The corners swap on hover: round ones go square and square ones round */
+  transition: border-radius 0.35s, background-color 0.2s, color 0.2s;
+}
+.button:hover { border-radius: 0.3rem 1.2rem 0.3rem 1.2rem; }
+.button--lime { background: var(--lime); color: var(--deep-teal); }
+.button--lime:hover { background: var(--paper); color: var(--deep-teal); }
+.button--dark { background: var(--deep-teal); color: var(--paper); }
+.button--dark:hover { background: var(--teal); color: var(--paper); }
+.button--outline { border-color: var(--paper); color: var(--paper); }
+.button--outline:hover { background: var(--paper); color: var(--deep-teal); }
 
 .site-footer {
-  margin-top: 4rem;
-  padding: 2rem 0;
+  margin-top: 5rem;
+  padding: 2.5rem 0;
   background: var(--deep-teal);
   color: var(--paper);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
+.join + .site-footer, main:has(> .band-dark:last-child, > .join:last-child) + .site-footer { margin-top: 0; }
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
@@ -158,7 +217,7 @@ h3 { font-size: 1.3rem; }
 .footer-inner p { margin: 0; max-width: 34rem; }
 .footer-logos { display: flex; align-items: center; gap: 1.1rem; }
 .footer-logos img {
-  height: 2rem;
+  height: 2.2rem;
   width: auto;
   /* Black SVG -> white: brightness(0) makes it black, invert(1) flips to white */
   filter: brightness(0) invert(1);
@@ -242,192 +301,259 @@ h3 { font-size: 1.3rem; }
   color: var(--teal);
 }
 
-/* Round photo: square box + 50% radius = circle; object-fit crops, not squishes */
-.round-photo {
-  width: 14rem; height: 14rem;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-/* Case-study cards (home page). Now an h3, since the section owns the h2. */
+/* Card: used by the case-study index and the practitioners page */
 .card {
   background: var(--sand);
   padding: 1.5rem 1.75rem;
   border-radius: 3rem 0.6rem 3rem 0.6rem;
-  margin-bottom: 1.25rem;
 }
-.card h3 { margin-top: 0; font-size: 1.6rem; }
-.card h3 a { color: var(--deep-teal); text-decoration: none; }
-.card h3 a:hover { color: var(--teal); }
-.card p { margin-bottom: 0; }
 
 /* =====================================================================
-   6. HOME PAGE: hero, statement, audience split, questions
+   6. HOME PAGE, top to bottom
    ===================================================================== */
 
-/* ---- Hero: shared by both layouts ---- */
+/* ---- Hero: the plate that becomes a field (drawn by static/js/hero.js) ---- */
 .hero {
-  position: relative;            /* anchor for the decorative circles */
-  overflow: hidden;              /* clip circles that bleed off the edge */
+  position: relative;            /* anchor for the canvas and the slider */
+  overflow: hidden;
+  /* svh = the screen height that is really visible on phones.
+     4rem is roughly the height of the header above. */
+  height: calc(100svh - 4rem);
+  min-height: 38rem;
+  max-height: 60rem;
   background: var(--deep-teal);
   color: var(--paper);
-  padding: 3rem 0 3.5rem;
 }
+/* Phones need room for the text with the plate underneath it */
+@media (max-width: 47.5rem) { .hero { min-height: 43rem; } }
+.hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-inner { position: relative; padding-top: clamp(1.5rem, 7svh, 5rem); }
 
-/* Decorative circles from the cover: moss (28%) and water (24%).
-   ::before / ::after draw them with no extra HTML. */
-.hero::before, .hero::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;          /* never block clicks */
-}
-.hero::before {                  /* moss, lower left */
-  width: 14rem; height: 14rem;
-  background: var(--moss); opacity: 0.28;
-  left: -5rem; bottom: -4rem;
-}
-.hero::after {                   /* water, upper right */
-  width: 12rem; height: 12rem;
-  background: var(--water); opacity: 0.24;
-  right: -4rem; top: -3rem;
-}
-
-/* Lift the real content above the decorative circles */
-.hero-inner { position: relative; z-index: 1; }
-
-/* Text colors flip for the dark background */
-.hero .kicker { color: var(--paper); opacity: 0.85; }
-.hero h1 { color: var(--paper); font-size: 1rem; }   /* spans below set real sizes */
+.hero h1 { color: var(--paper); margin: 0; }
 .hero .script {
-  display: block;                /* script word on its own line */
+  display: block;                /* script words on their own line */
   color: var(--lime);
-  font-size: clamp(2.6rem, 8vw, 4.5rem);
+  font-size: clamp(2.7rem, 5.6vw, 4.6rem);
+  letter-spacing: 0;
   line-height: 1;
+  margin-top: 0.1em;
 }
 .hero-title-main {
   display: block;
-  font-size: clamp(3.6rem, 13vw, 7rem);
+  font-size: clamp(5rem, 13.5vw, 11rem);
   line-height: 0.82;
 }
-.hero .rule { background: var(--lime); }
+.hero .rule { background: var(--lime); width: 5rem; height: 4px; margin: 1.2rem 0; }
 .hero-subtitle {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(1.2rem, 3vw, 1.6rem);
-  text-transform: uppercase;
-  line-height: 1.1;
-  max-width: 20rem;
-  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.35;
+  max-width: 24rem;
+  margin: 0 0 1.4rem;
 }
+.button-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
 
-/* ---- Hero layout 1: "circle" (text beside a round photo) ---- */
-/* Mobile first: one column, so text stacks above the photo. */
-.hero--circle .hero-inner {
-  display: grid;
-  gap: 2.5rem;
-  align-items: center;
-}
-.hero-photo img {
-  display: block;
-  width: min(100%, 22rem);       /* never wider than the screen or 22rem */
-  aspect-ratio: 1;               /* force a square box... */
-  border-radius: 50%;            /* ...then a circle */
-  object-fit: cover;             /* crop rather than squish */
-  margin: 0 auto;
-}
-/* From ~768px up: two columns, text left, photo right */
-@media (min-width: 48rem) {
-  .hero--circle .hero-inner { grid-template-columns: 1.15fr 1fr; }
-  .hero--circle { padding: 4rem 0; }
-}
-
-/* ---- Hero layout 2: "wide" (full-bleed photo with the cover gradient) ---- */
-/* Two stacked backgrounds: the gradient from design-system.md on top,
-   the photo (passed in as --hero-img) underneath. */
-.hero--wide {
-  background-image:
-    linear-gradient(178deg,
-      rgba(138, 166, 60, .34) 0%,
-      rgba(28, 93, 99, .62) 42%,
-      rgba(14, 59, 69, .97) 88%),
-    var(--hero-img);
-  background-size: cover;
-  background-position: var(--hero-focus, 50% 50%);
-  min-height: 70vh;
+.hero-slider {
+  position: absolute;
+  right: max(clamp(1.25rem, 4vw, 3rem), 50% - 37rem);   /* lines up with .wide */
+  bottom: 1.5rem;
   display: flex;
-  align-items: flex-end;         /* text sits low, where the gradient is darkest */
-  padding: 6rem 0 3rem;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 1.4rem;
+  background: var(--teal);
+  border-radius: 1.4rem 0.4rem 1.4rem 0.4rem;
+  font: 700 1.1rem var(--display);
 }
-.hero--wide .hero-inner { width: 100%; }
-.hero--wide::before, .hero--wide::after { display: none; } /* photo replaces circles */
+.hero-slider[hidden] { display: none; }
+.hero-slider input { width: clamp(9rem, 20vw, 15rem); height: 1.75rem; accent-color: var(--lime); cursor: grab; }
 
 /* ---- Statement of purpose ---- */
-.statement {
+.statement { padding-top: clamp(3.5rem, 9vw, 7rem); padding-bottom: clamp(3.5rem, 9vw, 7rem); }
+.statement p {
   font-family: var(--display);
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
-  line-height: 1.1;
+  font-size: clamp(2.2rem, 5.6vw, 4.6rem);
+  line-height: 1;
   text-transform: uppercase;
+  text-wrap: balance;            /* even line lengths, no lonely last word */
   color: var(--deep-teal);
-  margin: 3rem 0 2.5rem;
+  margin: 0;
 }
-.statement p { margin: 0; max-width: 40rem; }
 .statement strong { font-weight: 800; }
 
-/* ---- Audience split: two big linked cards ---- */
-.audience-grid { display: grid; gap: 1.25rem; }
-@media (min-width: 40rem) {
-  .audience-grid { grid-template-columns: 1fr 1fr; }
+/* ---- DNA strands: they start apart and slide together (section 11) ---- */
+.strands { margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
+.strands svg { display: block; width: 100%; height: auto; overflow: visible; }
+.strand text { font: 800 20px var(--display); fill: var(--deep-teal); text-anchor: middle; }
+.strand .strand-name { font-size: 26px; text-anchor: start; }
+.strand--bottom .strand-name { dominant-baseline: middle; }
+.backbone { fill: var(--deep-teal); }
+.base--A { fill: var(--lime); }
+.base--T { fill: var(--moss); }
+.base--G { fill: #9FC0C4; }                    /* the palette's muted blue-gray */
+.base--C { fill: var(--water); }
+.strands figcaption { margin-top: 1.25rem; max-width: 36rem; font-size: 1.1rem; }
+
+/* Phones: keep the letters readable by letting the strands run off the right */
+@media (max-width: 40rem) {
+  .strands { margin-right: -1.25rem; overflow-x: clip; }
+  .strands svg { width: 220%; }
+  .strands figcaption { padding-right: 1.25rem; }
 }
-.audience-card {
+
+/* ---- Two doors ---- */
+.doors { display: flex; flex-direction: column; }
+.door {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 24rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.75rem;
-  text-decoration: none;         /* the whole card is the link */
+  align-items: flex-end;         /* text sits low, where the gradient is dark */
+  overflow: hidden;
+  color: var(--paper);
+  text-decoration: none;
 }
-.audience-card h2 { margin: 0 0 0.5rem; font-size: 1.9rem; }
-.audience-cta {
-  margin-top: auto;              /* push to the bottom of the card */
-  font-family: var(--display);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.door:hover { color: var(--paper); }
+.door img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-/* Light variant: sand, leaf corners (same family as .callout) */
-.audience-card--light {
-  background: var(--sand);
-  border-radius: 3rem 0.6rem 3rem 0.6rem;
+/* The brochure's cover gradient, laid over the photo */
+.door::before {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: 1;
+  background: linear-gradient(178deg,
+    rgba(138, 166, 60, .2) 0%,
+    rgba(28, 93, 99, .5) 42%,
+    rgba(14, 59, 69, .97) 88%);
 }
-.audience-card--light .audience-cta { color: var(--teal); }
-.audience-card--light:hover .audience-cta { color: var(--moss); }
-/* Dark variant: deep teal, mirrored corners (same family as .panel-dark) */
-.audience-card--dark {
-  background: var(--deep-teal);
-  border-radius: 0.6rem 3rem 0.6rem 3rem;
-}
-.audience-card--dark h2 { color: var(--paper); }
-.audience-card--dark .kicker, .audience-card--dark .audience-cta { color: var(--lime); }
-.audience-card--dark:hover .audience-cta { color: var(--paper); }
-
-/* ---- Three questions: badge on the left, text on the right ---- */
-.questions { list-style: none; padding: 0; margin: 0; }
-.questions li {
+.door-text {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 34rem;              /* fixed, so lines don't rewrap as doors move */
+  padding: 2rem clamp(1.25rem, 4vw, 3rem) 2.5rem;
   display: grid;
-  grid-template-columns: 2.2rem 1fr;   /* badge column, text column */
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  gap: 0.6rem;
 }
-.questions h3 { margin: 0.2rem 0 0.35rem; }
-.questions p { margin: 0; }
+.door .kicker { color: var(--lime); margin: 0; font-size: 1rem; }
+.door-title {
+  font: 800 clamp(2rem, 3.4vw, 3rem)/0.95 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.door-cta { font: 700 1.15rem var(--display); color: var(--lime); letter-spacing: 0.02em; }
+@media (min-width: 48rem) {
+  .doors { flex-direction: row; }
+  .door { min-height: 34rem; transition: flex-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .door:hover, .door:focus-visible { flex-grow: 1.45; }
+  .door:hover img, .door:focus-visible img { transform: scale(1.05); }
+}
+.door:focus-visible { outline-offset: -6px; outline-color: var(--lime); }
 
+/* ---- Dark full-width band (holds the web) ---- */
+.band-dark {
+  background: var(--deep-teal);
+  color: var(--paper);
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+  scroll-margin-top: 1rem;       /* stop just below the sticky header */
+}
+.band-dark h2, .band-dark h3 { color: var(--paper); }
+.section-head { display: grid; gap: 0.5rem 3rem; margin-bottom: 2rem; }
+.section-head h2 { margin: 0; font-size: clamp(2.4rem, 5vw, 4rem); text-wrap: balance; }
+.section-head p { margin: 0; max-width: 32rem; font-size: 1.15rem; }
+@media (min-width: 56rem) { .section-head { grid-template-columns: 1.1fr 1fr; align-items: end; } }
+
+/* ---- Three questions: heading and photo stay put while questions scroll ---- */
+.asks { padding-top: clamp(4rem, 9vw, 7.5rem); display: grid; gap: 3rem clamp(2rem, 6vw, 6rem); }
+.asks h2 { margin: 0 0 1.75rem; font-size: clamp(2.2rem, 4.2vw, 3.4rem); text-wrap: balance; }
+.asks-side img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6rem 1rem 6rem 1rem;
+}
+.questions { list-style: none; padding: 0; margin: 0; }
+.questions li { padding: 0 0 clamp(2.5rem, 7vw, 6rem); }
+.questions li:last-child { padding-bottom: 0; }
+.questions .badge { width: 3.4rem; height: 3.4rem; font-size: 1.8rem; margin-bottom: 1rem; }
+.questions h3 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); text-wrap: balance; }
+.questions p { margin: 0; font-size: 1.2rem; max-width: 34rem; }
+@media (min-width: 56rem) {
+  .asks { grid-template-columns: 1fr 1.1fr; }
+  .asks-side { position: sticky; top: 6rem; align-self: start; }
+  .questions { padding-top: 0.5rem; }
+}
+
+/* ---- Case studies: one full-width row each ---- */
+.cases { padding-top: clamp(4rem, 9vw, 7.5rem); scroll-margin-top: 1rem; }
+.cases > h2 { margin: 0 0 1.5rem; font-size: clamp(2.4rem, 5vw, 4rem); }
+.case-row {
+  position: relative;            /* anchor for the stretched link below */
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  align-items: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: var(--sand);
+  border-radius: 4rem 0.8rem 4rem 0.8rem;
+  transition: border-radius 0.5s, background-color 0.3s;
+}
+.case-row:hover { border-radius: 0.8rem 4rem 0.8rem 4rem; background: var(--mist); }
+.case-row img {
+  width: 100%; height: 15rem;
+  object-fit: cover;
+  border-radius: 3.2rem 0.5rem 3.2rem 0.5rem;
+  transition: border-radius 0.5s;
+}
+.case-row:hover img { border-radius: 0.5rem 3.2rem 0.5rem 3.2rem; }
+.case-row h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.case-row h3 a { color: inherit; text-decoration: none; }
+.case-row h3 a::after { content: ""; position: absolute; inset: 0; }  /* whole row clickable */
+.case-row h3 a:focus-visible { outline: none; }
+.case-row:focus-within { outline: 3px solid var(--water); outline-offset: 3px; }
+.case-row p { margin-bottom: 0; }
+.case-row .kicker { margin-bottom: 0.4rem; }
+.case-row > div { padding: 0 1rem; }
+.case-row .stat { padding-bottom: 1rem; }
+.case-row .number { font-size: clamp(3.2rem, 6vw, 5rem); line-height: 0.9; color: var(--teal); }
+.case-row .caption { font-size: 0.95rem; margin-top: 0.3rem; }
+@media (min-width: 56rem) {
+  .case-row { grid-template-columns: 19rem 1fr 14rem; }
+  .case-row > div { padding: 0; }
+  .case-row .stat { padding-bottom: 0; }
+}
+/* "Read with care": reversed colors */
+.case-row--care { background: var(--deep-teal); color: var(--paper); }
+.case-row--care:hover { background: var(--teal); }
+.case-row--care h3 { color: var(--paper); }
+.case-row--care .kicker, .case-row--care .number { color: var(--lime); }
+
+/* ---- Invitation to the form ---- */
+.join { margin-top: clamp(4rem, 9vw, 7.5rem); background: var(--lime); padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.join-inner { display: grid; gap: 1.5rem 3rem; align-items: center; }
+.join h2 { margin: 0; font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.86; text-wrap: balance; }
+.join p { margin: 0 0 1.4rem; font-size: 1.25rem; max-width: 30rem; }
+@media (min-width: 56rem) { .join-inner { grid-template-columns: 1.3fr 1fr; } }
 
 /* =====================================================================
    7. CONTENT PAGES: page header, prose, case pages, case cards
    ===================================================================== */
 
 /* ---- Page header (Researchers, Practitioners, About, Case index) ---- */
-.page-head { margin: 2.5rem 0 1.5rem; }
+.page-head {
+  background: var(--deep-teal);
+  color: var(--paper);
+  padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 2.5rem;
+}
+.page-head h1 { color: var(--paper); max-width: 48rem; text-wrap: balance; }
+.page-head .kicker { color: var(--lime); }
+.page-head .rule { background: var(--lime); }
+.page-head .lede { margin-bottom: 0; }
 .lede {
   font-size: 1.25rem;
   line-height: 1.45;
@@ -472,6 +598,7 @@ h3 { font-size: 1.3rem; }
 /* ---- Case page header ---- */
 .case-head { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
 .case-head h1 { margin: 0; }
+main > .kicker:first-child { padding-top: 2rem; }
 .case-head .kicker { margin-bottom: 0.25rem; }
 .case-meta {
   font-family: var(--display);
@@ -605,3 +732,204 @@ h3 { font-size: 1.3rem; }
   transform: translate(-50%, -50%);
 }
 .hub-icon--center { width: 26%; }
+
+/* =====================================================================
+   9. THE INTERACTIVE WEB (templates/_web.html, static/js/web.js)
+   ===================================================================== */
+
+.web { scroll-margin-top: 6rem; }      /* room for the sticky header when jumped to */
+
+/* ---- Highlight buttons, which double as the color key ---- */
+.web-key { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.web-key button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.95rem;
+  background: none;
+  border: 1.5px solid rgba(247, 244, 236, .28);
+  border-radius: 1rem 0.3rem 1rem 0.3rem;
+  color: var(--paper);
+  font: 600 1.05rem var(--display);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.web-key button:hover { border-color: var(--paper); }
+.web-key button[aria-pressed="true"] { background: var(--paper); color: var(--deep-teal); }
+.dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid transparent; }
+.dot--lab { border-color: var(--water); }
+.dot--tech { background: var(--water); }
+.dot--case { background: var(--moss); }
+.dot--partner { background: var(--sand); }
+.dot--need { background: var(--mist); }
+.dash { width: 1.5rem; border-top: 3px dashed var(--lime); }
+.web-key button[aria-pressed="true"] .dash { border-color: var(--teal); }
+.web-key button[aria-pressed="true"] :is(.dot--partner, .dot--need) { border-color: var(--teal); }
+
+/* ---- Drawing on the left, details on the right ---- */
+.web-body { display: grid; gap: 1.5rem; }
+.web-svg { display: block; width: 100%; height: auto; }
+.web-svg--wide { display: none; }              /* phones get the tall one */
+@media (min-width: 48rem) {
+  .web-svg--wide { display: block; }
+  .web-svg--tall { display: none; }
+}
+@media (min-width: 68rem) {
+  .web-body { grid-template-columns: 1fr 21rem; gap: 2.5rem; align-items: start; }
+}
+
+/* ---- Lines ---- */
+.web-links path {
+  fill: none;
+  stroke: var(--water);
+  stroke-width: 1.8;
+  transition: opacity 0.3s, stroke 0.3s;
+}
+.web-links .is-gap { stroke: var(--lime); stroke-width: 2.4; stroke-dasharray: 7 8; }
+.web-links .is-on { stroke: var(--paper); stroke-width: 3; }
+.web-links .is-gap.is-on { stroke: var(--lime); stroke-width: 4; }
+.web .is-dim { opacity: 0.16; }
+
+/* ---- Circles ---- */
+.node { cursor: pointer; transition: opacity 0.3s; }
+.node:focus { outline: none; }
+.node .hit { fill: transparent; }              /* invisible, easier to tap */
+.node .disc { stroke: transparent; stroke-width: 4; transition: stroke 0.2s; }
+.node--lab .disc { fill: var(--deep-teal); stroke: var(--water); }
+.node--tech .disc { fill: var(--water); }
+.node--case .disc { fill: var(--moss); stroke: var(--moss); }
+.node--partner .disc { fill: var(--sand); }
+.node--need .disc { fill: var(--mist); }
+.node--you .disc { fill: var(--lime); }
+.node:hover .disc, .node.is-on .disc { stroke: var(--paper); }
+.node:focus-visible .disc { stroke: var(--lime); stroke-width: 7; }
+.node text {
+  fill: var(--paper);
+  font: 600 14.5px var(--body);
+  text-anchor: middle;                         /* centered under the circle */
+  /* An outline in the background color, painted behind the letters, keeps
+     labels readable where a line passes underneath. */
+  stroke: var(--deep-teal);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.node--case text { font-size: 16px; font-weight: 700; }
+.node--you text { fill: var(--lime); font-weight: 700; }
+
+/* ---- Details panel ---- */
+.web-panel {
+  background: var(--teal);
+  padding: 1.75rem;
+  border-radius: 3rem 0.6rem 3rem 0.6rem;
+}
+.web-panel h3 { font-size: 1.9rem; margin: 0 0 0.75rem; }
+.web-panel .kicker { color: var(--lime); }
+.web-panel > p { margin: 0 0 1rem; }
+.web-panel > .kicker { margin-bottom: 0.4rem; }
+.web-list { list-style: none; margin: 1rem 0 0; padding: 0; }
+.web-list li { display: grid; gap: 0.1rem; padding: 0.7rem 0; border-top: 1px solid rgba(247, 244, 236, .28); font-size: 0.98rem; line-height: 1.4; }
+.web-list strong, .web-list button { font: 700 1.2rem var(--display); letter-spacing: 0.01em; color: var(--paper); }
+.web-list .is-gap strong, .web-list .is-gap button { color: var(--lime); }
+.web-list button, .web-clear {
+  justify-self: start;
+  padding: 0.15rem 0;
+  background: none; border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.web-list button:hover { color: var(--lime); }
+.web-clear { margin-top: 1rem; color: var(--paper); font: 500 1rem var(--body); text-decoration: underline; }
+
+.web-text { margin-top: 1.5rem; }
+.web-text summary { cursor: pointer; padding: 0.4rem 0; }
+.web-text ul { columns: 20rem; column-gap: 2.5rem; padding-left: 1.1rem; }
+.web-text li { break-inside: avoid; margin-bottom: 0.5rem; }
+
+/* =====================================================================
+   10. INTEREST FORM (connect.html)
+   ===================================================================== */
+.join-form { display: grid; gap: 1.5rem clamp(2rem, 5vw, 4.5rem); padding-top: 2.5rem; padding-bottom: 4rem; }
+.form-note { margin: 0; padding: 0.9rem 1.4rem; background: var(--sand); border-radius: 1.6rem 0.4rem 1.6rem 0.4rem; }
+.form-about, .form-interests { display: grid; gap: 1.5rem; align-content: start; }
+@media (min-width: 52rem) {
+  .join-form { grid-template-columns: 1fr 1.2fr; }
+  .form-note { grid-column: 1 / -1; justify-self: start; }
+}
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend, .field { font: 700 1.25rem var(--display); color: var(--deep-teal); letter-spacing: 0.01em; }
+legend { padding: 0; margin-bottom: 0.6rem; }
+.field { display: grid; gap: 0.4rem; }
+.field input, .field textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  background: #fff;
+  border: 1.5px solid var(--teal);
+  border-radius: 0.9rem 0.25rem 0.9rem 0.25rem;
+  color: var(--ink);
+  font: 400 1.05rem/1.45 var(--body);
+  resize: vertical;
+}
+/* Choices look like buttons. The real checkbox or radio is still there, only
+   see-through, so keyboards and screen readers use it as normal. */
+.choices { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.choice { position: relative; cursor: pointer; }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choice span {
+  display: block;
+  padding: 0.6rem 1.1rem;
+  border: 1.5px solid var(--teal);
+  border-radius: 1.1rem 0.3rem 1.1rem 0.3rem;
+  transition: border-radius 0.3s, background-color 0.2s;
+}
+.choice:hover span { background: var(--mist); }
+.choice input:checked + span {
+  background: var(--deep-teal);
+  border-color: var(--deep-teal);
+  color: var(--paper);
+  border-radius: 0.3rem 1.1rem 0.3rem 1.1rem;
+}
+.form-error { margin: 0; font-weight: 700; }
+.form-error:empty { display: none; }
+.join-form .button { justify-self: start; }
+
+/* Keyboard focus for everything that is not a plain link */
+:is(button, input, textarea, summary):focus-visible,
+.choice input:focus-visible + span { outline: 3px solid var(--water); outline-offset: 3px; }
+.band-dark :focus-visible, .site-header :focus-visible, .hero :focus-visible { outline-color: var(--lime); }
+
+/* =====================================================================
+   11. MOTION
+   Everything that moves by itself lives inside this check, so people whose
+   device asks for reduced motion get a still page.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Pages cross-fade when you follow a link, in browsers that support it */
+  @view-transition { navigation: auto; }
+
+  /* The two strands wait apart until site.js removes is-waiting */
+  .strand { transition: transform 1.8s cubic-bezier(0.6, 0, 0.15, 1); }
+  .is-waiting .strand--top { transform: translate(-60px, -26px); }
+  .is-waiting .strand--bottom { transform: translate(60px, 26px); }
+
+  /* The web's lines draw themselves. Each line is "1 unit" long (pathLength),
+     so a dash of 1 shifted by 1 is invisible, and shifting back reveals it. */
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes draw-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes draw-back { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 0; } }
+  .web-links .is-built { stroke-dasharray: 1; }
+  .is-seen .web-links .is-built { animation: draw 1.6s ease-out backwards; }
+  .is-seen .web-links .is-built.is-on { animation: draw-again 0.7s ease-out; }
+  .is-seen .web-links .is-built.is-on.is-reversed { animation: draw-back 0.7s ease-out; }
+
+  /* Missing links: dashes travel from the lab toward the need, three times */
+  @keyframes travel { to { stroke-dashoffset: -60; } }
+  .is-seen .web-links .is-gap { animation: travel 3s linear 3; }
+  .is-seen .web-links .is-gap.is-on { animation: travel 2.5s linear 4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

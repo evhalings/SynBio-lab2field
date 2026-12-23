@@ -1,89 +1,150 @@
 {% extends "base.html" %}
 
+{% block scripts %}
+<script src="{{ base_url }}/static/js/hero.js?v={{ version }}" defer></script>
+<script src="{{ base_url }}/static/js/web.js?v={{ version }}" defer></script>
+{% endblock %}
+
 {# ---------- HERO ----------
-   Jinja comments like this one never reach the browser.
-   `home` is the dict build.py loaded from content/home.yml. #}
+   <canvas> is a blank picture that JavaScript paints on. hero.js draws a
+   96-well lab plate whose wells spread out and grow into rows of a field.
+   If the script never runs, the colors behind it still look finished. #}
 {% block hero %}
-{% set hero = home.hero %}   {# shorthand so we type hero.title, not home.hero.title #}
+<section class="hero" data-hero>
+  <canvas class="hero-canvas" role="img" aria-label="Animation: the 96 wells of a lab plate spread out and grow into rows of seedlings in a field"></canvas>
 
-{# The modifier class (hero--circle or hero--wide) picks the layout.
-   The inline style hands the image and crop point to the CSS as custom
-   properties; the wide layout uses them, the circle layout ignores them. #}
-<section class="hero hero--{{ hero.layout }}"
-         style="--hero-img: url('{{ base_url }}/static/img/{{ hero.image }}'); --hero-focus: {{ hero.focus }};">
-  <div class="container hero-inner">
-
-    <div class="hero-text">
-      <p class="kicker">{{ hero.kicker }}</p>
-      <h1>
-        <span class="script">{{ hero.script }}</span>
-        <span class="hero-title-main">{{ hero.title }}</span>
-      </h1>
-      <div class="rule"></div>
-      <p class="hero-subtitle">{{ hero.subtitle }}</p>
-    </div>
-
-    {# Only the circle layout renders an <img>. In the wide layout the photo is
-       a CSS background, which is decorative, so it needs no alt text. #}
-    {% if hero.layout == "circle" %}
-    <div class="hero-photo">
-      <img src="{{ base_url }}/static/img/{{ hero.image }}"
-           alt="{{ hero.alt }}"
-           style="object-position: {{ hero.focus }};">
-    </div>
-    {% endif %}
-
+  <div class="wide hero-inner">
+    <h1>
+      <span class="hero-title-main">{{ site.name }}</span>
+      <span class="script">{{ site.tagline }}</span>
+    </h1>
+    <div class="rule"></div>
+    <p class="hero-subtitle">{{ home.hero.subtitle }}</p>
+    <p class="button-row">
+      {% for b in home.hero.buttons %}
+      <a class="button button--{{ b.style }}" href="{{ b.href }}">{{ b.label }}</a>
+      {% endfor %}
+    </p>
   </div>
+
+  <!-- Drag from lab to field. A normal range input, so arrow keys work too. -->
+  <label class="hero-slider" hidden>
+    <span>Lab</span>
+    <input type="range" min="0" max="100" value="0" aria-label="Move from lab to field">
+    <span>Field</span>
+  </label>
 </section>
 {% endblock %}
 
-{# ---------- PAGE BODY ---------- #}
-{% block content %}
+{% block main_class %}{% endblock %}
 
+{% block content %}
 <!-- Statement of purpose -->
-<section class="statement">
+<section class="wide statement">
   <p><strong>{{ home.statement_lead }}</strong> {{ home.statement }}</p>
+
+  {# Two strands of DNA. `pairs` comes from build.py: a list such as
+     [("G", "C"), ("C", "G"), ...]. Each pair is one column: a base on the top
+     strand and its partner below. A and G are drawn longer than T and C
+     because those molecules really are bigger, so each pair fits together. #}
+  <figure class="strands" data-reveal>
+    <svg viewBox="0 0 {{ pairs | length * 50 + 20 }} 230" role="img" aria-label="Two complementary DNA strands, labeled {{ home.strands.top }} and {{ home.strands.bottom }}, binding together">
+      {% set width = pairs | length * 50 + 20 %}
+      <g class="strand strand--top">
+        <text class="strand-name" x="0" y="24">{{ home.strands.top }}</text>
+        <rect class="backbone" y="40" width="{{ width }}" height="12" rx="6"/>
+        {% for top, bottom in pairs %}
+        {% set long = top in "AG" %}
+        <rect class="base base--{{ top }}" x="{{ loop.index0 * 50 + 16 }}" y="52" width="38" height="{{ 74 if long else 48 }}"/>
+        <text x="{{ loop.index0 * 50 + 35 }}" y="{{ 96 if long else 83 }}">{{ top }}</text>
+        {% endfor %}
+      </g>
+      <g class="strand strand--bottom">
+        {% for top, bottom in pairs %}
+        {% set long = bottom in "AG" %}
+        <rect class="base base--{{ bottom }}" x="{{ loop.index0 * 50 + 16 }}" y="{{ 104 if long else 130 }}" width="38" height="{{ 74 if long else 48 }}"/>
+        <text x="{{ loop.index0 * 50 + 35 }}" y="{{ 148 if long else 161 }}">{{ bottom }}</text>
+        {% endfor %}
+        <rect class="backbone" y="178" width="{{ width }}" height="12" rx="6"/>
+        <text class="strand-name" x="0" y="216">{{ home.strands.bottom }}</text>
+      </g>
+    </svg>
+    <figcaption>{{ home.strands.caption }}</figcaption>
+  </figure>
 </section>
 
-<!-- Two-way split: one card per audience, from the audiences list in home.yml -->
-<section class="audience-grid" aria-label="Choose your path">
+<!-- Two doors: one per audience, from the audiences list in home.yml.
+     The one you point at grows and the other makes room. -->
+<section class="doors" aria-label="Choose your path">
   {% for a in home.audiences %}
-  <a class="audience-card audience-card--{{ a.style }}" href="{{ base_url }}{{ a.href }}">
-    <span class="kicker">{{ a.kicker }}</span>
-    <h2>{{ a.title }}</h2>
-    <span class="audience-cta">{{ a.cta }} &rarr;</span>
+  <a class="door" href="{{ base_url }}{{ a.href }}">
+    <img src="{{ base_url }}/static/img/{{ a.image }}" alt="" style="object-position: {{ a.focus }}">
+    <span class="door-text">
+      <span class="kicker">{{ a.kicker }}</span>
+      <span class="door-title">{{ a.title }}</span>
+      <span class="door-cta">{{ a.cta }} &rarr;</span>
+    </span>
   </a>
   {% endfor %}
 </section>
 
-<!-- Teaser: the three questions. <ol> because the order is meaningful. -->
-<section>
-  <h2>{{ home.questions_title }}</h2>
-  <div class="rule"></div>
+<!-- The interactive web -->
+<section class="band-dark" id="web">
+  <div class="wide">
+    <header class="section-head">
+      <h2>{{ home.web_title }}</h2>
+      <p>{{ home.web_text }}</p>
+    </header>
+    {% include "_web.html" %}
+  </div>
+</section>
+
+<!-- The three questions. <ol> because the order is meaningful. -->
+<section class="wide asks">
+  <div class="asks-side">
+    <h2>{{ home.questions_title }}</h2>
+    <img src="{{ base_url }}/static/img/{{ home.questions_image }}" alt="{{ home.questions_alt }}" loading="lazy">
+  </div>
   <ol class="questions">
     {% for q in home.questions %}
     <li>
       {# loop.index is Jinja's 1-based counter: 1, 2, 3 #}
       <span class="badge" aria-hidden="true">{{ loop.index }}</span>
-      <div>
-        <h3>{{ q.heading }}</h3>
-        <p>{{ q.text }}</p>
-      </div>
+      <h3>{{ q.heading }}</h3>
+      <p>{{ q.text }}</p>
     </li>
     {% endfor %}
   </ol>
 </section>
 
-<!-- Case study cards. id="case-studies" is the target of the nav link. -->
-<section id="case-studies">
-  <h2>Case studies</h2>
-  <div class="rule"></div>
+<!-- Case studies: one full-width row each, so the list can keep growing -->
+<section class="wide cases" id="case-studies">
+  <h2>{{ home.cases_title }}</h2>
   {% for s in studies %}
-  <article class="card">
-    <h3><a href="{{ base_url }}/case-studies/{{ s.slug }}.html">{{ s.title }}</a></h3>
-    <p>{{ s.summary }}</p>
+  {# `care: true` in a case's front matter adds the dark "read with care" look #}
+  <article class="case-row{% if s.care %} case-row--care{% endif %}">
+    <img src="{{ base_url }}/static/img/{{ s.image }}" alt="{{ s.image_alt }}" loading="lazy">
+    <div>
+      <p class="kicker">{{ s.label }}</p>
+      <h3><a href="{{ base_url }}/case-studies/{{ s.slug }}.html">{{ s.title }}</a></h3>
+      <p>{{ s.summary }}</p>
+    </div>
+    <div class="stat">
+      <div class="number">{{ s.stat }}</div>
+      <div class="caption">{{ s.stat_caption }}</div>
+    </div>
   </article>
   {% endfor %}
 </section>
 
+<!-- Invitation to the interest form -->
+<section class="join">
+  <div class="wide join-inner">
+    <h2>{{ home.join_title }}</h2>
+    <div>
+      <p>{{ home.join_text }}</p>
+      <a class="button button--dark" href="{{ base_url }}/connect.html">{{ home.join_button }}</a>
+    </div>
+  </div>
+</section>
 {% endblock %}

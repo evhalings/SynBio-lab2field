@@ -1,0 +1,11 @@
+{# The dark band at the top of every inner page.
+   Set `kicker`, `title` and `lede` before including this file.
+   Optionally set `width` to "wide" to match a page with wide content. #}
+<div class="page-head">
+  <div class="{{ width or 'container' }}">
+    <p class="kicker">{{ kicker }}</p>
+    <h1>{{ title }}</h1>
+    <div class="rule"></div>
+    {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
+  </div>
+</div>

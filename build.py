@@ -1,5 +1,6 @@
 """Build a static site from Markdown content into docs/."""
 import argparse
+import hashlib
 import shutil
 from pathlib import Path
 
@@ -7,10 +8,14 @@ import markdown                      # converts Markdown text -> HTML
 import yaml                          # parses front matter and home.yml
 from jinja2 import Environment, FileSystemLoader  # fills HTML templates with data
 
+from webgraph import load_web        # our own file: lays out the interactive web
+
 ROOT = Path(__file__).parent
 CASES = ROOT / "content" / "case-studies"   # one .md per case study
-PAGES = ROOT / "content" / "pages"          # NEW: researchers, practitioners, about
+PAGES = ROOT / "content" / "pages"          # researchers, practitioners, about
 HOME = ROOT / "content" / "home.yml"        # landing-page wording
+SITE = ROOT / "content" / "site.yml"        # site name and menu, used everywhere
+WEB = ROOT / "content" / "web.yml"          # circles and lines of the web
 OUT = ROOT / "docs"                         # GitHub Pages will serve this folder
 
 # --- Command-line option -----------------------------------------------
@@ -33,7 +38,7 @@ def load_markdown(path: Path, env: Environment, base_url: str) -> dict:
     _, front, body = text.split("---", 2)
     item = yaml.safe_load(front)                 # dict: title, summary, ...
 
-    # NEW: treat the body as a tiny Jinja template FIRST, so that
+    # Treat the body as a tiny Jinja template FIRST, so that
     # {{ base_url }} inside the .md file (image paths, links) gets filled in.
     # Because of this, never write a literal "{{" or "{%" in content files.
     body = env.from_string(body).render(base_url=base_url)
@@ -43,9 +48,29 @@ def load_markdown(path: Path, env: Environment, base_url: str) -> dict:
     return item
 
 
-def load_home() -> dict:
-    """Read content/home.yml and return it as a plain dict."""
-    return yaml.safe_load(HOME.read_text(encoding="utf-8"))
+def load_yaml(path: Path) -> dict:
+    """Read one .yml file and return it as a plain dict."""
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def base_pairs(sequence: str) -> list[tuple[str, str]]:
+    """Pair each DNA letter with its partner: "GCT" -> [("G","C"), ("C","G"), ("T","A")]."""
+    partner = {"A": "T", "T": "A", "C": "G", "G": "C"}
+    return [(base, partner[base]) for base in sequence]
+
+
+def static_version() -> str:
+    """Return a short fingerprint of all the CSS and JavaScript.
+
+    Templates add it to links, as in style.css?v=3f2a9c01. When a file changes,
+    the fingerprint changes, the address changes, and browsers have to fetch
+    the new file instead of showing an old copy they saved earlier.
+    """
+    fingerprint = hashlib.sha256()
+    for path in sorted((ROOT / "static").rglob("*")):
+        if path.suffix in (".css", ".js"):
+            fingerprint.update(path.read_bytes())
+    return fingerprint.hexdigest()[:8]
 
 
 def write_page(env: Environment, template: str, out_path: Path, **context) -> None:
@@ -62,26 +87,30 @@ def main() -> None:
     env = Environment(loader=FileSystemLoader(ROOT / "templates"))
     base = args.base_url
 
+    # "Globals" are visible in every template without passing them each time.
+    env.globals.update(site=load_yaml(SITE), base_url=base, version=static_version())
+
     # Load case studies and put them in the order set by `order:` in each
     # file's front matter (not alphabetical by filename).
     studies = [load_markdown(p, env, base) for p in CASES.glob("*.md")]
     studies.sort(key=lambda s: s["order"])
 
-    # NEW: give each study links to its neighbors for the "previous / next"
+    # Give each study links to its neighbors for the "previous / next"
     # navigation at the bottom of a case page. None means "no neighbor".
     for i, s in enumerate(studies):
         s["prev"] = studies[i - 1] if i > 0 else None
         s["next"] = studies[i + 1] if i < len(studies) - 1 else None
 
     pages = [load_markdown(p, env, base) for p in sorted(PAGES.glob("*.md"))]
-    home = load_home()
+    home = load_yaml(HOME)
+    web = load_web(WEB)
 
     # Start clean so deleted pages don't linger in the output
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "case-studies").mkdir(parents=True)
 
-    # Copy css/images across unchanged
+    # Copy css/js/images across unchanged
     shutil.copytree(ROOT / "static", OUT / "static")
 
     # Empty marker file: tells GitHub Pages to serve the folder as-is
@@ -90,23 +119,27 @@ def main() -> None:
 
     # Landing page
     write_page(env, "index.html", OUT / "index.html",
-               studies=studies, home=home, base_url=base)
+               studies=studies, home=home, web=web,
+               pairs=base_pairs(home["strands"]["sequence"]))
 
-    # NEW: case-study index at /case-studies/index.html
+    # The interest form, with the same web underneath it
+    write_page(env, "connect.html", OUT / "connect.html", web=web)
+
+    # Case-study index at /case-studies/index.html
     write_page(env, "case_index.html", OUT / "case-studies" / "index.html",
-               studies=studies, base_url=base)
+               studies=studies)
 
     # One page per case study
     for s in studies:
         write_page(env, "case_study.html",
                    OUT / "case-studies" / f"{s['slug']}.html",
-                   study=s, base_url=base)
+                   study=s)
 
-    # NEW: one page per file in content/pages/ -> docs/researchers.html, etc.
+    # One page per file in content/pages/ -> docs/researchers.html, etc.
     # `studies` is passed too, because the practitioners page shows case cards.
     for p in pages:
         write_page(env, "page.html", OUT / f"{p['slug']}.html",
-                   page=p, studies=studies, base_url=base)
+                   page=p, studies=studies)
 
 
 if __name__ == "__main__":

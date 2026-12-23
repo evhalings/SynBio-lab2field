@@ -1,0 +1,75 @@
+# The data behind the interactive web. webgraph.py reads this file, works out
+# where every circle goes, and stops with a clear message if a link has a typo.
+#
+# TO ADD A CASE STUDY LATER: add one node with kind `case`, any new labs,
+# partners or needs, and the links between them. The layout redraws itself.
+#
+# Everything here comes from the poster and brochure. Do not add a claim
+# without a source.
+
+# ---- The kinds of circle, in order from the lab side to the field side ----
+# at:     where this kind gathers: 0 = lab edge, 1 = field edge
+# radius: size of the circle
+# one:    the label for a single item of this kind
+kinds:
+  lab:     {label: Research labs,  one: Research lab,    at: 0.07, radius: 13}
+  tech:    {label: Technologies,   one: Technology,      at: 0.27, radius: 17}
+  case:    {label: Case studies,   one: Case study,      at: 0.51, radius: 42}
+  partner: {label: Field partners, one: Field partner,  at: 0.74, radius: 13}
+  need:    {label: Needs,          one: Need,            at: 0.92, radius: 25}
+
+# ---- The circles ----
+# id:     short unique name, used by the links below
+# image:  photo inside the circle (case studies)
+# icon:   drawing inside the circle (needs)
+# slug:   links the circle to content/case-studies/<slug>.md
+nodes:
+  - {id: lucks, kind: lab, label: Lucks Lab, text: "Northwestern University. Developed the ROSALIND water test."}
+  - {id: pardee, kind: lab, label: Pardee / Collins Labs, text: "Developed paper-based tests for viral disease, originally for Zika."}
+  - {id: imperial, kind: lab, label: Imperial College London, text: "Works with Tanzanian partners on gene drive mosquitoes."}
+
+  - {id: cellfree, kind: tech, label: Cell-free biosensing, text: "A cell-free RNA biosensing platform. Because it is cell-free, there is no GMO release."}
+  - {id: freezedry, kind: tech, label: Freeze-dried reactions, text: "Freeze-drying removes the need for a cold chain."}
+  - {id: paper, kind: tech, label: Paper RNA sensors, text: "RNA sensors freeze-dried onto paper with a color readout, programmable to pathogen sequences."}
+  - {id: genedrive, kind: tech, label: Gene drive, text: "A modification designed to spread through wild populations. It carries the highest regulatory and ethical stakes in this guide."}
+  - {id: fecal, kind: tech, label: Fecal biosensors, text: "Fecal biosensors exist, but Engineers Without Borders lacks community tools to verify latrine performance after deployment."}
+
+  - {id: rosalind, kind: case, label: ROSALIND, slug: rosalind, image: photo-crop-team.webp, text: "A freeze-dried water test field-studied in Kenya."}
+  - {id: paperdx, kind: case, label: Paper diagnostics, slug: paper-diagnostics, image: photo-paper-diagnostic.webp, text: "A portable viral test used live during the 2015–16 outbreak in Recife, Brazil."}
+  - {id: mosquito, kind: case, label: Gene drive mosquitoes, slug: gene-drive, image: photo-mosquito-lab.webp, text: "Mosquitoes engineered to resist malaria parasites. Field release has not yet occurred anywhere."}
+
+  - {id: kenya, kind: partner, label: Kenyan co-investigators, text: "Embedded in the ROSALIND study from the start, in Nakuru County."}
+  - {id: fiocruz, kind: partner, label: Fiocruz, text: "The Brazilian public health institute, a partner from the planning stage."}
+  - {id: ifakara, kind: partner, label: Ifakara Health Institute, text: "Home of the insectary in Bagamoyo, Tanzania, where the engineering was done."}
+  - {id: ewb, kind: partner, label: Engineers Without Borders, text: "Its water infrastructure projects in Central America are the experience behind this guide."}
+
+  - {id: water, kind: need, label: Safe drinking water, icon: hub-droplet.svg, text: "Detecting contaminants like fluoride in drinking water, without a lab."}
+  - {id: virus, kind: need, label: Viral outbreaks, icon: hub-pathogen.svg, text: "Testing patients during an outbreak without a PCR supply chain."}
+  - {id: malaria, kind: need, label: Malaria, icon: hub-mosquito.svg, text: "Stopping mosquitoes from passing on malaria parasites."}
+  - {id: aflatoxin, kind: need, label: Food safety, icon: hub-seedling.svg, text: "About 25% of Sub-Saharan African cereal crops are contaminated with aflatoxin annually, with no farm-level test."}
+  - {id: sanitation, kind: need, label: Sanitation, icon: hub-soap.svg, text: "Knowing whether a latrine still performs after it has been built."}
+
+# ---- The lines ----
+# Each link: [from, to, what the connection is]
+links:
+  - [lucks, rosalind, "Designed at Northwestern"]
+  - [cellfree, rosalind, "The sensing platform inside the test"]
+  - [freezedry, rosalind, "No cold chain required"]
+  - [rosalind, kenya, "Co-investigators embedded from the start"]
+  - [rosalind, water, "57 water samples tested across 36 households"]
+  - [pardee, paperdx, "Developed the test"]
+  - [paper, paperdx, "The sensing platform inside the test"]
+  - [freezedry, paperdx, "Freeze-dried onto paper"]
+  - [paperdx, fiocruz, "In-country expertise shaped the design"]
+  - [paperdx, virus, "268 patient samples tested during an active outbreak"]
+  - [imperial, mosquito, "Developed with Tanzanian partners"]
+  - [genedrive, mosquito, "How the trait is designed to spread"]
+  - [mosquito, ifakara, "Tanzanian scientists are co-creators"]
+  - [mosquito, malaria, "Engineered to resist malaria parasites"]
+  - [ewb, water, "Water infrastructure projects in Central America"]
+  - [ewb, sanitation, "Lacks community tools to verify latrine performance"]
+
+# ---- Connections that aren't built yet (drawn dashed) ----
+gaps:
+  - [cellfree, aflatoxin, "Proven for small molecules, but there is no farm-level aflatoxin test"]
+  - [fecal, sanitation, "The sensors exist, but not as a tool communities can use"]

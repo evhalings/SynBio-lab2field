@@ -1,38 +1,57 @@
-# Content for the landing page. build.py reads this file with yaml.safe_load(),
+# Wording for the landing page. build.py reads this with yaml.safe_load(),
 # which turns it into nested Python dicts and lists. In index.html you reach
-# values with dots, e.g. {{ home.hero.title }}.
+# values with dots, e.g. {{ home.hero.subtitle }}.
+# (The big title in the hero comes from content/site.yml.)
 
 hero:
-  # "circle" = text beside a circular photo (today).
-  # "wide"   = full-bleed background photo with text over it (later).
-  layout: circle
-  image: photo-field-julius.webp   # a file inside static/img/
-  alt: Researchers testing water samples in a Kenyan maize field
-  # Where to anchor the crop, as CSS "x% y%". 50% 50% = dead center.
-  # Only matters for layout "wide" (and for fine-tuning the circle).
-  focus: 50% 50%
-  kicker: A field guide for two perspectives
-  script: From lab
-  title: to field
-  subtitle: How synthetic biology can serve global development.
+  subtitle: An initiative connecting synthetic biology and global development.
+  buttons:
+    - label: Explore the web
+      href: "#web"
+      style: lime
+    - label: Case studies
+      href: "#case-studies"
+      style: outline
 
 statement_lead: "Two communities, one goal:"
 statement: technology that actually reaches the people who need it.
 
-# The two-way split. href is relative; the template adds base_url.
+# The two DNA strands that slide together under the statement. build.py works
+# out the second strand from the first (A pairs with T, C pairs with G).
+strands:
+  # Read three letters at a time, this is a real coding sequence:
+  # GCT AAT AAC GAA GCT CTG = Ala Asn Asn Glu Ala Leu = A N N E A L
+  sequence: GCTAATAACGAAGCTCTG
+  top: Synthetic biology
+  bottom: Global development
+  caption: >-
+    To anneal: when two complementary strands of DNA find each other and bind.
+    The top strand spells ANNEAL in amino acids.
+
+# The two-way split. `focus` is the CSS "x% y%" point of the photo that must
+# stay visible when it is cropped.
 audiences:
   - kicker: I'm a researcher
     title: Why lab success doesn't guarantee field success
     href: /researchers.html
     cta: Read the researcher side
-    style: light
+    image: photo-tz-lab.webp
+    focus: 45% 40%
   - kicker: I work in global development
     title: What can synthetic biology actually do for you?
     href: /practitioners.html
     cta: Read the practitioner side
-    style: dark
+    image: photo-crop-team.webp
+    focus: 50% 45%
+
+web_title: The web between lab and field
+web_text: >-
+  Solid lines are partnerships and tools that exist today. Dashed lines are
+  where the connections aren't built yet. Select anything to trace it.
 
 questions_title: Three questions to ask throughout the process
+questions_image: photo-field-julius.webp
+questions_alt: Researchers testing water samples in a Kenyan maize field
 questions:
   - heading: Who is defining the problem?
     text: >-
@@ -47,3 +66,11 @@ questions:
     text: >-
       Include social scientists in design. Explicitly consider how your design
       would change outside a well-equipped lab.
+
+cases_title: Case studies
+
+join_title: Where do you fit in?
+join_text: >-
+  Tell us what you work on and see which technologies, needs and case studies
+  sit closest to you.
+join_button: Find your place in the web

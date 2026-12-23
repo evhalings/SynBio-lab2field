@@ -5,6 +5,8 @@ title: ROSALIND, Cell-Free Water Biosensing
 summary: A freeze-dried water test field-studied in Kenya.
 meta: "Lucks Lab, Northwestern · Field study: Kenya · 2023"
 lede: A paper-based test that detects contaminants like fluoride in drinking water, with no lab, no cold storage, and a color readout non-experts can interpret.
+image: photo-crop-team.webp
+image_alt: The field team standing together in a green field
 icon: icon-droplet.svg
 icon_recolor: true
 well: mist

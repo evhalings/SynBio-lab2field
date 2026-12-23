@@ -3,7 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paper Diagnostics for Viral Disease · From Lab to Field</title>
+  
+  <title>Paper Diagnostics for Viral Disease · Anneal: From Lab to Field</title>
+  <meta name="description" content="An initiative connecting synthetic biology and global development.">
+
+  <!-- What messaging apps and social sites show when someone shares a link -->
+  <meta property="og:title" content="Paper Diagnostics for Viral Disease · Anneal: From Lab to Field">
+  <meta property="og:description" content="An initiative connecting synthetic biology and global development.">
+  <meta property="og:type" content="website">
 
   <!-- Fonts: Big Shoulders Display (headings), Karla (body), Yellowtail (script).
        preconnect warms up the connection to Google before the CSS asks for fonts.
@@ -12,7 +19,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800&family=Karla:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Yellowtail&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/SynBio-lab2field/static/css/style.css">
+  
+  <link rel="stylesheet" href="/SynBio-lab2field/static/css/style.css?v=3e8cd6ca">
+  <!-- defer: download now, run after the page has been read -->
+  <script src="/SynBio-lab2field/static/js/site.js?v=3e8cd6ca" defer></script>
+  
 </head>
 <body>
   <!-- Skip link: invisible until a keyboard user tabs to it, then lets them
@@ -20,24 +31,34 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="container">
-      <a class="site-title" href="/SynBio-lab2field/index.html">From Lab to Field</a>
-      <nav aria-label="Main">
+    <div class="wide header-inner">
+      <a class="site-title" href="/SynBio-lab2field/index.html">Anneal</a>
+      <!-- Phones only: opens and closes the menu (static/js/site.js).
+           It stays hidden until that script runs, so the menu can never be
+           stuck closed. -->
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+      <nav id="menu" aria-label="Main">
         <ul class="nav-list">
+          
           <li><a href="/SynBio-lab2field/researchers.html">For researchers</a></li>
+          
           <li><a href="/SynBio-lab2field/practitioners.html">For practitioners</a></li>
-          <!-- CHANGED: now the real case-study index page -->
+          
           <li><a href="/SynBio-lab2field/case-studies/index.html">Case studies</a></li>
+          
           <li><a href="/SynBio-lab2field/about.html">About</a></li>
+          
+          <li><a class="button button--lime" href="/SynBio-lab2field/connect.html">Join the web</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- The hero block is OUTSIDE <main class="container"> so it can span the
-       full browser width. Pages that don't define a hero leave it empty. -->
+  <!-- Full-width band at the top of the page. It sits outside <main> because
+       most pages limit <main> to a readable column. -->
   
 
+  
   <main id="main" class="container">
     
 <p class="kicker"><a href="/SynBio-lab2field/case-studies/index.html">&larr; All case studies</a></p>
@@ -117,7 +138,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="wide footer-inner">
       <p>Supported by NSF SynBAS NRT Training Grant No. 2021900.
          Northwestern Center for Synthetic Biology · Engineers Without Borders Chicagoland Professional Chapter</p>
       <!-- Logos are black SVGs; CSS inverts them to white on the deep-teal footer.

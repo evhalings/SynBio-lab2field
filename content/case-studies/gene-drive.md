@@ -5,6 +5,8 @@ title: Gene Drive Mosquitoes
 summary: Mosquitoes engineered to resist malaria parasites, built with Tanzanian partners. The highest-stakes technology in this guide.
 meta: "Imperial College London + Tanzanian partners · 2025"
 lede: Mosquitoes engineered to resist malaria parasites, designed to spread the trait through wild populations.
+image: photo-mosquito-lab.webp
+image_alt: Mosquito rearing cages in a laboratory
 icon: icon-mosquito.svg
 well: dark
 care: true

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Join the web · {% endblock %}
+
+{% block scripts %}
+<script src="{{ base_url }}/static/js/web.js?v={{ version }}" defer></script>
+{% endblock %}
+
+{% block hero %}
+{% set kicker = "For researchers and practitioners" %}
+{% set title = "Find your place in the web" %}
+{% set lede = "Choose what you work on or care about, and see which technologies, needs and case studies sit closest to you." %}
+{% set width = "wide" %}
+{% include "_page_head.html" %}
+{% endblock %}
+
+{% block main_class %}{% endblock %}
+
+{% block content %}
+<!-- The form has no `action`, because there is nowhere to send it yet. web.js
+     catches the submit and draws the answers on the web below, in this browser
+     only. When a backend exists, this is the form to connect to it. -->
+<form class="wide join-form" data-join novalidate>
+  <p class="form-note">This is a preview. Nothing you enter here is saved or sent, and it disappears when you leave the page.</p>
+
+  <div class="form-about">
+    <fieldset>
+      <legend>I am a</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="role" value="Synthetic biologist" checked><span>Synthetic biologist</span></label>
+        <label class="choice"><input type="radio" name="role" value="Global development practitioner"><span>Global development practitioner</span></label>
+      </div>
+    </fieldset>
+    <label class="field">Name or organization
+      <input type="text" name="who" maxlength="40" autocomplete="organization">
+    </label>
+    <label class="field">What are you working on?
+      <textarea name="work" rows="4" maxlength="300"></textarea>
+    </label>
+  </div>
+
+  <div class="form-interests">
+    {# One group of choices for technologies, one for needs, straight from
+       web.yml, so new nodes appear in the form automatically. #}
+    {% for kind, legend in [("tech", "Technologies I use or want to use"), ("need", "Needs I work on")] %}
+    <fieldset>
+      <legend>{{ legend }}</legend>
+      <div class="choices">
+        {% for n in web.nodes if n.kind == kind %}
+        <label class="choice"><input type="checkbox" name="interest" value="{{ n.id }}"><span>{{ n.label }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+    <p class="form-error" role="alert" data-error></p>
+    <button class="button button--dark" type="submit">Show me on the web</button>
+  </div>
+</form>
+
+<section class="band-dark" id="web">
+  <div class="wide">
+    {% include "_web.html" %}
+  </div>
+</section>
+{% endblock %}
