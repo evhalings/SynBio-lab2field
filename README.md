@@ -28,7 +28,9 @@ python build.py --base-url /SynBio-lab2field
 | The interactive web: circles and lines | `content/web.yml` |
 | A case study | `content/case-studies/*.md` |
 | The other pages | `content/pages/*.md` |
-| Colors, type, layout | `static/css/style.css` |
+| Which color palette and fonts to use | `look:` in `content/site.yml` |
+| The palettes and font sets themselves | `content/themes.yml` |
+| Layout and spacing | `static/css/style.css` |
 
 ## The code
 
@@ -36,17 +38,28 @@ python build.py --base-url /SynBio-lab2field
 |---|---|
 | `build.py` | Reads `content/`, fills `templates/`, writes `docs/` |
 | `webgraph.py` | Works out where every circle and line of the web goes |
-| `static/js/hero.js` | Homepage animation: lab plate to field |
+| `themes.py` | Turns `content/themes.yml` into CSS and checks that text is readable |
+| `water.py` | Works out the wavy edges and bubbles |
+| `static/js/hero.js` | Homepage animation: lab plate to water to field |
+| `static/js/looks.js` | The "Try a look" panel, only while `switcher: true` |
 | `static/js/web.js` | Clicks on the web, and the preview form |
 | `static/js/site.js` | Phone menu, and starting animations on scroll |
 
 JavaScript is used only for things that react while someone is looking at the
 page. Everything that can be worked out ahead of time is done in Python.
 
+## Choosing the look
+
+While `switcher: true` in `content/site.yml`, every page has a "Try a look" panel
+for comparing palettes and fonts. Once you have decided, put the ids of your
+choices under `look:`, set `switcher: false` and rebuild. Do this before
+publishing: visitors then download only the fonts they need.
+
 ## Add a case study
 
 1. Copy a file in `content/case-studies/` and change its text. The top block sets
-   the title, order, photo and headline number.
+   the title, order, photo, headline number and `sources`. Check every number
+   against the original paper.
 2. In `content/web.yml`, add a node with `kind: case` and `slug:` set to the new
    file's name, plus any new labs, partners or needs, and the links between them.
 3. Build. The web lays itself out again. A misspelled link stops the build with a

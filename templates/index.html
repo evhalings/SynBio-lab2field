@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "_water.html" as water with context %}
 
 {% block scripts %}
 <script src="{{ base_url }}/static/js/hero.js?v={{ version }}" defer></script>
@@ -7,11 +8,12 @@
 
 {# ---------- HERO ----------
    <canvas> is a blank picture that JavaScript paints on. hero.js draws a
-   96-well lab plate whose wells spread out and grow into rows of a field.
+   96-well lab plate whose wells turn to water, fall, and grow into a field
+   beside a river.
    If the script never runs, the colors behind it still look finished. #}
 {% block hero %}
 <section class="hero" data-hero>
-  <canvas class="hero-canvas" role="img" aria-label="Animation: the 96 wells of a lab plate spread out and grow into rows of seedlings in a field"></canvas>
+  <canvas class="hero-canvas" role="img" aria-label="Animation: the 96 wells of a lab plate turn into drops of water, fall onto a field beside a river, and grow into rows of seedlings"></canvas>
 
   <div class="wide hero-inner">
     <h1>
@@ -33,6 +35,7 @@
     <input type="range" min="0" max="100" value="0" aria-label="Move from lab to field">
     <span>Field</span>
   </label>
+  {{ water.edge("page") }}
 </section>
 {% endblock %}
 
@@ -86,10 +89,12 @@
     </span>
   </a>
   {% endfor %}
+  {{ water.edge("band") }}
 </section>
 
 <!-- The interactive web -->
-<section class="band-dark" id="web">
+<section class="band" id="web">
+  {{ water.bubbles(make_bubbles(16, seed=3)) }}
   <div class="wide">
     <header class="section-head">
       <h2>{{ home.web_title }}</h2>
@@ -97,6 +102,7 @@
     </header>
     {% include "_web.html" %}
   </div>
+  {{ water.edge("page") }}
 </section>
 
 <!-- The three questions. <ol> because the order is meaningful. -->
@@ -109,7 +115,7 @@
     {% for q in home.questions %}
     <li>
       {# loop.index is Jinja's 1-based counter: 1, 2, 3 #}
-      <span class="badge" aria-hidden="true">{{ loop.index }}</span>
+      <span class="badge" aria-hidden="true"><span>{{ loop.index }}</span></span>
       <h3>{{ q.heading }}</h3>
       <p>{{ q.text }}</p>
     </li>
@@ -139,6 +145,7 @@
 
 <!-- Invitation to the interest form -->
 <section class="join">
+  {{ water.top("lime") }}
   <div class="wide join-inner">
     <h2>{{ home.join_title }}</h2>
     <div>

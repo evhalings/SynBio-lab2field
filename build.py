@@ -8,7 +8,9 @@ import markdown                      # converts Markdown text -> HTML
 import yaml                          # parses front matter and home.yml
 from jinja2 import Environment, FileSystemLoader  # fills HTML templates with data
 
-from webgraph import load_web        # our own file: lays out the interactive web
+from themes import load_themes       # our own files: colors and fonts,
+from water import bubbles, wave      # wavy edges and bubbles,
+from webgraph import load_web        # and the layout of the interactive web
 
 ROOT = Path(__file__).parent
 CASES = ROOT / "content" / "case-studies"   # one .md per case study
@@ -16,6 +18,7 @@ PAGES = ROOT / "content" / "pages"          # researchers, practitioners, about
 HOME = ROOT / "content" / "home.yml"        # landing-page wording
 SITE = ROOT / "content" / "site.yml"        # site name and menu, used everywhere
 WEB = ROOT / "content" / "web.yml"          # circles and lines of the web
+THEMES = ROOT / "content" / "themes.yml"    # color palettes and font sets
 OUT = ROOT / "docs"                         # GitHub Pages will serve this folder
 
 # --- Command-line option -----------------------------------------------
@@ -59,14 +62,16 @@ def base_pairs(sequence: str) -> list[tuple[str, str]]:
     return [(base, partner[base]) for base in sequence]
 
 
-def static_version() -> str:
+def static_version(extra: str) -> str:
     """Return a short fingerprint of all the CSS and JavaScript.
+
+    `extra` is the CSS made by themes.py, which is not a file in static/.
 
     Templates add it to links, as in style.css?v=3f2a9c01. When a file changes,
     the fingerprint changes, the address changes, and browsers have to fetch
     the new file instead of showing an old copy they saved earlier.
     """
-    fingerprint = hashlib.sha256()
+    fingerprint = hashlib.sha256(extra.encode())
     for path in sorted((ROOT / "static").rglob("*")):
         if path.suffix in (".css", ".js"):
             fingerprint.update(path.read_bytes())
@@ -87,8 +92,16 @@ def main() -> None:
     env = Environment(loader=FileSystemLoader(ROOT / "templates"))
     base = args.base_url
 
+    site = load_yaml(SITE)
+    themes = load_themes(THEMES, site["look"])
+
     # "Globals" are visible in every template without passing them each time.
-    env.globals.update(site=load_yaml(SITE), base_url=base, version=static_version())
+    env.globals.update(
+        site=site, base_url=base, themes=themes,
+        version=static_version(themes["css"]),
+        waves={"back": wave(crests=3, height=34, phase=1), "front": wave(crests=4, height=28, phase=0)},
+        make_bubbles=bubbles,           # templates choose how many they want
+    )
 
     # Load case studies and put them in the order set by `order:` in each
     # file's front matter (not alphabetical by filename).
@@ -112,6 +125,9 @@ def main() -> None:
 
     # Copy css/js/images across unchanged
     shutil.copytree(ROOT / "static", OUT / "static")
+
+    # The colors and fonts, written by themes.py from content/themes.yml
+    (OUT / "static" / "css" / "look.css").write_text(themes["css"], encoding="utf-8")
 
     # Empty marker file: tells GitHub Pages to serve the folder as-is
     # instead of processing it with Jekyll

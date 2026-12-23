@@ -1,0 +1,26 @@
+{# Two small "macros": functions that return HTML. Import them with
+     {% import "_water.html" as water with context %}
+   then call {{ water.edge("page") }}. The shapes come from water.py. #}
+
+{# A wavy edge at the bottom of a section. `color` is the color of the section
+   BELOW it, so that section seems to lap up over this one. #}
+{% macro edge(color) %}
+<svg class="wave" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--{{ color }})">
+  <path class="wave-back" d="{{ waves.back }}"/>
+  <path class="wave-front" d="{{ waves.front }}"/>
+</svg>
+{% endmacro %}
+
+{# The same edge above a section, in that section's own color. #}
+{% macro top(color) %}
+<svg class="wave wave--top" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--{{ color }})">
+  <path class="wave-back" d="{{ waves.back }}"/>
+  <path class="wave-front" d="{{ waves.front }}"/>
+</svg>
+{% endmacro %}
+
+{% macro bubbles(items) %}
+<div class="bubbles" aria-hidden="true">
+  {% for b in items %}<i style="left: {{ b.x }}%; top: {{ b.y }}%; width: {{ b.size }}px; --rise: {{ b.rise }}px"></i>{% endfor %}
+</div>
+{% endmacro %}

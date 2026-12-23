@@ -35,6 +35,7 @@
         <g class="node node--{{ n.kind }}" data-node="{{ n.id }}" transform="translate({{ x }} {{ y }})"
            tabindex="0" role="button" aria-label="{{ n.label }}, {{ n.kind_label }}">
           <circle class="hit" r="{{ [n.radius + 8, 24] | max }}"/>
+          <circle class="ring" r="{{ n.radius }}"/><circle class="ring" r="{{ n.radius }}"/>
           <circle class="disc" r="{{ n.radius }}"/>
           {% if n.image %}
           <clipPath id="clip-{{ d.name }}-{{ n.id }}"><circle r="{{ n.radius - 4 }}"/></clipPath>

@@ -12,6 +12,14 @@ tagline: From Lab to Field
 description: >-
   An initiative connecting synthetic biology and global development.
 
+# The look: one palette and one font set, by id, from content/themes.yml.
+# switcher: true adds the "Try a look" panel for comparing them on the page.
+# Set it to false before publishing: visitors then get only the chosen look.
+look:
+  palette: shoreline
+  fonts: clear
+  switcher: true
+
 # Main menu, in order. href is relative; the template adds base_url.
 nav:
   - label: For researchers

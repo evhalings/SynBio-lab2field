@@ -1,0 +1,155 @@
+# Color palettes and font sets. themes.py turns this file into CSS.
+# content/site.yml chooses which palette and font set the site uses.
+#
+# Every color has a JOB, not a color name, so a palette can be swapped without
+# touching the stylesheet. In CSS, `band_text` is written var(--band-text).
+#
+#   page, text, heading, link    the normal page
+#   soft, tint                   cards: a warm neutral one and a pale blue one
+#   blue, green, lime, brown     accents: lines, circles, bars, leaves
+#   lime_text                    text on top of lime
+#   number                       the big statistics
+#   sky, sky_text, sky_accent    header and the opening scene
+#   band, band_text, band_accent the wide band behind the web, and page headers
+#   panel, panel_text, panel_accent   the details panel beside the web
+#   deep, deep_text, deep_accent footer, dark buttons, "read with care" cards
+#   sun, hill_far, hill_near, soil_far, soil_near, leaf, leaf_dark, river
+#                                the parts of the opening field scene
+#
+# No palette uses pure white or pure black. themes.py measures the contrast of
+# every text color against its background and stops the build if one is too weak.
+
+palettes:
+  - id: shoreline
+    name: Shoreline
+    note: Pale sky blue, warm sand, fresh lime
+    colors:
+      {page: "#FAF6EC", text: "#24384A", heading: "#1D4568", link: "#22669B",
+       soft: "#EFE6D2", tint: "#DDEDF6",
+       blue: "#4A93C6", green: "#7FA63F", lime: "#CFE27A", lime_text: "#1D4568", brown: "#B99B74", number: "#2B78B0",
+       sky: "#CFE7F4", sky_text: "#1D4568", sky_accent: "#2470A8",
+       band: "#D3E8F4", band_text: "#1D3F5E", band_accent: "#47701B",
+       panel: "#FAF6EC", panel_text: "#24384A", panel_accent: "#47701B",
+       deep: "#2A628F", deep_text: "#FAF6EC", deep_accent: "#DDEB9A",
+       sun: "#F0E3A8", hill_far: "#9CC9E3", hill_near: "#B9D58A", soil_far: "#DCCBA4", soil_near: "#C6AC82",
+       leaf: "#A5C94B", leaf_dark: "#6E9A34", river: "#5BA6D6"}
+
+  - id: spring
+    name: Spring water
+    note: Watery blue-green with lots of lime
+    colors:
+      {page: "#F5F8F0", text: "#22403F", heading: "#17526B", link: "#1B6A87",
+       soft: "#E6EED6", tint: "#D3EBEE",
+       blue: "#3A9FC0", green: "#6FAF4A", lime: "#C9E265", lime_text: "#17465C", brown: "#B7A27A", number: "#2A82A3",
+       sky: "#D6EFEE", sky_text: "#17526B", sky_accent: "#1F7596",
+       band: "#C9E7EC", band_text: "#17465C", band_accent: "#3C6E1F",
+       panel: "#F5F8F0", panel_text: "#22403F", panel_accent: "#3C6E1F",
+       deep: "#1F6684", deep_text: "#F5F8F0", deep_accent: "#D9EC8E",
+       sun: "#E3EF9A", hill_far: "#8CCBD6", hill_near: "#A6D68C", soil_far: "#CFE0A8", soil_near: "#A9C97C",
+       leaf: "#7FBF45", leaf_dark: "#4E8F35", river: "#4DB0CF"}
+
+  - id: riverclay
+    name: River clay
+    note: Light browns and clay with a blue river
+    colors:
+      {page: "#F8F1E4", text: "#3B3A34", heading: "#2C5674", link: "#2B6590",
+       soft: "#EBDCC1", tint: "#DBE8EC",
+       blue: "#5B9BC0", green: "#8AA23F", lime: "#CFDD74", lime_text: "#2B4A5E", brown: "#A9825A", number: "#9A6A3C",
+       sky: "#EEDFC5", sky_text: "#2C5674", sky_accent: "#8D5B2E",
+       band: "#D5E5EC", band_text: "#2B4A5E", band_accent: "#56691A",
+       panel: "#F8F1E4", panel_text: "#3B3A34", panel_accent: "#56691A",
+       deep: "#335F7E", deep_text: "#F8F1E4", deep_accent: "#DEE89C",
+       sun: "#E3A978", hill_far: "#A9C7D3", hill_near: "#C5C98B", soil_far: "#D2AE80", soil_near: "#B98F61",
+       leaf: "#A9BF4C", leaf_dark: "#75892F", river: "#5B9BC0"}
+
+  - id: delta
+    name: Blue delta
+    note: The boldest blue, with bright lime
+    colors:
+      {page: "#F6F3EA", text: "#263550", heading: "#24508F", link: "#285FA8",
+       soft: "#ECE4D0", tint: "#DCE8F6",
+       blue: "#5D97DA", green: "#7DA83C", lime: "#D3E672", lime_text: "#1F3F72", brown: "#B59A72", number: "#2F6BB5",
+       sky: "#2D66AB", sky_text: "#F6F3EA", sky_accent: "#DCEB86",
+       band: "#2D66AB", band_text: "#F6F3EA", band_accent: "#DCEB86",
+       panel: "#F6F3EA", panel_text: "#263550", panel_accent: "#4B6D17",
+       deep: "#24508F", deep_text: "#F6F3EA", deep_accent: "#DCEB86",
+       sun: "#DCEB86", hill_far: "#5D97DA", hill_near: "#6FA4A0", soil_far: "#9DBB74", soil_near: "#7FA254",
+       leaf: "#D3E672", leaf_dark: "#4E7A2A", river: "#A9CDF2"}
+
+  - id: teal
+    name: Original teal
+    note: The brochure's colors, to compare
+    colors:
+      {page: "#F7F4EC", text: "#14313A", heading: "#0E3B45", link: "#1C5D63",
+       soft: "#EDE7D4", tint: "#DCEBEE",
+       blue: "#3E93A0", green: "#8AA63C", lime: "#C6DE6B", lime_text: "#0E3B45", brown: "#A89468", number: "#1C5D63",
+       sky: "#0E3B45", sky_text: "#F7F4EC", sky_accent: "#C6DE6B",
+       band: "#0E3B45", band_text: "#F7F4EC", band_accent: "#C6DE6B",
+       panel: "#1C5D63", panel_text: "#F7F4EC", panel_accent: "#C6DE6B",
+       deep: "#0E3B45", deep_text: "#F7F4EC", deep_accent: "#C6DE6B",
+       sun: "#C6DE6B", hill_far: "#3E93A0", hill_near: "#1C5D63", soil_far: "#1C5D63", soil_near: "#0E3B45",
+       leaf: "#C6DE6B", leaf_dark: "#8AA63C", river: "#3E93A0"}
+
+# display:  headlines, buttons, menu        body: everything you read
+# script:   the tagline under the name (leave it out to use the display font)
+# weight:   how bold the headlines are
+# case:     uppercase or none
+# scale:    headline size. Wide letters need a smaller number to fit
+# leading:  space between headline lines (1 = letters almost touch)
+# google:   which files to load from Google Fonts
+fonts:
+  - id: clear
+    name: Clear and friendly
+    note: Familjen Grotesk with Atkinson Hyperlegible, a typeface designed for low-vision readers
+    display: Familjen Grotesk
+    body: Atkinson Hyperlegible Next
+    weight: 700
+    case: none
+    scale: 0.8
+    leading: 1.04
+    google: ["Familjen+Grotesk:wght@500;600;700", "Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400"]
+
+  - id: round
+    name: Round and playful
+    note: Fredoka with Figtree
+    display: Fredoka
+    body: Figtree
+    weight: 600
+    case: none
+    scale: 0.8
+    leading: 1.04
+    google: ["Fredoka:wght@500;600", "Figtree:ital,wght@0,400;0,500;0,700;1,400"]
+
+  - id: storybook
+    name: Warm storybook
+    note: Young Serif with Hanken Grotesk
+    display: Young Serif
+    body: Hanken Grotesk
+    weight: 400
+    case: none
+    scale: 0.76
+    leading: 1.08
+    google: ["Young+Serif", "Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400"]
+
+  - id: handmade
+    name: Hand-lettered
+    note: Grandstander with Karla
+    display: Grandstander
+    body: Karla
+    weight: 700
+    case: none
+    scale: 0.8
+    leading: 1.04
+    google: ["Grandstander:wght@500;600;700", "Karla:ital,wght@0,400;0,500;0,700;1,400"]
+
+  - id: poster
+    name: Original poster
+    note: Big Shoulders, Karla and Yellowtail, to compare
+    display: Big Shoulders Display
+    body: Karla
+    script: Yellowtail
+    weight: 800
+    case: uppercase
+    scale: 1
+    leading: 0.95
+    google: ["Big+Shoulders+Display:wght@600;700;800", "Karla:ital,wght@0,400;0,500;0,700;1,400", "Yellowtail"]

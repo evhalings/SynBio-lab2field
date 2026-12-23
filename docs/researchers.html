@@ -12,17 +12,23 @@
   <meta property="og:description" content="An initiative connecting synthetic biology and global development.">
   <meta property="og:type" content="website">
 
-  <!-- Fonts: Big Shoulders Display (headings), Karla (body), Yellowtail (script).
+  <!-- Fonts: chosen in content/themes.yml.
        preconnect warms up the connection to Google before the CSS asks for fonts.
        display=swap shows fallback text immediately instead of blank text. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800&family=Karla:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Yellowtail&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&family=Fredoka:wght@500;600&family=Figtree:ital,wght@0,400;0,500;0,700;1,400&family=Young+Serif&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&family=Grandstander:wght@500;600;700&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Big+Shoulders+Display:wght@600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
 
   
-  <link rel="stylesheet" href="/SynBio-lab2field/static/css/style.css?v=3e8cd6ca">
+  <link rel="stylesheet" href="/SynBio-lab2field/static/css/look.css?v=84c8faa9">
+  <link rel="stylesheet" href="/SynBio-lab2field/static/css/style.css?v=84c8faa9">
+  
+  <!-- No defer: this one must run before anything is painted, so that the page
+       never flashes in one palette and then jumps to another. -->
+  <script src="/SynBio-lab2field/static/js/looks.js?v=84c8faa9"></script>
+  
   <!-- defer: download now, run after the page has been read -->
-  <script src="/SynBio-lab2field/static/js/site.js?v=3e8cd6ca" defer></script>
+  <script src="/SynBio-lab2field/static/js/site.js?v=84c8faa9" defer></script>
   
 </head>
 <body>
@@ -62,13 +68,25 @@
 
 
 
+
 <div class="page-head">
+  
+<div class="bubbles" aria-hidden="true">
+  <i style="left: 2.8%; top: 88.8%; width: 13px; --rise: 91px"></i><i style="left: 11.3%; top: 76.1%; width: 35px; --rise: 234px"></i><i style="left: 22.5%; top: 46.1%; width: 27px; --rise: 295px"></i><i style="left: 31.2%; top: 48.7%; width: 11px; --rise: 205px"></i><i style="left: 40.7%; top: 84.5%; width: 10px; --rise: 103px"></i><i style="left: 52.0%; top: 40.5%; width: 23px; --rise: 94px"></i><i style="left: 57.4%; top: 15.2%; width: 43px; --rise: 220px"></i><i style="left: 65.9%; top: 13.4%; width: 10px; --rise: 127px"></i><i style="left: 80.1%; top: 56.6%; width: 42px; --rise: 149px"></i><i style="left: 85.5%; top: 81.8%; width: 13px; --rise: 224px"></i><i style="left: 95.7%; top: 34.4%; width: 20px; --rise: 282px"></i>
+</div>
+
   <div class="container">
     <p class="kicker">For synthetic biology researchers</p>
     <h1>Why lab success doesn't guarantee field success</h1>
     <div class="rule"></div>
-    <p class="lede">Synthetic biology is producing tools directly relevant to problems communities face — water quality, food safety, disease. But the lab-to-field pathway is often built through opportunistic partnerships, and most research happens inside an academic bubble without local context.</p>
+    <p class="lede">Synthetic biology is producing tools directly relevant to problems communities face — water quality, food safety, disease. But the lab-to-field pathway is often built through opportunistic partnerships, and much of the research happens inside an academic bubble without local context.</p>
   </div>
+  
+<svg class="wave" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--page)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
 </div>
 
 
@@ -80,12 +98,12 @@
 
 
 <div class="prose">
-  <p>Across three case studies, the technologies that reached real communities shared a pattern: local partnership was built alongside the tool, not bolted on afterward.</p>
+  <p>In all three of our case studies, researchers in Kenya, Brazil and Tanzania helped carry out the work and are co-authors of the results. Three cases can't prove a rule, but they point the same way: build the local partnership alongside the tool, not afterward.</p>
 <div class="callout">Grounded in: experience on EWB water infrastructure projects in Central America — sustainable development requires community independence. A solution that requires outside experts to return isn't sustainable.</div>
 
 <h2>Three questions to ask throughout the process</h2>
 <h3>1. Who is defining the problem?</h3>
-<p>You cannot tell a community what their problem is. The most successful tools here share one trait: the in-country partnership was built alongside the tool.</p>
+<p>You cannot tell a community what their problem is. In all three case studies, researchers in the country helped carry out the work, and didn't only host it.</p>
 <h3>2. Independence or dependency?</h3>
 <p>Transferring tools from academic labs is faster. Building local capacity produces communities that can own the science.</p>
 <h3>3. How does local context change my design constraints?</h3>
@@ -130,12 +148,12 @@
 <h2>Where the connections aren't built yet</h2>
 <div class="compare">
   <div class="compare-card">
-    <div class="icon-well icon-well--mist"><img class="icon-recolor" src="/SynBio-lab2field/static/img/icon-seedling.svg" alt=""></div>
+    <div class="icon-well icon-well--mist"><span class="icon" style="-webkit-mask-image: url(/SynBio-lab2field/static/img/icon-seedling.svg); mask-image: url(/SynBio-lab2field/static/img/icon-seedling.svg)"></span></div>
     <h3>Agriculture</h3>
-    <p>Cell-free biosensor tech is proven for small molecules. About 25% of Sub-Saharan African cereal crops are contaminated with aflatoxin annually, with no farm-level test.</p>
+    <p>Cell-free sensors can already detect small molecules in water. Aflatoxin, a toxin made by mold, is <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7797627">widespread in crops across sub-Saharan Africa</a>. Quick strip tests exist, but <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11769523/">cost, supply and sensitivity limit them</a> on small farms.</p>
   </div>
   <div class="compare-card">
-    <div class="icon-well icon-well--mist"><img class="icon-recolor" src="/SynBio-lab2field/static/img/icon-soap.svg" alt=""></div>
+    <div class="icon-well icon-well--mist"><span class="icon" style="-webkit-mask-image: url(/SynBio-lab2field/static/img/icon-soap.svg); mask-image: url(/SynBio-lab2field/static/img/icon-soap.svg)"></span></div>
     <h3>Sanitation</h3>
     <p>Fecal biosensors exist, but EWB lacks community tools to verify latrine performance after deployment.</p>
   </div>
@@ -153,10 +171,16 @@
   </main>
 
   <footer class="site-footer">
+    
+<svg class="wave wave--top" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--deep)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
     <div class="wide footer-inner">
       <p>Supported by NSF SynBAS NRT Training Grant No. 2021900.
          Northwestern Center for Synthetic Biology · Engineers Without Borders Chicagoland Professional Chapter</p>
-      <!-- Logos are black SVGs; CSS inverts them to white on the deep-teal footer.
+      <!-- Logos are black SVGs; CSS inverts them to white on the dark footer.
            Alt text is the organization name, per image-inventory.md. -->
       <div class="footer-logos">
         <img src="/SynBio-lab2field/static/img/ewb-globe.svg" alt="Engineers Without Borders">
@@ -165,5 +189,94 @@
       </div>
     </div>
   </footer>
+  
+<details class="looks">
+  <summary>Try a look</summary>
+  <div class="looks-body">
+    <fieldset>
+      <legend>Colors</legend>
+      
+      <label>
+        <input type="radio" name="palette" value="shoreline" checked>
+        <b>Shoreline</b>
+        <span class="swatches">
+          <i style="background: #FAF6EC"></i><i style="background: #EFE6D2"></i><i style="background: #B99B74"></i><i style="background: #DDEDF6"></i><i style="background: #CFE7F4"></i><i style="background: #5BA6D6"></i><i style="background: #4A93C6"></i><i style="background: #2A628F"></i><i style="background: #7FA63F"></i><i style="background: #CFE27A"></i>
+        </span>
+        <small>Pale sky blue, warm sand, fresh lime</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="palette" value="spring">
+        <b>Spring water</b>
+        <span class="swatches">
+          <i style="background: #F5F8F0"></i><i style="background: #E6EED6"></i><i style="background: #B7A27A"></i><i style="background: #D3EBEE"></i><i style="background: #D6EFEE"></i><i style="background: #4DB0CF"></i><i style="background: #3A9FC0"></i><i style="background: #1F6684"></i><i style="background: #6FAF4A"></i><i style="background: #C9E265"></i>
+        </span>
+        <small>Watery blue-green with lots of lime</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="palette" value="riverclay">
+        <b>River clay</b>
+        <span class="swatches">
+          <i style="background: #F8F1E4"></i><i style="background: #EBDCC1"></i><i style="background: #A9825A"></i><i style="background: #DBE8EC"></i><i style="background: #EEDFC5"></i><i style="background: #5B9BC0"></i><i style="background: #5B9BC0"></i><i style="background: #335F7E"></i><i style="background: #8AA23F"></i><i style="background: #CFDD74"></i>
+        </span>
+        <small>Light browns and clay with a blue river</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="palette" value="delta">
+        <b>Blue delta</b>
+        <span class="swatches">
+          <i style="background: #F6F3EA"></i><i style="background: #ECE4D0"></i><i style="background: #B59A72"></i><i style="background: #DCE8F6"></i><i style="background: #2D66AB"></i><i style="background: #A9CDF2"></i><i style="background: #5D97DA"></i><i style="background: #24508F"></i><i style="background: #7DA83C"></i><i style="background: #D3E672"></i>
+        </span>
+        <small>The boldest blue, with bright lime</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="palette" value="teal">
+        <b>Original teal</b>
+        <span class="swatches">
+          <i style="background: #F7F4EC"></i><i style="background: #EDE7D4"></i><i style="background: #A89468"></i><i style="background: #DCEBEE"></i><i style="background: #0E3B45"></i><i style="background: #3E93A0"></i><i style="background: #3E93A0"></i><i style="background: #0E3B45"></i><i style="background: #8AA63C"></i><i style="background: #C6DE6B"></i>
+        </span>
+        <small>The brochure's colors, to compare</small>
+      </label>
+      
+    </fieldset>
+    <fieldset>
+      <legend>Fonts</legend>
+      
+      <label>
+        <input type="radio" name="fonts" value="clear" checked>
+        <b style="font: 700 1.35rem 'Familjen Grotesk'; text-transform: none">Clear and friendly</b>
+        <small style="font-family: 'Atkinson Hyperlegible Next'">Familjen Grotesk with Atkinson Hyperlegible, a typeface designed for low-vision readers</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="fonts" value="round">
+        <b style="font: 600 1.35rem 'Fredoka'; text-transform: none">Round and playful</b>
+        <small style="font-family: 'Figtree'">Fredoka with Figtree</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="fonts" value="storybook">
+        <b style="font: 400 1.35rem 'Young Serif'; text-transform: none">Warm storybook</b>
+        <small style="font-family: 'Hanken Grotesk'">Young Serif with Hanken Grotesk</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="fonts" value="handmade">
+        <b style="font: 700 1.35rem 'Grandstander'; text-transform: none">Hand-lettered</b>
+        <small style="font-family: 'Karla'">Grandstander with Karla</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="fonts" value="poster">
+        <b style="font: 800 1.35rem 'Big Shoulders Display'; text-transform: uppercase">Original poster</b>
+        <small style="font-family: 'Karla'">Big Shoulders, Karla and Yellowtail, to compare</small>
+      </label>
+      
+    </fieldset>
+  </div>
+</details>
 </body>
 </html>

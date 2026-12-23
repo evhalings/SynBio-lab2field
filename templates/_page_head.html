@@ -1,11 +1,14 @@
-{# The dark band at the top of every inner page.
+{# The blue band at the top of every inner page.
    Set `kicker`, `title` and `lede` before including this file.
    Optionally set `width` to "wide" to match a page with wide content. #}
+{% import "_water.html" as water with context %}
 <div class="page-head">
+  {{ water.bubbles(make_bubbles(11, seed=8)) }}
   <div class="{{ width or 'container' }}">
     <p class="kicker">{{ kicker }}</p>
     <h1>{{ title }}</h1>
     <div class="rule"></div>
     {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
   </div>
+  {{ water.edge("page") }}
 </div>

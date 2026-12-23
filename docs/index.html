@@ -12,20 +12,26 @@
   <meta property="og:description" content="An initiative connecting synthetic biology and global development.">
   <meta property="og:type" content="website">
 
-  <!-- Fonts: Big Shoulders Display (headings), Karla (body), Yellowtail (script).
+  <!-- Fonts: chosen in content/themes.yml.
        preconnect warms up the connection to Google before the CSS asks for fonts.
        display=swap shows fallback text immediately instead of blank text. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800&family=Karla:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Yellowtail&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&family=Fredoka:wght@500;600&family=Figtree:ital,wght@0,400;0,500;0,700;1,400&family=Young+Serif&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&family=Grandstander:wght@500;600;700&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Big+Shoulders+Display:wght@600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
 
   
-  <link rel="stylesheet" href="/SynBio-lab2field/static/css/style.css?v=3e8cd6ca">
-  <!-- defer: download now, run after the page has been read -->
-  <script src="/SynBio-lab2field/static/js/site.js?v=3e8cd6ca" defer></script>
+  <link rel="stylesheet" href="/SynBio-lab2field/static/css/look.css?v=84c8faa9">
+  <link rel="stylesheet" href="/SynBio-lab2field/static/css/style.css?v=84c8faa9">
   
-<script src="/SynBio-lab2field/static/js/hero.js?v=3e8cd6ca" defer></script>
-<script src="/SynBio-lab2field/static/js/web.js?v=3e8cd6ca" defer></script>
+  <!-- No defer: this one must run before anything is painted, so that the page
+       never flashes in one palette and then jumps to another. -->
+  <script src="/SynBio-lab2field/static/js/looks.js?v=84c8faa9"></script>
+  
+  <!-- defer: download now, run after the page has been read -->
+  <script src="/SynBio-lab2field/static/js/site.js?v=84c8faa9" defer></script>
+  
+<script src="/SynBio-lab2field/static/js/hero.js?v=84c8faa9" defer></script>
+<script src="/SynBio-lab2field/static/js/web.js?v=84c8faa9" defer></script>
 
 </head>
 <body>
@@ -61,7 +67,7 @@
        most pages limit <main> to a readable column. -->
   
 <section class="hero" data-hero>
-  <canvas class="hero-canvas" role="img" aria-label="Animation: the 96 wells of a lab plate spread out and grow into rows of seedlings in a field"></canvas>
+  <canvas class="hero-canvas" role="img" aria-label="Animation: the 96 wells of a lab plate turn into drops of water, fall onto a field beside a river, and grow into rows of seedlings"></canvas>
 
   <div class="wide hero-inner">
     <h1>
@@ -85,6 +91,12 @@
     <input type="range" min="0" max="100" value="0" aria-label="Move from lab to field">
     <span>Field</span>
   </label>
+  
+<svg class="wave" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--page)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
 </section>
 
 
@@ -280,10 +292,21 @@
     </span>
   </a>
   
+  
+<svg class="wave" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--band)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
 </section>
 
 <!-- The interactive web -->
-<section class="band-dark" id="web">
+<section class="band" id="web">
+  
+<div class="bubbles" aria-hidden="true">
+  <i style="left: 2.0%; top: 53.7%; width: 20px; --rise: 194px"></i><i style="left: 9.7%; top: 58.9%; width: 24px; --rise: 136px"></i><i style="left: 17.8%; top: 47.5%; width: 38px; --rise: 233px"></i><i style="left: 20.3%; top: 61.3%; width: 37px; --rise: 84px"></i><i style="left: 29.3%; top: 21.4%; width: 33px; --rise: 267px"></i><i style="left: 35.8%; top: 30.6%; width: 40px; --rise: 291px"></i><i style="left: 41.6%; top: 85.4%; width: 28px; --rise: 218px"></i><i style="left: 48.9%; top: 19.3%; width: 16px; --rise: 113px"></i><i style="left: 51.9%; top: 89.1%; width: 28px; --rise: 285px"></i><i style="left: 59.0%; top: 78.0%; width: 36px; --rise: 220px"></i><i style="left: 66.0%; top: 84.0%; width: 11px; --rise: 318px"></i><i style="left: 72.6%; top: 21.7%; width: 21px; --rise: 297px"></i><i style="left: 78.4%; top: 68.0%; width: 15px; --rise: 317px"></i><i style="left: 83.4%; top: 18.5%; width: 29px; --rise: 318px"></i><i style="left: 88.8%; top: 75.3%; width: 29px; --rise: 85px"></i><i style="left: 96.6%; top: 42.9%; width: 9px; --rise: 227px"></i>
+</div>
+
   <div class="wide">
     <header class="section-head">
       <h2>The web between lab and field</h2>
@@ -379,6 +402,7 @@
         <g class="node node--lab" data-node="lucks" transform="translate(42.2 298.4)"
            tabindex="0" role="button" aria-label="Lucks Lab, Research lab">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Lucks Lab</tspan></text>
@@ -389,6 +413,7 @@
         <g class="node node--lab" data-node="pardee" transform="translate(53.6 575.8)"
            tabindex="0" role="button" aria-label="Pardee / Collins Labs, Research lab">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Pardee /</tspan><tspan x="0" dy="16">Collins Labs</tspan></text>
@@ -399,6 +424,7 @@
         <g class="node node--lab" data-node="imperial" transform="translate(66.6 59.4)"
            tabindex="0" role="button" aria-label="Imperial College London, Research lab">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Imperial</tspan><tspan x="0" dy="16">College London</tspan></text>
@@ -409,6 +435,7 @@
         <g class="node node--tech" data-node="cellfree" transform="translate(244.9 221.2)"
            tabindex="0" role="button" aria-label="Cell-free biosensing, Technology">
           <circle class="hit" r="25"/>
+          <circle class="ring" r="17"/><circle class="ring" r="17"/>
           <circle class="disc" r="17"/>
           
           <text y="35"><tspan x="0" dy="0">Cell-free</tspan><tspan x="0" dy="16">biosensing</tspan></text>
@@ -419,6 +446,7 @@
         <g class="node node--tech" data-node="freezedry" transform="translate(213.6 433.5)"
            tabindex="0" role="button" aria-label="Freeze-dried reactions, Technology">
           <circle class="hit" r="25"/>
+          <circle class="ring" r="17"/><circle class="ring" r="17"/>
           <circle class="disc" r="17"/>
           
           <text y="35"><tspan x="0" dy="0">Freeze-dried</tspan><tspan x="0" dy="16">reactions</tspan></text>
@@ -429,6 +457,7 @@
         <g class="node node--tech" data-node="paper" transform="translate(210.8 600.5)"
            tabindex="0" role="button" aria-label="Paper RNA sensors, Technology">
           <circle class="hit" r="25"/>
+          <circle class="ring" r="17"/><circle class="ring" r="17"/>
           <circle class="disc" r="17"/>
           
           <text y="35"><tspan x="0" dy="0">Paper RNA</tspan><tspan x="0" dy="16">sensors</tspan></text>
@@ -439,6 +468,7 @@
         <g class="node node--tech" data-node="genedrive" transform="translate(297.3 48.2)"
            tabindex="0" role="button" aria-label="Gene drive, Technology">
           <circle class="hit" r="25"/>
+          <circle class="ring" r="17"/><circle class="ring" r="17"/>
           <circle class="disc" r="17"/>
           
           <text y="35"><tspan x="0" dy="0">Gene drive</tspan></text>
@@ -449,6 +479,7 @@
         <g class="node node--tech" data-node="fecal" transform="translate(306.2 497.4)"
            tabindex="0" role="button" aria-label="Fecal biosensors, Technology">
           <circle class="hit" r="25"/>
+          <circle class="ring" r="17"/><circle class="ring" r="17"/>
           <circle class="disc" r="17"/>
           
           <text y="35"><tspan x="0" dy="0">Fecal</tspan><tspan x="0" dy="16">biosensors</tspan></text>
@@ -459,6 +490,7 @@
         <g class="node node--case" data-node="rosalind" transform="translate(441.9 305.9)"
            tabindex="0" role="button" aria-label="ROSALIND, Case study">
           <circle class="hit" r="50"/>
+          <circle class="ring" r="42"/><circle class="ring" r="42"/>
           <circle class="disc" r="42"/>
           
           <clipPath id="clip-wide-rosalind"><circle r="38"/></clipPath>
@@ -474,6 +506,7 @@
         <g class="node node--case" data-node="paperdx" transform="translate(495.1 572.0)"
            tabindex="0" role="button" aria-label="Paper diagnostics, Case study">
           <circle class="hit" r="50"/>
+          <circle class="ring" r="42"/><circle class="ring" r="42"/>
           <circle class="disc" r="42"/>
           
           <clipPath id="clip-wide-paperdx"><circle r="38"/></clipPath>
@@ -489,6 +522,7 @@
         <g class="node node--case" data-node="mosquito" transform="translate(518.2 51.6)"
            tabindex="0" role="button" aria-label="Gene drive mosquitoes, Case study">
           <circle class="hit" r="50"/>
+          <circle class="ring" r="42"/><circle class="ring" r="42"/>
           <circle class="disc" r="42"/>
           
           <clipPath id="clip-wide-mosquito"><circle r="38"/></clipPath>
@@ -504,6 +538,7 @@
         <g class="node node--partner" data-node="kenya" transform="translate(666.3 276.0)"
            tabindex="0" role="button" aria-label="Kenyan co-investigators, Field partner">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Kenyan co-</tspan><tspan x="0" dy="16">investigators</tspan></text>
@@ -514,6 +549,7 @@
         <g class="node node--partner" data-node="fiocruz" transform="translate(749.9 589.9)"
            tabindex="0" role="button" aria-label="Fiocruz, Field partner">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Fiocruz</tspan></text>
@@ -524,6 +560,7 @@
         <g class="node node--partner" data-node="ifakara" transform="translate(712.4 48.5)"
            tabindex="0" role="button" aria-label="Ifakara Health Institute, Field partner">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Ifakara Health</tspan><tspan x="0" dy="16">Institute</tspan></text>
@@ -534,6 +571,7 @@
         <g class="node node--partner" data-node="ewb" transform="translate(650.1 413.2)"
            tabindex="0" role="button" aria-label="Engineers Without Borders, Field partner">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Engineers</tspan><tspan x="0" dy="16">Without Borders</tspan></text>
@@ -544,6 +582,7 @@
         <g class="node node--need" data-node="water" transform="translate(882.6 310.6)"
            tabindex="0" role="button" aria-label="Safe drinking water, Need">
           <circle class="hit" r="33"/>
+          <circle class="ring" r="25"/><circle class="ring" r="25"/>
           <circle class="disc" r="25"/>
           
           <image href="/SynBio-lab2field/static/img/hub-droplet.svg" x="-14" y="-14" width="28" height="28"/>
@@ -556,6 +595,7 @@
         <g class="node node--need" data-node="virus" transform="translate(875.0 645.0)"
            tabindex="0" role="button" aria-label="Viral outbreaks, Need">
           <circle class="hit" r="33"/>
+          <circle class="ring" r="25"/><circle class="ring" r="25"/>
           <circle class="disc" r="25"/>
           
           <image href="/SynBio-lab2field/static/img/hub-pathogen.svg" x="-14" y="-14" width="28" height="28"/>
@@ -568,6 +608,7 @@
         <g class="node node--need" data-node="malaria" transform="translate(812.8 48.8)"
            tabindex="0" role="button" aria-label="Malaria, Need">
           <circle class="hit" r="33"/>
+          <circle class="ring" r="25"/><circle class="ring" r="25"/>
           <circle class="disc" r="25"/>
           
           <image href="/SynBio-lab2field/static/img/hub-mosquito.svg" x="-14" y="-14" width="28" height="28"/>
@@ -580,6 +621,7 @@
         <g class="node node--need" data-node="aflatoxin" transform="translate(890.2 158.4)"
            tabindex="0" role="button" aria-label="Food safety, Need">
           <circle class="hit" r="33"/>
+          <circle class="ring" r="25"/><circle class="ring" r="25"/>
           <circle class="disc" r="25"/>
           
           <image href="/SynBio-lab2field/static/img/hub-seedling.svg" x="-14" y="-14" width="28" height="28"/>
@@ -592,6 +634,7 @@
         <g class="node node--need" data-node="sanitation" transform="translate(894.0 492.8)"
            tabindex="0" role="button" aria-label="Sanitation, Need">
           <circle class="hit" r="33"/>
+          <circle class="ring" r="25"/><circle class="ring" r="25"/>
           <circle class="disc" r="25"/>
           
           <image href="/SynBio-lab2field/static/img/hub-soap.svg" x="-14" y="-14" width="28" height="28"/>
@@ -670,6 +713,7 @@
         <g class="node node--lab" data-node="lucks" transform="translate(194.8 21)"
            tabindex="0" role="button" aria-label="Lucks Lab, Research lab">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Lucks Lab</tspan></text>
@@ -680,6 +724,7 @@
         <g class="node node--lab" data-node="pardee" transform="translate(299.4 21)"
            tabindex="0" role="button" aria-label="Pardee / Collins Labs, Research lab">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Pardee /</tspan><tspan x="0" dy="16">Collins Labs</tspan></text>
@@ -690,6 +735,7 @@
         <g class="node node--lab" data-node="imperial" transform="translate(61.2 88.4)"
            tabindex="0" role="button" aria-label="Imperial College London, Research lab">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Imperial</tspan><tspan x="0" dy="16">College London</tspan></text>
@@ -700,6 +746,7 @@
         <g class="node node--tech" data-node="cellfree" transform="translate(158.8 298.6)"
            tabindex="0" role="button" aria-label="Cell-free biosensing, Technology">
           <circle class="hit" r="25"/>
+          <circle class="ring" r="17"/><circle class="ring" r="17"/>
           <circle class="disc" r="17"/>
           
           <text y="35"><tspan x="0" dy="0">Cell-free</tspan><tspan x="0" dy="16">biosensing</tspan></text>
@@ -710,6 +757,7 @@
         <g class="node node--tech" data-node="freezedry" transform="translate(251.4 311.4)"
            tabindex="0" role="button" aria-label="Freeze-dried reactions, Technology">
           <circle class="hit" r="25"/>
+          <circle class="ring" r="17"/><circle class="ring" r="17"/>
           <circle class="disc" r="17"/>
           
           <text y="35"><tspan x="0" dy="0">Freeze-dried</tspan><tspan x="0" dy="16">reactions</tspan></text>
@@ -720,6 +768,7 @@
         <g class="node node--tech" data-node="paper" transform="translate(299.3 230.4)"
            tabindex="0" role="button" aria-label="Paper RNA sensors, Technology">
           <circle class="hit" r="25"/>
+          <circle class="ring" r="17"/><circle class="ring" r="17"/>
           <circle class="disc" r="17"/>
           
           <text y="35"><tspan x="0" dy="0">Paper RNA</tspan><tspan x="0" dy="16">sensors</tspan></text>
@@ -730,6 +779,7 @@
         <g class="node node--tech" data-node="genedrive" transform="translate(46.0 259.4)"
            tabindex="0" role="button" aria-label="Gene drive, Technology">
           <circle class="hit" r="25"/>
+          <circle class="ring" r="17"/><circle class="ring" r="17"/>
           <circle class="disc" r="17"/>
           
           <text y="35"><tspan x="0" dy="0">Gene drive</tspan></text>
@@ -740,6 +790,7 @@
         <g class="node node--tech" data-node="fecal" transform="translate(344.0 311.4)"
            tabindex="0" role="button" aria-label="Fecal biosensors, Technology">
           <circle class="hit" r="25"/>
+          <circle class="ring" r="17"/><circle class="ring" r="17"/>
           <circle class="disc" r="17"/>
           
           <text y="35"><tspan x="0" dy="0">Fecal</tspan><tspan x="0" dy="16">biosensors</tspan></text>
@@ -750,6 +801,7 @@
         <g class="node node--case" data-node="rosalind" transform="translate(202.5 519.1)"
            tabindex="0" role="button" aria-label="ROSALIND, Case study">
           <circle class="hit" r="50"/>
+          <circle class="ring" r="42"/><circle class="ring" r="42"/>
           <circle class="disc" r="42"/>
           
           <clipPath id="clip-tall-rosalind"><circle r="38"/></clipPath>
@@ -765,6 +817,7 @@
         <g class="node node--case" data-node="paperdx" transform="translate(295.5 499.9)"
            tabindex="0" role="button" aria-label="Paper diagnostics, Case study">
           <circle class="hit" r="50"/>
+          <circle class="ring" r="42"/><circle class="ring" r="42"/>
           <circle class="disc" r="42"/>
           
           <clipPath id="clip-tall-paperdx"><circle r="38"/></clipPath>
@@ -780,6 +833,7 @@
         <g class="node node--case" data-node="mosquito" transform="translate(50.0 508.4)"
            tabindex="0" role="button" aria-label="Gene drive mosquitoes, Case study">
           <circle class="hit" r="50"/>
+          <circle class="ring" r="42"/><circle class="ring" r="42"/>
           <circle class="disc" r="42"/>
           
           <clipPath id="clip-tall-mosquito"><circle r="38"/></clipPath>
@@ -795,6 +849,7 @@
         <g class="node node--partner" data-node="kenya" transform="translate(189.0 670.0)"
            tabindex="0" role="button" aria-label="Kenyan co-investigators, Field partner">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Kenyan co-</tspan><tspan x="0" dy="16">investigators</tspan></text>
@@ -805,6 +860,7 @@
         <g class="node node--partner" data-node="fiocruz" transform="translate(307.0 684.6)"
            tabindex="0" role="button" aria-label="Fiocruz, Field partner">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Fiocruz</tspan></text>
@@ -815,6 +871,7 @@
         <g class="node node--partner" data-node="ifakara" transform="translate(61.2 728.1)"
            tabindex="0" role="button" aria-label="Ifakara Health Institute, Field partner">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Ifakara Health</tspan><tspan x="0" dy="16">Institute</tspan></text>
@@ -825,6 +882,7 @@
         <g class="node node--partner" data-node="ewb" transform="translate(292.3 743.0)"
            tabindex="0" role="button" aria-label="Engineers Without Borders, Field partner">
           <circle class="hit" r="24"/>
+          <circle class="ring" r="13"/><circle class="ring" r="13"/>
           <circle class="disc" r="13"/>
           
           <text y="31"><tspan x="0" dy="0">Engineers</tspan><tspan x="0" dy="16">Without Borders</tspan></text>
@@ -835,6 +893,7 @@
         <g class="node node--need" data-node="water" transform="translate(240.3 828.0)"
            tabindex="0" role="button" aria-label="Safe drinking water, Need">
           <circle class="hit" r="33"/>
+          <circle class="ring" r="25"/><circle class="ring" r="25"/>
           <circle class="disc" r="25"/>
           
           <image href="/SynBio-lab2field/static/img/hub-droplet.svg" x="-14" y="-14" width="28" height="28"/>
@@ -847,6 +906,7 @@
         <g class="node node--need" data-node="virus" transform="translate(296.2 925)"
            tabindex="0" role="button" aria-label="Viral outbreaks, Need">
           <circle class="hit" r="33"/>
+          <circle class="ring" r="25"/><circle class="ring" r="25"/>
           <circle class="disc" r="25"/>
           
           <image href="/SynBio-lab2field/static/img/hub-pathogen.svg" x="-14" y="-14" width="28" height="28"/>
@@ -859,6 +919,7 @@
         <g class="node node--need" data-node="malaria" transform="translate(36.8 918.7)"
            tabindex="0" role="button" aria-label="Malaria, Need">
           <circle class="hit" r="33"/>
+          <circle class="ring" r="25"/><circle class="ring" r="25"/>
           <circle class="disc" r="25"/>
           
           <image href="/SynBio-lab2field/static/img/hub-mosquito.svg" x="-14" y="-14" width="28" height="28"/>
@@ -871,6 +932,7 @@
         <g class="node node--need" data-node="aflatoxin" transform="translate(140.1 925)"
            tabindex="0" role="button" aria-label="Food safety, Need">
           <circle class="hit" r="33"/>
+          <circle class="ring" r="25"/><circle class="ring" r="25"/>
           <circle class="disc" r="25"/>
           
           <image href="/SynBio-lab2field/static/img/hub-seedling.svg" x="-14" y="-14" width="28" height="28"/>
@@ -883,6 +945,7 @@
         <g class="node node--need" data-node="sanitation" transform="translate(336.7 844.0)"
            tabindex="0" role="button" aria-label="Sanitation, Need">
           <circle class="hit" r="33"/>
+          <circle class="ring" r="25"/><circle class="ring" r="25"/>
           <circle class="disc" r="25"/>
           
           <image href="/SynBio-lab2field/static/img/hub-soap.svg" x="-14" y="-14" width="28" height="28"/>
@@ -900,7 +963,7 @@
       <h3>Where the connections aren't built yet</h3>
       <ul class="web-list">
         
-        <li class="is-gap"><strong>Cell-free biosensing to Food safety</strong>Proven for small molecules, but there is no farm-level aflatoxin test</li>
+        <li class="is-gap"><strong>Cell-free biosensing to Food safety</strong>Cell-free sensors can detect small molecules, but we know of no cell-free aflatoxin test in regular use on farms</li>
         
         <li class="is-gap"><strong>Fecal biosensors to Sanitation</strong>The sensors exist, but not as a tool communities can use</li>
         
@@ -918,9 +981,9 @@
       
       <li><strong>Cell-free biosensing to ROSALIND:</strong> The sensing platform inside the test</li>
       
-      <li><strong>Freeze-dried reactions to ROSALIND:</strong> No cold chain required</li>
+      <li><strong>Freeze-dried reactions to ROSALIND:</strong> Freeze-dried to store and ship more easily</li>
       
-      <li><strong>ROSALIND to Kenyan co-investigators:</strong> Co-investigators embedded from the start</li>
+      <li><strong>ROSALIND to Kenyan co-investigators:</strong> Kenyan researchers worked on the study and are co-authors</li>
       
       <li><strong>ROSALIND to Safe drinking water:</strong> 57 water samples tested across 36 households</li>
       
@@ -928,25 +991,25 @@
       
       <li><strong>Paper RNA sensors to Paper diagnostics:</strong> The sensing platform inside the test</li>
       
-      <li><strong>Freeze-dried reactions to Paper diagnostics:</strong> Freeze-dried onto paper</li>
+      <li><strong>Freeze-dried reactions to Paper diagnostics:</strong> Can be freeze-dried, though the Recife study did not use that version</li>
       
-      <li><strong>Paper diagnostics to Fiocruz:</strong> In-country expertise shaped the design</li>
+      <li><strong>Paper diagnostics to Fiocruz:</strong> Led the Brazilian side of the study</li>
       
-      <li><strong>Paper diagnostics to Viral outbreaks:</strong> 268 patient samples tested during an active outbreak</li>
+      <li><strong>Paper diagnostics to Viral outbreaks:</strong> 268 patient samples from the 2015–16 Zika outbreak</li>
       
       <li><strong>Imperial College London to Gene drive mosquitoes:</strong> Developed with Tanzanian partners</li>
       
-      <li><strong>Gene drive to Gene drive mosquitoes:</strong> How the trait is designed to spread</li>
+      <li><strong>Gene drive to Gene drive mosquitoes:</strong> How the trait could one day spread</li>
       
-      <li><strong>Gene drive mosquitoes to Ifakara Health Institute:</strong> Tanzanian scientists are co-creators</li>
+      <li><strong>Gene drive mosquitoes to Ifakara Health Institute:</strong> Engineered at its Bagamoyo campus, with Tanzanian scientists helping to lead</li>
       
-      <li><strong>Gene drive mosquitoes to Malaria:</strong> Engineered to resist malaria parasites</li>
+      <li><strong>Gene drive mosquitoes to Malaria:</strong> Engineered to slow parasite growth</li>
       
       <li><strong>Engineers Without Borders to Safe drinking water:</strong> Water infrastructure projects in Central America</li>
       
       <li><strong>Engineers Without Borders to Sanitation:</strong> Lacks community tools to verify latrine performance</li>
       
-      <li><strong>Cell-free biosensing to Food safety (not built yet):</strong> Proven for small molecules, but there is no farm-level aflatoxin test</li>
+      <li><strong>Cell-free biosensing to Food safety (not built yet):</strong> Cell-free sensors can detect small molecules, but we know of no cell-free aflatoxin test in regular use on farms</li>
       
       <li><strong>Fecal biosensors to Sanitation (not built yet):</strong> The sensors exist, but not as a tool communities can use</li>
       
@@ -954,9 +1017,15 @@
   </details>
 
   <!-- The data web.js reads. The browser does not run or show it. -->
-  <script type="application/json" data-web-json>{"nodes": {"lucks": {"kind": "lab", "kind_label": "Research lab", "label": "Lucks Lab", "text": "Northwestern University. Developed the ROSALIND water test.", "slug": null, "radius": 13}, "pardee": {"kind": "lab", "kind_label": "Research lab", "label": "Pardee / Collins Labs", "text": "Developed paper-based tests for viral disease, originally for Zika.", "slug": null, "radius": 13}, "imperial": {"kind": "lab", "kind_label": "Research lab", "label": "Imperial College London", "text": "Works with Tanzanian partners on gene drive mosquitoes.", "slug": null, "radius": 13}, "cellfree": {"kind": "tech", "kind_label": "Technology", "label": "Cell-free biosensing", "text": "A cell-free RNA biosensing platform. Because it is cell-free, there is no GMO release.", "slug": null, "radius": 17}, "freezedry": {"kind": "tech", "kind_label": "Technology", "label": "Freeze-dried reactions", "text": "Freeze-drying removes the need for a cold chain.", "slug": null, "radius": 17}, "paper": {"kind": "tech", "kind_label": "Technology", "label": "Paper RNA sensors", "text": "RNA sensors freeze-dried onto paper with a color readout, programmable to pathogen sequences.", "slug": null, "radius": 17}, "genedrive": {"kind": "tech", "kind_label": "Technology", "label": "Gene drive", "text": "A modification designed to spread through wild populations. It carries the highest regulatory and ethical stakes in this guide.", "slug": null, "radius": 17}, "fecal": {"kind": "tech", "kind_label": "Technology", "label": "Fecal biosensors", "text": "Fecal biosensors exist, but Engineers Without Borders lacks community tools to verify latrine performance after deployment.", "slug": null, "radius": 17}, "rosalind": {"kind": "case", "kind_label": "Case study", "label": "ROSALIND", "text": "A freeze-dried water test field-studied in Kenya.", "slug": "rosalind", "radius": 42}, "paperdx": {"kind": "case", "kind_label": "Case study", "label": "Paper diagnostics", "text": "A portable viral test used live during the 2015–16 outbreak in Recife, Brazil.", "slug": "paper-diagnostics", "radius": 42}, "mosquito": {"kind": "case", "kind_label": "Case study", "label": "Gene drive mosquitoes", "text": "Mosquitoes engineered to resist malaria parasites. Field release has not yet occurred anywhere.", "slug": "gene-drive", "radius": 42}, "kenya": {"kind": "partner", "kind_label": "Field partner", "label": "Kenyan co-investigators", "text": "Embedded in the ROSALIND study from the start, in Nakuru County.", "slug": null, "radius": 13}, "fiocruz": {"kind": "partner", "kind_label": "Field partner", "label": "Fiocruz", "text": "The Brazilian public health institute, a partner from the planning stage.", "slug": null, "radius": 13}, "ifakara": {"kind": "partner", "kind_label": "Field partner", "label": "Ifakara Health Institute", "text": "Home of the insectary in Bagamoyo, Tanzania, where the engineering was done.", "slug": null, "radius": 13}, "ewb": {"kind": "partner", "kind_label": "Field partner", "label": "Engineers Without Borders", "text": "Its water infrastructure projects in Central America are the experience behind this guide.", "slug": null, "radius": 13}, "water": {"kind": "need", "kind_label": "Need", "label": "Safe drinking water", "text": "Detecting contaminants like fluoride in drinking water, without a lab.", "slug": null, "radius": 25}, "virus": {"kind": "need", "kind_label": "Need", "label": "Viral outbreaks", "text": "Testing patients during an outbreak without a PCR supply chain.", "slug": null, "radius": 25}, "malaria": {"kind": "need", "kind_label": "Need", "label": "Malaria", "text": "Stopping mosquitoes from passing on malaria parasites.", "slug": null, "radius": 25}, "aflatoxin": {"kind": "need", "kind_label": "Need", "label": "Food safety", "text": "About 25% of Sub-Saharan African cereal crops are contaminated with aflatoxin annually, with no farm-level test.", "slug": null, "radius": 25}, "sanitation": {"kind": "need", "kind_label": "Need", "label": "Sanitation", "text": "Knowing whether a latrine still performs after it has been built.", "slug": null, "radius": 25}}, "links": [{"a": "lucks", "b": "rosalind", "note": "Designed at Northwestern", "gap": false, "a_label": "Lucks Lab", "b_label": "ROSALIND"}, {"a": "cellfree", "b": "rosalind", "note": "The sensing platform inside the test", "gap": false, "a_label": "Cell-free biosensing", "b_label": "ROSALIND"}, {"a": "freezedry", "b": "rosalind", "note": "No cold chain required", "gap": false, "a_label": "Freeze-dried reactions", "b_label": "ROSALIND"}, {"a": "rosalind", "b": "kenya", "note": "Co-investigators embedded from the start", "gap": false, "a_label": "ROSALIND", "b_label": "Kenyan co-investigators"}, {"a": "rosalind", "b": "water", "note": "57 water samples tested across 36 households", "gap": false, "a_label": "ROSALIND", "b_label": "Safe drinking water"}, {"a": "pardee", "b": "paperdx", "note": "Developed the test", "gap": false, "a_label": "Pardee / Collins Labs", "b_label": "Paper diagnostics"}, {"a": "paper", "b": "paperdx", "note": "The sensing platform inside the test", "gap": false, "a_label": "Paper RNA sensors", "b_label": "Paper diagnostics"}, {"a": "freezedry", "b": "paperdx", "note": "Freeze-dried onto paper", "gap": false, "a_label": "Freeze-dried reactions", "b_label": "Paper diagnostics"}, {"a": "paperdx", "b": "fiocruz", "note": "In-country expertise shaped the design", "gap": false, "a_label": "Paper diagnostics", "b_label": "Fiocruz"}, {"a": "paperdx", "b": "virus", "note": "268 patient samples tested during an active outbreak", "gap": false, "a_label": "Paper diagnostics", "b_label": "Viral outbreaks"}, {"a": "imperial", "b": "mosquito", "note": "Developed with Tanzanian partners", "gap": false, "a_label": "Imperial College London", "b_label": "Gene drive mosquitoes"}, {"a": "genedrive", "b": "mosquito", "note": "How the trait is designed to spread", "gap": false, "a_label": "Gene drive", "b_label": "Gene drive mosquitoes"}, {"a": "mosquito", "b": "ifakara", "note": "Tanzanian scientists are co-creators", "gap": false, "a_label": "Gene drive mosquitoes", "b_label": "Ifakara Health Institute"}, {"a": "mosquito", "b": "malaria", "note": "Engineered to resist malaria parasites", "gap": false, "a_label": "Gene drive mosquitoes", "b_label": "Malaria"}, {"a": "ewb", "b": "water", "note": "Water infrastructure projects in Central America", "gap": false, "a_label": "Engineers Without Borders", "b_label": "Safe drinking water"}, {"a": "ewb", "b": "sanitation", "note": "Lacks community tools to verify latrine performance", "gap": false, "a_label": "Engineers Without Borders", "b_label": "Sanitation"}, {"a": "cellfree", "b": "aflatoxin", "note": "Proven for small molecules, but there is no farm-level aflatoxin test", "gap": true, "a_label": "Cell-free biosensing", "b_label": "Food safety"}, {"a": "fecal", "b": "sanitation", "note": "The sensors exist, but not as a tool communities can use", "gap": true, "a_label": "Fecal biosensors", "b_label": "Sanitation"}], "drawings": {"wide": {"width": 940, "height": 700, "flow": "x", "spots": {"lucks": [42.2, 298.4], "pardee": [53.6, 575.8], "imperial": [66.6, 59.4], "cellfree": [244.9, 221.2], "freezedry": [213.6, 433.5], "paper": [210.8, 600.5], "genedrive": [297.3, 48.2], "fecal": [306.2, 497.4], "rosalind": [441.9, 305.9], "paperdx": [495.1, 572.0], "mosquito": [518.2, 51.6], "kenya": [666.3, 276.0], "fiocruz": [749.9, 589.9], "ifakara": [712.4, 48.5], "ewb": [650.1, 413.2], "water": [882.6, 310.6], "virus": [875.0, 645.0], "malaria": [812.8, 48.8], "aflatoxin": [890.2, 158.4], "sanitation": [894.0, 492.8]}}, "tall": {"width": 390, "height": 980, "flow": "y", "spots": {"lucks": [194.8, 21], "pardee": [299.4, 21], "imperial": [61.2, 88.4], "cellfree": [158.8, 298.6], "freezedry": [251.4, 311.4], "paper": [299.3, 230.4], "genedrive": [46.0, 259.4], "fecal": [344.0, 311.4], "rosalind": [202.5, 519.1], "paperdx": [295.5, 499.9], "mosquito": [50.0, 508.4], "kenya": [189.0, 670.0], "fiocruz": [307.0, 684.6], "ifakara": [61.2, 728.1], "ewb": [292.3, 743.0], "water": [240.3, 828.0], "virus": [296.2, 925], "malaria": [36.8, 918.7], "aflatoxin": [140.1, 925], "sanitation": [336.7, 844.0]}}}}</script>
+  <script type="application/json" data-web-json>{"nodes": {"lucks": {"kind": "lab", "kind_label": "Research lab", "label": "Lucks Lab", "text": "Northwestern University. Developed the ROSALIND water test.", "slug": null, "radius": 13}, "pardee": {"kind": "lab", "kind_label": "Research lab", "label": "Pardee / Collins Labs", "text": "Developed paper-based tests for viral disease, originally for Zika.", "slug": null, "radius": 13}, "imperial": {"kind": "lab", "kind_label": "Research lab", "label": "Imperial College London", "text": "Works with the Ifakara Health Institute in Tanzania on gene drive mosquitoes.", "slug": null, "radius": 13}, "cellfree": {"kind": "tech", "kind_label": "Technology", "label": "Cell-free biosensing", "text": "Biological sensors that work outside living cells. With no living organism in the test, there is no GMO release.", "slug": null, "radius": 17}, "freezedry": {"kind": "tech", "kind_label": "Technology", "label": "Freeze-dried reactions", "text": "Freeze-drying makes tests easier to store and ship. Heat can still damage them, so they are not yet fully free of the cold chain.", "slug": null, "radius": 17}, "paper": {"kind": "tech", "kind_label": "Technology", "label": "Paper RNA sensors", "text": "RNA sensors on paper discs that change color, and can be reprogrammed for different pathogens.", "slug": null, "radius": 17}, "genedrive": {"kind": "tech", "kind_label": "Technology", "label": "Gene drive", "text": "A way to make a trait spread through wild populations. None has ever been released. It carries the highest regulatory and ethical stakes in this guide.", "slug": null, "radius": 17}, "fecal": {"kind": "tech", "kind_label": "Technology", "label": "Fecal biosensors", "text": "Fecal biosensors exist, but Engineers Without Borders lacks community tools to verify latrine performance after deployment.", "slug": null, "radius": 17}, "rosalind": {"kind": "case", "kind_label": "Case study", "label": "ROSALIND", "text": "A freeze-dried water test that households in Kenya used to check their own water for fluoride.", "slug": "rosalind", "radius": 42}, "paperdx": {"kind": "case", "kind_label": "Case study", "label": "Paper diagnostics", "text": "A paper-based Zika test, evaluated in Recife, Brazil, on patient samples from the 2015–16 outbreak.", "slug": "paper-diagnostics", "radius": 42}, "mosquito": {"kind": "case", "kind_label": "Case study", "label": "Gene drive mosquitoes", "text": "Mosquitoes engineered in Tanzania to hold back malaria parasites. Still in the lab: no field release has happened.", "slug": "gene-drive", "radius": 42}, "kenya": {"kind": "partner", "kind_label": "Field partner", "label": "Kenyan co-investigators", "text": "Researchers from Kenyan universities who worked on the fluoride study in Nakuru County and are co-authors.", "slug": null, "radius": 13}, "fiocruz": {"kind": "partner", "kind_label": "Field partner", "label": "Fiocruz", "text": "The Brazilian public health institute. Its researchers led the Brazilian side of the Zika test study.", "slug": null, "radius": 13}, "ifakara": {"kind": "partner", "kind_label": "Field partner", "label": "Ifakara Health Institute", "text": "The Tanzanian institute whose Bagamoyo campus holds the contained lab where the engineering was done.", "slug": null, "radius": 13}, "ewb": {"kind": "partner", "kind_label": "Field partner", "label": "Engineers Without Borders", "text": "Its water infrastructure projects in Central America are the experience behind this guide.", "slug": null, "radius": 13}, "water": {"kind": "need", "kind_label": "Need", "label": "Safe drinking water", "text": "Detecting contaminants like fluoride in drinking water, without a lab.", "slug": null, "radius": 25}, "virus": {"kind": "need", "kind_label": "Need", "label": "Viral outbreaks", "text": "Testing patients where PCR machines and supplies are hard to get.", "slug": null, "radius": 25}, "malaria": {"kind": "need", "kind_label": "Need", "label": "Malaria", "text": "Reducing how often mosquitoes pass on malaria parasites.", "slug": null, "radius": 25}, "aflatoxin": {"kind": "need", "kind_label": "Need", "label": "Food safety", "text": "Aflatoxin, a mold toxin, is widespread in crops across sub-Saharan Africa. Quick strip tests exist, but few suit small farms.", "slug": null, "radius": 25}, "sanitation": {"kind": "need", "kind_label": "Need", "label": "Sanitation", "text": "Knowing whether a latrine still performs after it has been built.", "slug": null, "radius": 25}}, "links": [{"a": "lucks", "b": "rosalind", "note": "Designed at Northwestern", "gap": false, "a_label": "Lucks Lab", "b_label": "ROSALIND"}, {"a": "cellfree", "b": "rosalind", "note": "The sensing platform inside the test", "gap": false, "a_label": "Cell-free biosensing", "b_label": "ROSALIND"}, {"a": "freezedry", "b": "rosalind", "note": "Freeze-dried to store and ship more easily", "gap": false, "a_label": "Freeze-dried reactions", "b_label": "ROSALIND"}, {"a": "rosalind", "b": "kenya", "note": "Kenyan researchers worked on the study and are co-authors", "gap": false, "a_label": "ROSALIND", "b_label": "Kenyan co-investigators"}, {"a": "rosalind", "b": "water", "note": "57 water samples tested across 36 households", "gap": false, "a_label": "ROSALIND", "b_label": "Safe drinking water"}, {"a": "pardee", "b": "paperdx", "note": "Developed the test", "gap": false, "a_label": "Pardee / Collins Labs", "b_label": "Paper diagnostics"}, {"a": "paper", "b": "paperdx", "note": "The sensing platform inside the test", "gap": false, "a_label": "Paper RNA sensors", "b_label": "Paper diagnostics"}, {"a": "freezedry", "b": "paperdx", "note": "Can be freeze-dried, though the Recife study did not use that version", "gap": false, "a_label": "Freeze-dried reactions", "b_label": "Paper diagnostics"}, {"a": "paperdx", "b": "fiocruz", "note": "Led the Brazilian side of the study", "gap": false, "a_label": "Paper diagnostics", "b_label": "Fiocruz"}, {"a": "paperdx", "b": "virus", "note": "268 patient samples from the 2015–16 Zika outbreak", "gap": false, "a_label": "Paper diagnostics", "b_label": "Viral outbreaks"}, {"a": "imperial", "b": "mosquito", "note": "Developed with Tanzanian partners", "gap": false, "a_label": "Imperial College London", "b_label": "Gene drive mosquitoes"}, {"a": "genedrive", "b": "mosquito", "note": "How the trait could one day spread", "gap": false, "a_label": "Gene drive", "b_label": "Gene drive mosquitoes"}, {"a": "mosquito", "b": "ifakara", "note": "Engineered at its Bagamoyo campus, with Tanzanian scientists helping to lead", "gap": false, "a_label": "Gene drive mosquitoes", "b_label": "Ifakara Health Institute"}, {"a": "mosquito", "b": "malaria", "note": "Engineered to slow parasite growth", "gap": false, "a_label": "Gene drive mosquitoes", "b_label": "Malaria"}, {"a": "ewb", "b": "water", "note": "Water infrastructure projects in Central America", "gap": false, "a_label": "Engineers Without Borders", "b_label": "Safe drinking water"}, {"a": "ewb", "b": "sanitation", "note": "Lacks community tools to verify latrine performance", "gap": false, "a_label": "Engineers Without Borders", "b_label": "Sanitation"}, {"a": "cellfree", "b": "aflatoxin", "note": "Cell-free sensors can detect small molecules, but we know of no cell-free aflatoxin test in regular use on farms", "gap": true, "a_label": "Cell-free biosensing", "b_label": "Food safety"}, {"a": "fecal", "b": "sanitation", "note": "The sensors exist, but not as a tool communities can use", "gap": true, "a_label": "Fecal biosensors", "b_label": "Sanitation"}], "drawings": {"wide": {"width": 940, "height": 700, "flow": "x", "spots": {"lucks": [42.2, 298.4], "pardee": [53.6, 575.8], "imperial": [66.6, 59.4], "cellfree": [244.9, 221.2], "freezedry": [213.6, 433.5], "paper": [210.8, 600.5], "genedrive": [297.3, 48.2], "fecal": [306.2, 497.4], "rosalind": [441.9, 305.9], "paperdx": [495.1, 572.0], "mosquito": [518.2, 51.6], "kenya": [666.3, 276.0], "fiocruz": [749.9, 589.9], "ifakara": [712.4, 48.5], "ewb": [650.1, 413.2], "water": [882.6, 310.6], "virus": [875.0, 645.0], "malaria": [812.8, 48.8], "aflatoxin": [890.2, 158.4], "sanitation": [894.0, 492.8]}}, "tall": {"width": 390, "height": 980, "flow": "y", "spots": {"lucks": [194.8, 21], "pardee": [299.4, 21], "imperial": [61.2, 88.4], "cellfree": [158.8, 298.6], "freezedry": [251.4, 311.4], "paper": [299.3, 230.4], "genedrive": [46.0, 259.4], "fecal": [344.0, 311.4], "rosalind": [202.5, 519.1], "paperdx": [295.5, 499.9], "mosquito": [50.0, 508.4], "kenya": [189.0, 670.0], "fiocruz": [307.0, 684.6], "ifakara": [61.2, 728.1], "ewb": [292.3, 743.0], "water": [240.3, 828.0], "virus": [296.2, 925], "malaria": [36.8, 918.7], "aflatoxin": [140.1, 925], "sanitation": [336.7, 844.0]}}}}</script>
 </div>
   </div>
+  
+<svg class="wave" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--page)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
 </section>
 
 <!-- The three questions. <ol> because the order is meaningful. -->
@@ -969,21 +1038,21 @@
     
     <li>
       
-      <span class="badge" aria-hidden="true">1</span>
+      <span class="badge" aria-hidden="true"><span>1</span></span>
       <h3>Who is defining the problem?</h3>
-      <p>You cannot tell a community what their problem is. The most successful tools here share one trait: the in-country partnership was built alongside the tool.</p>
+      <p>You cannot tell a community what their problem is. In all three case studies, researchers in the country helped carry out the work, and didn't only host it.</p>
     </li>
     
     <li>
       
-      <span class="badge" aria-hidden="true">2</span>
+      <span class="badge" aria-hidden="true"><span>2</span></span>
       <h3>Independence or dependency?</h3>
       <p>Transferring tools from academic labs is faster. Building local capacity produces communities that can own the science.</p>
     </li>
     
     <li>
       
-      <span class="badge" aria-hidden="true">3</span>
+      <span class="badge" aria-hidden="true"><span>3</span></span>
       <h3>How does local context change my design constraints?</h3>
       <p>Include social scientists in design. Explicitly consider how your design would change outside a well-equipped lab.</p>
     </li>
@@ -1001,11 +1070,11 @@
     <div>
       <p class="kicker">Case 1</p>
       <h3><a href="/SynBio-lab2field/case-studies/rosalind.html">ROSALIND, Cell-Free Water Biosensing</a></h3>
-      <p>A freeze-dried water test field-studied in Kenya.</p>
+      <p>A freeze-dried water test that households in Kenya used to check their own water for fluoride.</p>
     </div>
     <div class="stat">
       <div class="number">98.2%</div>
-      <div class="caption">of 36 Kenyan participants read the test correctly themselves</div>
+      <div class="caption">of 57 water samples were read correctly by Kenyan participants</div>
     </div>
   </article>
   
@@ -1015,11 +1084,11 @@
     <div>
       <p class="kicker">Case 2</p>
       <h3><a href="/SynBio-lab2field/case-studies/paper-diagnostics.html">Paper Diagnostics for Viral Disease</a></h3>
-      <p>A portable viral test used live during the 2015–16 outbreak in Recife, Brazil.</p>
+      <p>A paper-based Zika test, evaluated in Recife, Brazil, on patient samples from the 2015–16 outbreak.</p>
     </div>
     <div class="stat">
       <div class="number">98.5%</div>
-      <div class="caption">accuracy vs. CDC gold-standard PCR</div>
+      <div class="caption">agreement with the CDC's PCR test on 268 patient samples</div>
     </div>
   </article>
   
@@ -1029,11 +1098,11 @@
     <div>
       <p class="kicker">Case 3 — Read with care</p>
       <h3><a href="/SynBio-lab2field/case-studies/gene-drive.html">Gene Drive Mosquitoes</a></h3>
-      <p>Mosquitoes engineered to resist malaria parasites, built with Tanzanian partners. The highest-stakes technology in this guide.</p>
+      <p>Mosquitoes engineered in Tanzania to hold back malaria parasites. Still in the lab, and the highest-stakes technology in this guide.</p>
     </div>
     <div class="stat">
-      <div class="number">1st</div>
-      <div class="caption">gene drive-capable mosquito engineered in Africa, by African scientists</div>
+      <div class="number">94%</div>
+      <div class="caption">of offspring inherited the trait in the lab, compared with about half normally</div>
     </div>
   </article>
   
@@ -1041,6 +1110,12 @@
 
 <!-- Invitation to the interest form -->
 <section class="join">
+  
+<svg class="wave wave--top" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--lime)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
   <div class="wide join-inner">
     <h2>Where do you fit in?</h2>
     <div>
@@ -1053,10 +1128,16 @@
   </main>
 
   <footer class="site-footer">
+    
+<svg class="wave wave--top" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--deep)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
     <div class="wide footer-inner">
       <p>Supported by NSF SynBAS NRT Training Grant No. 2021900.
          Northwestern Center for Synthetic Biology · Engineers Without Borders Chicagoland Professional Chapter</p>
-      <!-- Logos are black SVGs; CSS inverts them to white on the deep-teal footer.
+      <!-- Logos are black SVGs; CSS inverts them to white on the dark footer.
            Alt text is the organization name, per image-inventory.md. -->
       <div class="footer-logos">
         <img src="/SynBio-lab2field/static/img/ewb-globe.svg" alt="Engineers Without Borders">
@@ -1065,5 +1146,94 @@
       </div>
     </div>
   </footer>
+  
+<details class="looks">
+  <summary>Try a look</summary>
+  <div class="looks-body">
+    <fieldset>
+      <legend>Colors</legend>
+      
+      <label>
+        <input type="radio" name="palette" value="shoreline" checked>
+        <b>Shoreline</b>
+        <span class="swatches">
+          <i style="background: #FAF6EC"></i><i style="background: #EFE6D2"></i><i style="background: #B99B74"></i><i style="background: #DDEDF6"></i><i style="background: #CFE7F4"></i><i style="background: #5BA6D6"></i><i style="background: #4A93C6"></i><i style="background: #2A628F"></i><i style="background: #7FA63F"></i><i style="background: #CFE27A"></i>
+        </span>
+        <small>Pale sky blue, warm sand, fresh lime</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="palette" value="spring">
+        <b>Spring water</b>
+        <span class="swatches">
+          <i style="background: #F5F8F0"></i><i style="background: #E6EED6"></i><i style="background: #B7A27A"></i><i style="background: #D3EBEE"></i><i style="background: #D6EFEE"></i><i style="background: #4DB0CF"></i><i style="background: #3A9FC0"></i><i style="background: #1F6684"></i><i style="background: #6FAF4A"></i><i style="background: #C9E265"></i>
+        </span>
+        <small>Watery blue-green with lots of lime</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="palette" value="riverclay">
+        <b>River clay</b>
+        <span class="swatches">
+          <i style="background: #F8F1E4"></i><i style="background: #EBDCC1"></i><i style="background: #A9825A"></i><i style="background: #DBE8EC"></i><i style="background: #EEDFC5"></i><i style="background: #5B9BC0"></i><i style="background: #5B9BC0"></i><i style="background: #335F7E"></i><i style="background: #8AA23F"></i><i style="background: #CFDD74"></i>
+        </span>
+        <small>Light browns and clay with a blue river</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="palette" value="delta">
+        <b>Blue delta</b>
+        <span class="swatches">
+          <i style="background: #F6F3EA"></i><i style="background: #ECE4D0"></i><i style="background: #B59A72"></i><i style="background: #DCE8F6"></i><i style="background: #2D66AB"></i><i style="background: #A9CDF2"></i><i style="background: #5D97DA"></i><i style="background: #24508F"></i><i style="background: #7DA83C"></i><i style="background: #D3E672"></i>
+        </span>
+        <small>The boldest blue, with bright lime</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="palette" value="teal">
+        <b>Original teal</b>
+        <span class="swatches">
+          <i style="background: #F7F4EC"></i><i style="background: #EDE7D4"></i><i style="background: #A89468"></i><i style="background: #DCEBEE"></i><i style="background: #0E3B45"></i><i style="background: #3E93A0"></i><i style="background: #3E93A0"></i><i style="background: #0E3B45"></i><i style="background: #8AA63C"></i><i style="background: #C6DE6B"></i>
+        </span>
+        <small>The brochure's colors, to compare</small>
+      </label>
+      
+    </fieldset>
+    <fieldset>
+      <legend>Fonts</legend>
+      
+      <label>
+        <input type="radio" name="fonts" value="clear" checked>
+        <b style="font: 700 1.35rem 'Familjen Grotesk'; text-transform: none">Clear and friendly</b>
+        <small style="font-family: 'Atkinson Hyperlegible Next'">Familjen Grotesk with Atkinson Hyperlegible, a typeface designed for low-vision readers</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="fonts" value="round">
+        <b style="font: 600 1.35rem 'Fredoka'; text-transform: none">Round and playful</b>
+        <small style="font-family: 'Figtree'">Fredoka with Figtree</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="fonts" value="storybook">
+        <b style="font: 400 1.35rem 'Young Serif'; text-transform: none">Warm storybook</b>
+        <small style="font-family: 'Hanken Grotesk'">Young Serif with Hanken Grotesk</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="fonts" value="handmade">
+        <b style="font: 700 1.35rem 'Grandstander'; text-transform: none">Hand-lettered</b>
+        <small style="font-family: 'Karla'">Grandstander with Karla</small>
+      </label>
+      
+      <label>
+        <input type="radio" name="fonts" value="poster">
+        <b style="font: 800 1.35rem 'Big Shoulders Display'; text-transform: uppercase">Original poster</b>
+        <small style="font-family: 'Karla'">Big Shoulders, Karla and Yellowtail, to compare</small>
+      </label>
+      
+    </fieldset>
+  </div>
+</details>
 </body>
 </html>

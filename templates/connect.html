@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "_water.html" as water with context %}
 {% block title %}Join the web · {% endblock %}
 
 {% block scripts %}
@@ -56,7 +57,9 @@
   </div>
 </form>
 
-<section class="band-dark" id="web">
+<section class="band" id="web">
+  {{ water.top("band") }}
+  {{ water.bubbles(make_bubbles(16, seed=3)) }}
   <div class="wide">
     {% include "_web.html" %}
   </div>

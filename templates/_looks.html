@@ -1,0 +1,31 @@
+{# The "Try a look" panel, for choosing a palette and fonts. It is on the page
+   only while `switcher: true` in content/site.yml. Clicks are handled by
+   static/js/looks.js. #}
+<details class="looks">
+  <summary>Try a look</summary>
+  <div class="looks-body">
+    <fieldset>
+      <legend>Colors</legend>
+      {% for p in themes.palettes %}
+      <label>
+        <input type="radio" name="palette" value="{{ p.id }}"{% if p.id == site.look.palette %} checked{% endif %}>
+        <b>{{ p.name }}</b>
+        <span class="swatches">
+          {% for job in ["page", "soft", "brown", "tint", "sky", "river", "blue", "deep", "green", "lime"] %}<i style="background: {{ p.colors[job] }}"></i>{% endfor %}
+        </span>
+        <small>{{ p.note }}</small>
+      </label>
+      {% endfor %}
+    </fieldset>
+    <fieldset>
+      <legend>Fonts</legend>
+      {% for f in themes.fonts %}
+      <label>
+        <input type="radio" name="fonts" value="{{ f.id }}"{% if f.id == site.look.fonts %} checked{% endif %}>
+        <b style="font: {{ f.weight }} 1.35rem '{{ f.display }}'; text-transform: {{ f.case }}">{{ f.name }}</b>
+        <small style="font-family: '{{ f.body }}'">{{ f.note }}</small>
+      </label>
+      {% endfor %}
+    </fieldset>
+  </div>
+</details>
