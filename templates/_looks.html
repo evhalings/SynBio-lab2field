@@ -11,7 +11,7 @@
         <input type="radio" name="palette" value="{{ p.id }}"{% if p.id == site.look.palette %} checked{% endif %}>
         <b>{{ p.name }}</b>
         <span class="swatches">
-          {% for job in ["deep", "sky", "sky_low", "river", "tint", "page", "soft", "lime", "green", "sun"] %}<i style="background: {{ p.colors[job] }}"></i>{% endfor %}
+          {% for job in ["deep", "sky", "sky", "hill_near", "river", "tint", "page", "page", "soft", "lime"] %}<i style="background: {{ p.colors[job] }}"></i>{% endfor %}
         </span>
         <small>{{ p.note }}</small>
       </label>

@@ -1,10 +1,9 @@
-"""Water shapes for the pages: wavy edges and droplets.
+"""Water shapes for the pages: wavy edges.
 
-build.py calls these once and hands the results to the templates, which print
-them as SVG. All the movement is added later by CSS (style.css, section 12).
+build.py calls this and hands the result to the templates, which print it as
+SVG. All the movement is added later by CSS (style.css, section 12).
 """
 import math
-import random
 
 
 def wave(crests: int, height: float, phase: float) -> str:
@@ -24,26 +23,3 @@ def wave(crests: int, height: float, phase: float) -> str:
     # M = start here, L = draw lines through these points, V = straight down,
     # H = straight across, Z = close the shape
     return f"M{points[0]} L{' '.join(points[1:])} V101 H0 Z"
-
-
-def droplets(count: int, seed: int, start: int = 0) -> list[dict]:
-    """Random drops of water: position in % of the section, size in pixels.
-
-    The same seed always gives the same drops, so a rebuild changes nothing.
-    `start` keeps the left part clear: 50 means only the right half gets drops.
-    """
-    rng = random.Random(seed)
-    result = []
-    for i in range(count):
-        # Splitting the width into equal slots, one drop in each, keeps them
-        # from clumping together the way purely random positions do.
-        slot = (100 - start) / count
-        size = rng.choice([9, 12, 16, 22, 30]) * rng.uniform(0.85, 1.15)
-        result.append({
-            "x": round(start + slot * (i + rng.uniform(0.15, 0.85)), 1),
-            "y": round(rng.uniform(8, 92), 1),
-            "size": round(size),
-            # How far it falls, in pixels. Big drops fall faster, like real rain.
-            "fall": round(60 + size * rng.uniform(5, 9)),
-        })
-    return result

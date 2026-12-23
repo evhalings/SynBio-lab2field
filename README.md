@@ -40,7 +40,7 @@ python build.py --base-url /SynBio-lab2field
 | `build.py` | Reads `content/`, fills `templates/`, writes `docs/` |
 | `webgraph.py` | Works out where every circle and line of the web goes |
 | `themes.py` | Turns `content/themes.yml` into CSS and checks that text is readable |
-| `water.py` | Works out the wavy edges and droplets |
+| `water.py` | Works out the wavy edges |
 | `make_capsid.py` | Draws the virus icon from the geometry of an icosahedron (run by hand) |
 | `static/js/hero.js` | Homepage animation: lab plate to water to field |
 | `static/js/looks.js` | The "Try a look" panel, only while `switcher: true` |

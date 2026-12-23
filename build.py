@@ -9,7 +9,7 @@ import yaml                          # parses front matter and home.yml
 from jinja2 import Environment, FileSystemLoader  # fills HTML templates with data
 
 from themes import load_themes       # our own files: colors and fonts,
-from water import droplets, wave     # wavy edges and droplets,
+from water import wave               # wavy edges,
 from webgraph import load_web        # and the layout of the interactive web
 
 ROOT = Path(__file__).parent
@@ -101,7 +101,6 @@ def main() -> None:
         site=site, base_url=base, themes=themes,
         version=static_version(themes["css"]),
         waves={"back": wave(crests=3, height=34, phase=1), "front": wave(crests=4, height=28, phase=0)},
-        make_droplets=droplets,         # templates choose how many they want
     )
 
     # Load case studies and put them in the order set by `order:` in each

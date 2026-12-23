@@ -26,7 +26,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // The plate is 12 columns by 8 rows, like a real one. The field is bigger, so
 // columns run from -13 to 24 and rows from -3 to 9; the extras fade in.
 const COLS = 12, ROWS = 8;
-const WELL_COLORS = ["lime", "green", "page", "river"];   // names from themes.yml
+const WELL_COLORS = ["leaf", "green", "page", "river"];   // names from themes.yml
 
 let width, height;        // size of the canvas in CSS pixels
 let progress = 0;         // 0 = lab, 1 = field

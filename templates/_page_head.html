@@ -3,7 +3,6 @@
    Optionally set `width` to "wide" to match a page with wide content. #}
 {% import "_water.html" as water with context %}
 <div class="page-head">
-  {{ water.droplets(make_droplets(9, seed=8, start=52)) }}
   <div class="{{ width or 'container' }}">
     <p class="kicker">{{ kicker }}</p>
     <h1>{{ title }}</h1>

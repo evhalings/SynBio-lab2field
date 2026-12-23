@@ -14,96 +14,91 @@
 #   band, band_text, band_accent the wide band behind the web, and page headers
 #   panel, panel_text, panel_accent   the details panel beside the web
 #   deep, deep_text, deep_accent footer, dark buttons, "read with care" cards
+#   need, need_ring              the "Needs" circles of the web: fill and outline
+#   join, join_text              the invitation above the footer
 #   sun, hill_far, hill_near, soil_far, soil_near, leaf, leaf_dark, river
 #                                the parts of the opening field scene
 #
 # No palette uses pure white or pure black. themes.py measures the contrast of
 # every text color against its background and stops the build if one is too weak.
 
+# The plan for the new palettes: one blue or green leads, warm neutrals carry the
+# reading areas, and lime is kept for small things such as buttons and rules.
 palettes:
-  - id: lagoon
-    name: Bright lagoon
-    note: Your original with the lights on, teal in place of near-black
+  - id: lifted
+    name: Original, lifted
+    note: Your original a few steps lighter, with a cream sun and lime only as an accent
     colors:
-      {page: "#EFF8F1", text: "#12393F", heading: "#0B5760", link: "#0C6A74",
-       soft: "#DDF0BC", tint: "#BFE8E4",
-       blue: "#27A3AE", green: "#78B136", lime: "#CFEE5B", lime_text: "#0A4A52", brown: "#D2A874", number: "#0E7C85",
-       sky: "#0E7C85", sky_low: "#35B5B0", sky_text: "#F3FBF1", sky_accent: "#DAF56C",
-       band: "#0C757E", band_text: "#F3FBF1", band_accent: "#DEF774",
-       panel: "#0A6069", panel_text: "#F3FBF1", panel_accent: "#DAF56C",
-       deep: "#0B5F68", deep_text: "#F3FBF1", deep_accent: "#DAF56C",
-       sun: "#DAF56C", hill_far: "#4CC3C0", hill_near: "#4FB58A", soil_far: "#93C94F", soil_near: "#5DA447",
-       leaf: "#DDF56F", leaf_dark: "#2C7A3F", river: "#7FE0E0"}
+      {page: "#F8F5EC", text: "#1D383E", heading: "#134B53", link: "#1C636B",
+       soft: "#EFE8D8", tint: "#DFECEA",
+       blue: "#5BA3A8", green: "#8AA867", lime: "#C6DE6B", lime_text: "#0E3B45", brown: "#C2AE8B", number: "#1F6A72",
+       sky: "#1C5D65", sky_low: "#2E777D", sky_text: "#F8F5EC", sky_accent: "#C6DE6B",
+       band: "#1C5D65", band_text: "#F8F5EC", band_accent: "#CFE37F",
+       panel: "#F8F5EC", panel_text: "#1D383E", panel_accent: "#1C636B",
+       deep: "#164E56", deep_text: "#F8F5EC", deep_accent: "#CFE37F",
+       sun: "#F3E8CC", hill_far: "#6BABAC", hill_near: "#43868A", soil_far: "#6FA08C", soil_near: "#3E7B72",
+       leaf: "#CFE0A6", leaf_dark: "#1F5A50", river: "#A5D3D6",
+       need: "#F8F5EC", need_ring: "#C6DE6B", join: "#D3E5E2", join_text: "#134B53"}
 
   - id: meltwater
-    name: Meltwater
-    note: The same boldness, leaning toward glacier blue
+    name: Meltwater, calmer
+    note: The glacier blue you liked, softened, with cream and sand in place of the bright greens
     colors:
-      {page: "#EDF8F8", text: "#10374A", heading: "#07566F", link: "#08698A",
-       soft: "#D8F0C6", tint: "#B9E5F0",
-       blue: "#1F9CC0", green: "#6DB24A", lime: "#CDEE63", lime_text: "#07465B", brown: "#CDAE7E", number: "#087A9C",
-       sky: "#08789A", sky_low: "#36B6D0", sky_text: "#F2FBF8", sky_accent: "#D9F573",
-       band: "#077192", band_text: "#F2FBF8", band_accent: "#DDF77C",
-       panel: "#075E7A", panel_text: "#F2FBF8", panel_accent: "#D9F573",
-       deep: "#075E7A", deep_text: "#F2FBF8", deep_accent: "#D9F573",
-       sun: "#D9F573", hill_far: "#55C6DC", hill_near: "#46B7A4", soil_far: "#8FCC63", soil_near: "#57A557",
-       leaf: "#DCF577", leaf_dark: "#23774B", river: "#86E1EE"}
+      {page: "#F8F6EF", text: "#1C3742", heading: "#134D63", link: "#1B6580",
+       soft: "#EFEADD", tint: "#DDECF0",
+       blue: "#5AA6BE", green: "#86A96F", lime: "#C9DF73", lime_text: "#103F51", brown: "#C4AF8C", number: "#1E6D88",
+       sky: "#1C6480", sky_low: "#3A86A0", sky_text: "#F8F6EF", sky_accent: "#BCE3EC",
+       band: "#1C6480", band_text: "#F8F6EF", band_accent: "#D9EB95",
+       panel: "#F8F6EF", panel_text: "#1C3742", panel_accent: "#1B6580",
+       deep: "#15506A", deep_text: "#F8F6EF", deep_accent: "#BCE3EC",
+       sun: "#F4E9D0", hill_far: "#76B5C9", hill_near: "#4A93A6", soil_far: "#7FB09F", soil_near: "#47867F",
+       leaf: "#D2E3A9", leaf_dark: "#1F5E5B", river: "#AEDDE8",
+       need: "#F8F6EF", need_ring: "#C9DF73", join: "#D2E7EE", join_text: "#134D63"}
 
-  - id: tidepool
-    name: Tide pool
-    note: Spring water turned up, bright aqua with deep teal words
+  - id: daybreak
+    name: Daybreak
+    note: The cleanest and lightest, an off-white sky with teal words and a pale blue sun
     colors:
-      {page: "#EFFAF3", text: "#0F3B40", heading: "#07535B", link: "#07666F",
-       soft: "#E0F3AE", tint: "#A9E6DF",
-       blue: "#1E9CA6", green: "#6FB23C", lime: "#D3F05A", lime_text: "#07484F", brown: "#D8AE78", number: "#0B7E88",
-       sky: "#62D3CB", sky_low: "#A6EBD9", sky_text: "#073F47", sky_accent: "#075E68",
-       band: "#0A757F", band_text: "#F2FBF3", band_accent: "#DFF774",
-       panel: "#D3F05A", panel_text: "#073F47", panel_accent: "#07565F",
-       deep: "#096772", deep_text: "#F2FBF3", deep_accent: "#DCF56B",
-       sun: "#E4F77C", hill_far: "#2DB0B4", hill_near: "#46B98C", soil_far: "#A5D552", soil_near: "#6CB24A",
-       leaf: "#E2F67A", leaf_dark: "#27793F", river: "#5ACBDC"}
+      {page: "#FAF8F2", text: "#23383D", heading: "#17505A", link: "#1D6670",
+       soft: "#F0ECE1", tint: "#E1EDEE",
+       blue: "#5FA5B0", green: "#8BAA6B", lime: "#C9DF70", lime_text: "#12434C", brown: "#C4AF8C", number: "#21707B",
+       sky: "#F1EFE6", sky_low: "#D5E7E8", sky_text: "#17505A", sky_accent: "#2B7F8A",
+       band: "#1F616B", band_text: "#FAF8F2", band_accent: "#D2E686",
+       panel: "#FAF8F2", panel_text: "#23383D", panel_accent: "#1D6670",
+       deep: "#17505A", deep_text: "#FAF8F2", deep_accent: "#D2E686",
+       sun: "#A9D1D6", hill_far: "#7FB7BE", hill_near: "#A3C8BE", soil_far: "#A9C7A4", soil_near: "#79A78B",
+       leaf: "#D6E5A8", leaf_dark: "#2C6A5C", river: "#62A9B8",
+       need: "#FAF8F2", need_ring: "#C9DF70", join: "#D5E7E8", join_text: "#17505A"}
 
-  - id: rainforest
-    name: Rainforest
-    note: Living green leads, teal and aqua follow
+  - id: eucalyptus
+    name: Eucalyptus
+    note: A soft blue-green leads, with oat neutrals and a clear blue river
     colors:
-      {page: "#F1F9EC", text: "#143C33", heading: "#0A5A48", link: "#0B6B58",
-       soft: "#DBF0B4", tint: "#BCE9D8",
-       blue: "#22A79C", green: "#7DB835", lime: "#D2EF55", lime_text: "#0A4A3C", brown: "#CFA66B", number: "#0D7F62",
-       sky: "#0D7D60", sky_low: "#3DBB8E", sky_text: "#F4FBEF", sky_accent: "#DEF667",
-       band: "#0A757C", band_text: "#F4FBEF", band_accent: "#E0F76E",
-       panel: "#085E64", panel_text: "#F4FBEF", panel_accent: "#DEF667",
-       deep: "#0A614D", deep_text: "#F4FBEF", deep_accent: "#DEF667",
-       sun: "#DEF667", hill_far: "#3FBFB4", hill_near: "#58C07C", soil_far: "#A3CF45", soil_near: "#6BAA3B",
-       leaf: "#E1F76E", leaf_dark: "#1F6F3B", river: "#7BE0D8"}
+      {page: "#F8F6EE", text: "#24392F", heading: "#1F4F42", link: "#28695A",
+       soft: "#EEE9DB", tint: "#DFEBE3",
+       blue: "#6AA6B4", green: "#7FA878", lime: "#CBDD7A", lime_text: "#1A4437", brown: "#C4AE8A", number: "#2C6F5F",
+       sky: "#2B6354", sky_low: "#437F70", sky_text: "#F8F6EE", sky_accent: "#C9E3D3",
+       band: "#2B6354", band_text: "#F8F6EE", band_accent: "#D8E899",
+       panel: "#F8F6EE", panel_text: "#24392F", panel_accent: "#28695A",
+       deep: "#20503F", deep_text: "#F8F6EE", deep_accent: "#C9E3D3",
+       sun: "#F3E8CF", hill_far: "#86B7B4", hill_near: "#5A947F", soil_far: "#94B68C", soil_near: "#5C8C6C",
+       leaf: "#DAE7B2", leaf_dark: "#28604A", river: "#A9D3DE",
+       need: "#F8F6EE", need_ring: "#CBDD7A", join: "#D7E6DB", join_text: "#1F4F42"}
 
-  - id: reef
-    name: Reef
-    note: Teal and lime with one warm surprise, a coral sun
+  - id: seaglass
+    name: Sea glass
+    note: Your original's dark teal kept for words, on a soft blue-green sky
     colors:
-      {page: "#F0F8F2", text: "#133A40", heading: "#08565E", link: "#0A6871",
-       soft: "#FBDCC4", tint: "#BDE8E3",
-       blue: "#23A2A9", green: "#83B53A", lime: "#D0EC5C", lime_text: "#09494F", brown: "#F2936B", number: "#0B7B82",
-       sky: "#0A7A80", sky_low: "#3DB9AE", sky_text: "#F6FBF1", sky_accent: "#DAF36E",
-       band: "#09747A", band_text: "#F6FBF1", band_accent: "#DEF778",
-       panel: "#085D64", panel_text: "#F6FBF1", panel_accent: "#FFC2A0",
-       deep: "#085D64", deep_text: "#F6FBF1", deep_accent: "#FFC2A0",
-       sun: "#FF9A72", hill_far: "#58CABF", hill_near: "#4DB794", soil_far: "#A2CB52", soil_near: "#69A74A",
-       leaf: "#DFF573", leaf_dark: "#2A7A42", river: "#86E3DC"}
-
-  - id: spring
-    name: Spring water
-    note: From the last round, to compare
-    colors:
-      {page: "#F5F8F0", text: "#22403F", heading: "#17526B", link: "#1B6A87",
-       soft: "#E6EED6", tint: "#D3EBEE",
-       blue: "#3A9FC0", green: "#6FAF4A", lime: "#C9E265", lime_text: "#17465C", brown: "#B7A27A", number: "#2A82A3",
-       sky: "#D6EFEE", sky_low: "#B4E4E6", sky_text: "#17526B", sky_accent: "#1F7596",
-       band: "#C9E7EC", band_text: "#17465C", band_accent: "#3C6E1F",
-       panel: "#F5F8F0", panel_text: "#22403F", panel_accent: "#3C6E1F",
-       deep: "#1F6684", deep_text: "#F5F8F0", deep_accent: "#D9EC8E",
-       sun: "#E3EF9A", hill_far: "#8CCBD6", hill_near: "#A6D68C", soil_far: "#CFE0A8", soil_near: "#A9C97C",
-       leaf: "#7FBF45", leaf_dark: "#4E8F35", river: "#4DB0CF"}
+      {page: "#F9F6EE", text: "#17343C", heading: "#0E3B45", link: "#1B5F68",
+       soft: "#F0EADB", tint: "#DCEBEA",
+       blue: "#4F9CA6", green: "#8AA85F", lime: "#C6DE6B", lime_text: "#0E3B45", brown: "#BFA985", number: "#1F6C76",
+       sky: "#A8CFCF", sky_low: "#CFE4DF", sky_text: "#0E3B45", sky_accent: "#175963",
+       band: "#1B5862", band_text: "#F9F6EE", band_accent: "#CFE37F",
+       panel: "#F9F6EE", panel_text: "#17343C", panel_accent: "#1B5F68",
+       deep: "#0E3B45", deep_text: "#F9F6EE", deep_accent: "#C6DE6B",
+       sun: "#F8F0DC", hill_far: "#62A3AA", hill_near: "#7DB5AC", soil_far: "#8DB59B", soil_near: "#578F80",
+       leaf: "#D5E4A9", leaf_dark: "#1D5A52", river: "#4C97A6",
+       need: "#F9F6EE", need_ring: "#C6DE6B", join: "#CFE4DF", join_text: "#0E3B45"}
 
   - id: teal
     name: Original teal
@@ -117,7 +112,8 @@ palettes:
        panel: "#1C5D63", panel_text: "#F7F4EC", panel_accent: "#C6DE6B",
        deep: "#0E3B45", deep_text: "#F7F4EC", deep_accent: "#C6DE6B",
        sun: "#C6DE6B", hill_far: "#3E93A0", hill_near: "#1C5D63", soil_far: "#1C5D63", soil_near: "#0E3B45",
-       leaf: "#C6DE6B", leaf_dark: "#8AA63C", river: "#3E93A0"}
+       leaf: "#C6DE6B", leaf_dark: "#8AA63C", river: "#3E93A0",
+       need: "#C6DE6B", need_ring: "#C6DE6B", join: "#C6DE6B", join_text: "#0E3B45"}
 
 # display:  headlines, buttons, menu        body: everything you read
 # weight:   how bold the headlines are
@@ -127,7 +123,10 @@ palettes:
 # google:   which files to load from Google Fonts
 # These are optional:
 # script, script_weight   the tagline's font and boldness (else the display font)
+# script_scale            the tagline's size (else as headlines)
 # title, title_scale      the font and size of the big name (else as headlines)
+# title_weight            the boldness of the big name (else as headlines)
+# title_stroke            thickens the big name, as a share of its size
 # width                   how wide the headline letters are, in percent. Only a
 #                         few fonts can stretch. title_width does the same for
 #                         the big name, as [in the lab, in the field]: the
@@ -145,69 +144,105 @@ fonts:
     leading: 0.95
     google: ["Big+Shoulders+Display:wght@500;800", "Karla:ital,wght@0,400;0,500;0,700;1,400", "Yellowtail"]
 
-  - id: sharpened
-    name: Poster, sharpened
-    note: Your Big Shoulders headlines, with no script and a crisper reading font (Instrument Sans)
+  - id: hybrid
+    name: Poster and Montserrat
+    note: Your original headlines and script, with Montserrat for reading
     display: Big Shoulders Display
-    body: Instrument Sans
-    script_weight: 500
+    body: Montserrat
+    script: Yellowtail
     weight: 800
     case: uppercase
     scale: 1
     leading: 0.95
-    google: ["Big+Shoulders+Display:wght@500;800", "Instrument+Sans:ital,wght@0,400;0,500;0,700;1,400"]
+    google: ["Big+Shoulders+Display:wght@500;800", "Montserrat:ital,wght@0,400;0,500;0,700;0,800;1,400", "Yellowtail"]
 
-  - id: stencil
-    name: Field stencil
-    note: The name in stencil (Stick No Bills), like lettering on a field crate, over Big Shoulders headlines
-    display: Big Shoulders Display
-    title: Stick No Bills
-    title_scale: 0.98
-    script_weight: 500
-    body: Instrument Sans
-    weight: 800
-    case: uppercase
-    scale: 1
-    leading: 0.95
-    google: ["Big+Shoulders+Display:wght@500;800", "Stick+No+Bills:wght@800", "Instrument+Sans:ital,wght@0,400;0,500;0,700;1,400"]
-
-  - id: stretch
-    name: Stretch
-    note: Anybody, one typeface with many widths. The name widens from lab to field
-    display: Anybody
-    body: Instrument Sans
-    script_weight: 500
-    weight: 800
-    case: uppercase
-    scale: 0.88
-    leading: 1.02
-    width: 66
-    title_scale: 0.74
-    title_width: [62, 112]
-    google: ["Anybody:wdth,wght@50..150,400..900", "Instrument+Sans:ital,wght@0,400;0,500;0,700;1,400"]
-
-  - id: modular
-    name: Modular
-    note: Tektur, built from cut-corner parts like a kit, with Schibsted Grotesk
-    display: Tektur
-    body: Schibsted Grotesk
-    script_weight: 500
+  - id: alternates
+    name: Montserrat Alternates
+    note: Montserrat's inventive sibling, with a rounded A and open curves, plus the script
+    display: Montserrat Alternates
+    body: Montserrat
+    script: Yellowtail
+    script_scale: 0.95
     weight: 700
     case: none
-    scale: 0.76
-    leading: 1.05
-    width: 85
-    google: ["Tektur:wdth,wght@75..100,400..900", "Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;1,400"]
+    scale: 0.7
+    leading: 1.08
+    google: ["Montserrat+Alternates:wght@700", "Montserrat:ital,wght@0,400;0,500;0,700;0,800;1,400", "Yellowtail"]
 
-  - id: workshop
-    name: Workshop
-    note: Bricolage Grotesque, condensed and lively, the warmest of the set
-    display: Bricolage Grotesque
-    body: Bricolage Grotesque
-    script_weight: 500
+  - id: joined
+    name: Montserrat, joined
+    note: The name in Montserrat Subrayada, whose letters share one line, like strands annealing
+    display: Montserrat
+    title: Montserrat Subrayada
+    title_weight: 700
+    title_scale: 0.66
+    body: Montserrat
+    script: Yellowtail
+    script_scale: 0.95
     weight: 800
     case: none
-    scale: 0.92
-    leading: 0.98
-    width: 75
-    google: ["Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800"]
+    scale: 0.68
+    leading: 1.08
+    google: ["Montserrat+Subrayada:wght@700", "Montserrat:ital,wght@0,400;0,500;0,700;0,800;1,400", "Yellowtail"]
+
+  - id: horizon
+    name: Horizon
+    note: Michroma, wide and engineered, over Montserrat headlines with the script
+    display: Montserrat
+    title: Michroma
+    title_weight: 400
+    title_scale: 0.62
+    body: Montserrat
+    script: Yellowtail
+    script_scale: 0.95
+    weight: 700
+    case: none
+    scale: 0.68
+    leading: 1.08
+    google: ["Michroma", "Montserrat:ital,wght@0,400;0,500;0,700;0,800;1,400", "Yellowtail"]
+
+  - id: orbit
+    name: Orbit
+    note: Bruno Ace, drawn like one bent tube, over Montserrat Alternates headlines
+    display: Montserrat Alternates
+    title: Bruno Ace
+    title_weight: 400
+    title_scale: 0.72
+    body: Montserrat
+    script: Yellowtail
+    script_scale: 0.95
+    weight: 700
+    case: none
+    scale: 0.68
+    leading: 1.08
+    google: ["Bruno+Ace", "Montserrat+Alternates:wght@700", "Montserrat:ital,wght@0,400;0,500;0,700;0,800;1,400", "Yellowtail"]
+
+  - id: current
+    name: Current
+    note: Genos, squared letters worn smooth like river stones, with Montserrat and the script
+    display: Genos
+    body: Montserrat
+    script: Yellowtail
+    script_scale: 0.95
+    weight: 700
+    case: none
+    scale: 1.08
+    leading: 0.92
+    google: ["Genos:wght@700", "Montserrat:ital,wght@0,400;0,500;0,700;0,800;1,400", "Yellowtail"]
+
+  - id: molecule
+    name: Molecule
+    note: Megrim, drawn in fine construction lines like a bond diagram, with Montserrat Alternates
+    display: Montserrat Alternates
+    title: Megrim
+    title_weight: 400
+    title_scale: 0.92
+    title_stroke: 0.022
+    body: Montserrat
+    script: Yellowtail
+    script_scale: 0.95
+    weight: 700
+    case: uppercase
+    scale: 0.6
+    leading: 1.12
+    google: ["Megrim", "Montserrat+Alternates:wght@700", "Montserrat:ital,wght@0,400;0,500;0,700;0,800;1,400", "Yellowtail"]
