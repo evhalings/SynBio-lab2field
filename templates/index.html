@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% import "_water.html" as water with context %}
 
+{% block page_kind %}home{% endblock %}
+
 {% block scripts %}
 <script src="{{ base_url }}/static/js/hero.js?v={{ version }}" defer></script>
 <script src="{{ base_url }}/static/js/web.js?v={{ version }}" defer></script>

@@ -27,6 +27,9 @@ OUT = ROOT / "docs"                         # GitHub Pages will serve this folde
 # GitHub Pages:   python build.py --base-url /SynBio-lab2field
 parser = argparse.ArgumentParser()
 parser.add_argument("--base-url", default="")
+# Preview copies: python build.py --looks                      (every palette and font)
+parser.add_argument("--looks", action="store_true",
+                    help='add the "Try a look" panel, whatever site.yml says')
 args = parser.parse_args()
 
 
@@ -94,6 +97,8 @@ def main() -> None:
     base = args.base_url
 
     site = load_yaml(SITE)
+    if args.looks:
+        site["look"]["switcher"] = True
     themes = load_themes(THEMES, site["look"])
 
     # "Globals" are visible in every template without passing them each time.

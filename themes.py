@@ -8,8 +8,8 @@ So the stylesheet never mentions an actual color, and swapping the palette
 swaps every color at once.
 
 THE LOOK SWITCHER
-While `switcher: true` in content/site.yml, the CSS holds every palette and
-font set, and a small panel on the page picks between them. Turn it off and
+With `switcher: true` in content/site.yml, or `python build.py --looks`, the CSS holds every palette and
+font set, and a small panel on the page picks between them. Without it,
 only the chosen look is written, so visitors do not download the others.
 """
 from pathlib import Path
@@ -26,6 +26,7 @@ PAIRS = [
     ("number", "page", 3), ("number", "soft", 3), ("number", "tint", 3),
     ("lime_text", "lime", 4.5), ("lime_text", "river", 3),      # buttons, and as they fill on hover
     ("join_text", "join", 4.5),
+    ("head_text", "head", 4.5), ("head_accent", "head", 3),
     ("sky_text", "sky", 4.5), ("sky_accent", "sky", 3),
     ("band_text", "band", 4.5), ("band_accent", "band", 4.5),
     ("panel_text", "panel", 4.5), ("panel_accent", "panel", 4.5),
@@ -49,6 +50,17 @@ def contrast(a: str, b: str) -> float:
     """1 means identical, 21 means black on white."""
     dark, light = sorted([luminance(a), luminance(b)])
     return (light + 0.05) / (dark + 0.05)
+
+
+def fill_in(palette: dict) -> None:
+    """Pages other than the homepage reuse the sky colors for their header,
+    unless the palette names its own (Daybreak does).
+
+    setdefault(key, value) sets a key only if the dict does not have it yet.
+    """
+    colors = palette["colors"]
+    for part in ("", "_low", "_text", "_accent"):
+        colors.setdefault("head" + part, colors["sky" + part])
 
 
 def check(palettes: list[dict]) -> None:
@@ -103,6 +115,8 @@ def pick(options: list[dict], wanted: str) -> dict:
 def load_themes(path: Path, look: dict) -> dict:
     """Return the CSS text, the Google Fonts address, and the lists for the panel."""
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    for palette in data["palettes"]:
+        fill_in(palette)
     check(data["palettes"])
     palette = pick(data["palettes"], look["palette"])
     fonts = pick(data["fonts"], look["fonts"])

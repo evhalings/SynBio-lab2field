@@ -33,7 +33,7 @@
   <script src="{{ base_url }}/static/js/site.js?v={{ version }}" defer></script>
   {% block scripts %}{% endblock %}
 </head>
-<body>
+<body class="{% block page_kind %}inner{% endblock %}">
   <!-- Skip link: invisible until a keyboard user tabs to it, then lets them
        jump past the nav straight to the content. -->
   <a class="skip-link" href="#main">Skip to content</a>

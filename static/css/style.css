@@ -21,6 +21,15 @@ body {
   line-height: 1.55;
 }
 
+/* Every page except the homepage: wherever a rule asks for a sky color, give it
+   the matching header color. In most palettes the two are the same. */
+.inner {
+  --sky: var(--head);
+  --sky-low: var(--head-low);
+  --sky-text: var(--head-text);
+  --sky-accent: var(--head-accent);
+}
+
 .container {
   max-width: 60rem;             /* readable on wide monitors */
   margin: 0 auto;
@@ -991,8 +1000,8 @@ fieldset:has([data-other]:checked) .other-text { display: grid; }
 }
 
 /* =====================================================================
-   13. LOOK SWITCHER (templates/_looks.html). Only on the page while
-   `switcher: true` in content/site.yml.
+   13. LOOK SWITCHER (templates/_looks.html). Only on the page in
+   builds made with `python build.py --looks`.
    ===================================================================== */
 .looks {
   position: fixed;

@@ -10,6 +10,9 @@
 #   lime_text                    text on top of lime
 #   number                       the big statistics
 #   sky, sky_text, sky_accent    header and the opening scene
+#   head, head_low, head_text, head_accent
+#                                the same four jobs on every page except the
+#                                homepage. Leave them out to reuse the sky
 #   sky_low                      the glow in the lower right of the opening scene
 #   band, band_text, band_accent the wide band behind the web, and page headers
 #   panel, panel_text, panel_accent   the details panel beside the web
@@ -57,12 +60,13 @@ palettes:
 
   - id: daybreak
     name: Daybreak
-    note: The cleanest and lightest, an off-white sky with teal words and a pale blue sun
+    note: The cleanest and lightest, an off-white opening with teal words, and teal headers on the other pages
     colors:
       {page: "#FAF8F2", text: "#23383D", heading: "#17505A", link: "#1D6670",
        soft: "#F0ECE1", tint: "#E1EDEE",
        blue: "#5FA5B0", green: "#8BAA6B", lime: "#C9DF70", lime_text: "#12434C", brown: "#C4AF8C", number: "#21707B",
        sky: "#F1EFE6", sky_low: "#D5E7E8", sky_text: "#17505A", sky_accent: "#2B7F8A",
+       head: "#1F616B", head_low: "#3B8791", head_text: "#FAF8F2", head_accent: "#D2E686",
        band: "#1F616B", band_text: "#FAF8F2", band_accent: "#D2E686",
        panel: "#FAF8F2", panel_text: "#23383D", panel_accent: "#1D6670",
        deep: "#17505A", deep_text: "#FAF8F2", deep_accent: "#D2E686",

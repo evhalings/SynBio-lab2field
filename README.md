@@ -43,7 +43,7 @@ python build.py --base-url /SynBio-lab2field
 | `water.py` | Works out the wavy edges |
 | `make_capsid.py` | Draws the virus icon from the geometry of an icosahedron (run by hand) |
 | `static/js/hero.js` | Homepage animation: lab plate to water to field |
-| `static/js/looks.js` | The "Try a look" panel, only while `switcher: true` |
+| `static/js/looks.js` | The "Try a look" panel, only in builds made with `--looks` |
 | `static/js/web.js` | Clicks on the web, and the preview form |
 | `static/js/site.js` | Phone menu, and starting animations on scroll |
 
@@ -52,10 +52,14 @@ page. Everything that can be worked out ahead of time is done in Python.
 
 ## Choosing the look
 
-While `switcher: true` in `content/site.yml`, every page has a "Try a look" panel
-for comparing palettes and fonts. Once you have decided, put the ids of your
-choices under `look:`, set `switcher: false` and rebuild. Do this before
-publishing: visitors then download only the fonts they need.
+The site uses the palette and font set named under `look:` in `content/site.yml`.
+All the others stay in `content/themes.yml`. To compare them on the page, build a
+copy with the "Try a look" panel:
+
+    python build.py --looks
+
+Build again without `--looks` before you commit, so that visitors to the public
+site do not see the panel and download only the fonts they need.
 
 ## Add a case study
 

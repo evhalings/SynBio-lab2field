@@ -5,7 +5,7 @@
    which apply only when the <html> tag says data-palette="spring". So this file
    only has to write that attribute. CSS does the rest.
 
-   This file is loaded only while `switcher: true` in content/site.yml.
+   This file is loaded only in builds made with `python build.py --looks`.
 
    READING THIS AS A PYTHON PROGRAMMER
      localStorage     a small dict of strings the browser keeps between visits
