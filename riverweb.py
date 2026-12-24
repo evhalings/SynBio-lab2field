@@ -194,8 +194,9 @@ def load_web(path: Path, sorting: dict, studies: list[dict]) -> dict:
         thread["path"] = f"M{x:.0f} 0 V{TOP} " + " ".join(curve(a, b) for a, b in zip(points, points[1:]))
 
     # What the search box listens for, written into the page as JSON text. A
-    # title counts as one of its words. Checklist questions have no words. Replacing "</" means that no word could ever
-    # close the surrounding <script> tag early.
+    # title counts as one of its words. Checklist questions have no words.
+    # Replacing "</" means that no word could ever close the surrounding
+    # <script> tag early.
     listen = [
         {"id": item["id"], "title": item["title"], "group": group,
          "words": item["words"] + [item["title"].lower()] if "words" in item else []}
