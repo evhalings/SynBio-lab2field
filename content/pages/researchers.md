@@ -1,9 +1,9 @@
 ---
 title: Why lab success doesn't guarantee field success
 kicker: For synthetic biology researchers
-lede: Synthetic biology is producing tools directly relevant to problems communities face — water quality, food safety, disease. But the lab-to-field pathway is often built through opportunistic partnerships, and most research happens inside an academic bubble without local context.
+lede: Synthetic biology is producing tools directly relevant to problems communities face — water quality, food safety, disease. But the lab-to-field pathway is often built through opportunistic partnerships, and much of the research happens inside an academic bubble without local context.
 ---
-Across three case studies, the technologies that reached real communities shared a pattern: local partnership was built alongside the tool, not bolted on afterward.
+In all three of our case studies, researchers in Kenya, Brazil and Tanzania helped carry out the work and are co-authors of the results. Three cases can't prove a rule, but they point the same way: build the local partnership alongside the tool, not afterward.
 
 <div class="callout">Grounded in: experience on EWB water infrastructure projects in Central America — sustainable development requires community independence. A solution that requires outside experts to return isn't sustainable.</div>
 
@@ -11,7 +11,7 @@ Across three case studies, the technologies that reached real communities shared
 
 ### 1. Who is defining the problem?
 
-You cannot tell a community what their problem is. The most successful tools here share one trait: the in-country partnership was built alongside the tool.
+You cannot tell a community what their problem is. In all three case studies, researchers in the country helped carry out the work, and didn't only host it.
 
 ### 2. Independence or dependency?
 
@@ -54,7 +54,7 @@ Include social scientists in design. Explicitly consider how your design would c
     <img class="hub-icon" style="left:88.3%;top:50%"   src="{{ base_url }}/static/img/hub-readout.svg" alt="">
     <img class="hub-icon" style="left:30.8%;top:83.2%" src="{{ base_url }}/static/img/hub-mosquito.svg" alt="">
     <img class="hub-icon" style="left:69.2%;top:83.2%" src="{{ base_url }}/static/img/hub-pipette.svg" alt="">
-    <img class="hub-icon hub-icon--center" style="left:50%;top:50%" src="{{ base_url }}/static/img/hub-pathogen.svg" alt="">
+    <img class="hub-icon hub-icon--center" style="left:50%;top:50%" src="{{ base_url }}/static/img/hub-csb.svg" alt="">
   </div>
 </figure>
 
@@ -62,12 +62,12 @@ Include social scientists in design. Explicitly consider how your design would c
 
 <div class="compare">
   <div class="compare-card">
-    <div class="icon-well icon-well--mist"><img class="icon-recolor" src="{{ base_url }}/static/img/icon-seedling.svg" alt=""></div>
+    <div class="icon-well icon-well--mist"><span class="icon" style="-webkit-mask-image: url({{ base_url }}/static/img/icon-seedling.svg); mask-image: url({{ base_url }}/static/img/icon-seedling.svg)"></span></div>
     <h3>Agriculture</h3>
-    <p>Cell-free biosensor tech is proven for small molecules. About 25% of Sub-Saharan African cereal crops are contaminated with aflatoxin annually, with no farm-level test.</p>
+    <p>Cell-free sensors can already detect small molecules in water. Aflatoxin, a toxin made by mold, is <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7797627">widespread in crops across sub-Saharan Africa</a>. Quick strip tests exist, but <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11769523/">cost, supply and sensitivity limit them</a> on small farms.</p>
   </div>
   <div class="compare-card">
-    <div class="icon-well icon-well--mist"><img class="icon-recolor" src="{{ base_url }}/static/img/icon-soap.svg" alt=""></div>
+    <div class="icon-well icon-well--mist"><span class="icon" style="-webkit-mask-image: url({{ base_url }}/static/img/icon-soap.svg); mask-image: url({{ base_url }}/static/img/icon-soap.svg)"></span></div>
     <h3>Sanitation</h3>
     <p>Fecal biosensors exist, but EWB lacks community tools to verify latrine performance after deployment.</p>
   </div>

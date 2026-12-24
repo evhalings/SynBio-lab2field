@@ -1,0 +1,50 @@
+# The choices on the "Join the web" form (templates/connect.html).
+# Every group also gets an "Other" box automatically.
+#
+# Technologies and needs that are already circles in web.yml appear in the form
+# by themselves. List only EXTRA ones here. Choosing one of these, or typing
+# something under "Other", adds a new circle to the web in the visitor's own
+# browser.
+#
+# These are topics to pick from, not claims that a tool exists or works.
+
+roles:
+  - Synthetic biologist
+  - Global development practitioner
+  - Public health professional
+  - Social scientist
+  - Engineer
+  - Community organizer
+  - Policy or regulation specialist
+  - Funder
+  - Educator
+  - Student
+
+tech:
+  - CRISPR-based diagnostics
+  - Whole-cell biosensors
+  - Local biomanufacturing
+  - Engineered microbes
+  - Vaccines
+  - Crop engineering
+  - Low-cost lab equipment
+  - Data and modeling
+
+need:
+  - Maternal and child health
+  - Drug-resistant infections
+  - Nutrition
+  - Soil and crop health
+  - Waste and pollution
+  - Climate resilience
+  - Access to medicines
+  - Training and education
+
+looking_for:
+  - A research partner
+  - A field partner
+  - A technology for a need
+  - Funding
+  - Advice on regulation
+  - A place to test
+  - Just exploring

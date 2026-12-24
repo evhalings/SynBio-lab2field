@@ -9,7 +9,7 @@ Working on water infrastructure projects in Central America with Engineers Witho
 
 ### The gap
 
-Synthetic biology is producing tools directly relevant to the problems many communities face — water quality, food safety, disease. But the lab-to-field pathway is often realized through opportunistic partnerships, and most scientific research is done within an academic bubble without local context.
+Synthetic biology is producing tools directly relevant to the problems many communities face — water quality, food safety, disease. But the lab-to-field pathway is often realized through opportunistic partnerships, and much scientific research is done within an academic bubble without local context.
 
 ## Research questions
 
@@ -19,7 +19,7 @@ Synthetic biology is producing tools directly relevant to the problems many comm
 
 ## Methods: multi-source research synthesis
 
-- Case study analysis: three deployed or in-development synbio projects in global development contexts, analyzed using a consistent five-factor [deployment readiness framework]({{ base_url }}/researchers.html)
+- Case study analysis: three synbio projects that have been tested in the field or are in development in global development contexts, analyzed using a consistent five-factor [deployment readiness framework]({{ base_url }}/researchers.html)
 - Literature synthesis across synthetic biology, global health, humanitarian engineering, and development practice
 - Stakeholder interviews across three groups (below)
 
@@ -39,8 +39,11 @@ Interview themes: partnership structure, translation barriers, community ownersh
 
 ## References
 
-- Thavarajah et al., npj Clean Water (2023)
-- Pardee et al., Cell (2016)
-- Ribeiro et al., medRxiv (2025)
-- Karlikow et al., Nature Biomedical Engineering (2022)
-- Habtewold et al., Nature (2025)
+Each case study ends with the sources for its numbers.
+
+- [Thavarajah et al., npj Clean Water (2023)](https://doi.org/10.1038/s41545-023-00221-5)
+- [Jung et al., Nature Biotechnology (2020)](https://doi.org/10.1038/s41587-020-0571-7)
+- [Pardee et al., Cell (2016)](https://doi.org/10.1016/j.cell.2016.04.059)
+- [Karlikow et al., Nature Biomedical Engineering (2022)](https://doi.org/10.1038/s41551-022-00850-0)
+- [Ribeiro da Silva et al., medRxiv (2025)](https://doi.org/10.1101/2025.10.15.25338083), a preprint that has not been peer reviewed
+- [Habtewold et al., Nature (2025)](https://doi.org/10.1038/s41586-025-09685-6)

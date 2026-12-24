@@ -1,0 +1,80 @@
+{# The interactive web. Used by index.html and connect.html.
+   Needs `web`, which webgraph.py builds from content/web.yml.
+
+   HOW IT IS DRAWN: SVG is a drawing written as HTML-like tags. Python has
+   already worked out every coordinate, so this template only loops over the
+   circles and lines and prints a tag for each one. #}
+<div class="web" data-web>
+  <!-- Buttons that highlight one group at a time. They are also the color key. -->
+  <div class="web-key" role="group" aria-label="Highlight one group">
+    {% for id, kind in web.kinds.items() %}
+    <button type="button" data-kind="{{ id }}" aria-pressed="false"><i class="dot dot--{{ id }}"></i>{{ kind.label }}</button>
+    {% endfor %}
+    <button type="button" data-kind="gap" aria-pressed="false"><i class="dash"></i>Not built yet</button>
+  </div>
+
+  <div class="web-body">
+    <div class="web-stage">
+      {% for d in web.drawings %}
+      {# Two drawings of the same web: `wide` for computers, `tall` for phones.
+         CSS hides the one that does not fit. #}
+      <svg class="web-svg web-svg--{{ d.name }}" data-drawing="{{ d.name }}"
+           viewBox="0 0 {{ d.width }} {{ d.height }}" role="group" aria-label="Web of labs, technologies, case studies, field partners and needs">
+        <!-- Lines first, so the circles are painted on top of them.
+             pathLength="1" lets CSS treat every line as exactly 1 unit long,
+             whatever its real length, which makes the drawing-in effect simple. -->
+        <g class="web-links">
+          {% for link in web.links %}
+          <path d="{{ d.paths[loop.index0] }}" data-a="{{ link.a }}" data-b="{{ link.b }}"
+                {% if link.gap %}class="is-gap"{% else %}class="is-built" pathLength="1"{% endif %}/>
+          {% endfor %}
+        </g>
+        {% for n in web.nodes %}
+        {% set x, y = d.spots[n.id] %}
+        <!-- translate() moves the group, so (0,0) inside it is the circle's center -->
+        <g class="node node--{{ n.kind }}" data-node="{{ n.id }}" transform="translate({{ x }} {{ y }})"
+           tabindex="0" role="button" aria-label="{{ n.label }}, {{ n.kind_label }}">
+          <circle class="hit" r="{{ [n.radius + 8, 24] | max }}"/>
+          <circle class="ring" r="{{ n.radius }}"/><circle class="ring" r="{{ n.radius }}"/>
+          <circle class="disc" r="{{ n.radius }}"/>
+          {% if n.image %}
+          <clipPath id="clip-{{ d.name }}-{{ n.id }}"><circle r="{{ n.radius - 4 }}"/></clipPath>
+          <image href="{{ base_url }}/static/img/{{ n.image }}" clip-path="url(#clip-{{ d.name }}-{{ n.id }})"
+                 x="{{ 4 - n.radius }}" y="{{ 4 - n.radius }}" width="{{ 2 * n.radius - 8 }}" height="{{ 2 * n.radius - 8 }}"
+                 preserveAspectRatio="xMidYMid slice"/>
+          {% elif n.icon %}
+          <image href="{{ base_url }}/static/img/{{ n.icon }}" x="-14" y="-14" width="28" height="28"/>
+          {% endif %}
+          <text y="{{ n.radius + 18 }}">{% for line in n.lines %}<tspan x="0" dy="{{ 0 if loop.first else 16 }}">{{ line }}</tspan>{% endfor %}</text>
+        </g>
+        {% endfor %}
+      </svg>
+      {% endfor %}
+    </div>
+
+    <!-- Details of the selected circle. aria-live tells screen readers to read
+         out the new text when web.js changes it. -->
+    <aside class="web-panel" aria-live="polite" data-panel>
+      <h3>Where the connections aren't built yet</h3>
+      <ul class="web-list">
+        {% for link in web.links if link.gap %}
+        <li class="is-gap"><strong>{{ link.a_label }} to {{ link.b_label }}</strong>{{ link.note }}</li>
+        {% endfor %}
+      </ul>
+    </aside>
+  </div>
+
+  <!-- The same information as plain text: for screen readers, for printing, and
+       for anyone who prefers a list. <details> opens and closes by itself. -->
+  <details class="web-text">
+    <summary>Read every connection as a list</summary>
+    <ul>
+      {% for link in web.links %}
+      <li><strong>{{ link.a_label }} to {{ link.b_label }}{% if link.gap %} (not built yet){% endif %}:</strong> {{ link.note }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+
+  <!-- The data web.js reads. The browser does not run or show it. -->
+  <script type="application/json" data-web-json>{{ web.json | safe }}</script>
+</div>

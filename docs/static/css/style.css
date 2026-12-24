@@ -1,24 +1,10 @@
 /* =====================================================================
-   1. DESIGN TOKENS: values from the brochure, defined once.
-   Anywhere below we write var(--name) instead of repeating a hex code.
+   1. COLORS AND FONTS come from content/themes.yml, not from this file.
+   themes.py writes them into look.css as variables, and every rule below
+   uses them by name: var(--link), var(--display) and so on. themes.yml
+   lists what each name is for.
    ===================================================================== */
-:root {
-  /* brand */
-  --deep-teal: #0E3B45;
-  --teal:      #1C5D63;
-  --water:     #3E93A0;
-  --moss:      #8AA63C;
-  --lime:      #C6DE6B;
-  /* neutrals */
-  --paper: #F7F4EC;   /* page background */
-  --sand:  #EDE7D4;   /* callout backgrounds */
-  --mist:  #DCEBEE;   /* pale blue wells */
-  --ink:   #14313A;   /* body text: near-black teal, never pure black */
-  /* type */
-  --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-  --body:    'Karla', system-ui, sans-serif;
-  --script:  'Yellowtail', cursive;
-}
+
 
 /* =====================================================================
    2. BASE: page background, body text, container width
@@ -27,11 +13,21 @@
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  overflow-x: clip;             /* sliding strands never cause sideways scroll */
+  background: var(--page);
+  color: var(--text);
   font-family: var(--body);
   font-size: 1.0625rem;         /* ~17px: comfortable on screens */
   line-height: 1.55;
+}
+
+/* Every page except the homepage: wherever a rule asks for a sky color, give it
+   the matching header color. In most palettes the two are the same. */
+.inner {
+  --sky: var(--head);
+  --sky-low: var(--head-low);
+  --sky-text: var(--head-text);
+  --sky-accent: var(--head-accent);
 }
 
 .container {
@@ -40,47 +36,49 @@ body {
   padding: 0 1.25rem;           /* side breathing room on phones */
 }
 
-a { color: var(--teal); }
-a:hover { color: var(--moss); }
+a { color: var(--link); }
+a:hover { color: var(--heading); }
 
 /* Visible keyboard focus: outlines only appear for keyboard users */
-a:focus-visible { outline: 3px solid var(--water); outline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 
 /* Skip link: parked off-screen, slides into view when focused */
 .skip-link {
   position: absolute;
   left: 0.75rem; top: -4rem;
   padding: 0.5rem 1rem;
-  background: var(--deep-teal);
-  color: var(--paper);
+  background: var(--deep);
+  color: var(--deep-text);
   z-index: 100;
 }
 .skip-link:focus { top: 0.75rem; }
 
 /* =====================================================================
-   3. TYPOGRAPHY: display type is always uppercase, tight, condensed
+   3. TYPOGRAPHY
+   Headline sizes are multiplied by --display-scale, because some fonts are
+   much wider than others at the same size.
    ===================================================================== */
 h1, h2, h3 {
   font-family: var(--display);
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 0.95;
-  letter-spacing: 0.01em;
-  color: var(--deep-teal);
+  font-weight: var(--display-weight);
+  text-transform: var(--display-case);
+  line-height: var(--leading);
+  color: var(--heading);
   margin: 0 0 0.6rem;
 }
-h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
-h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin-top: 2.5rem; }
-h3 { font-size: 1.3rem; }
+/* Some fonts can be stretched or squeezed. The others ignore this. */
+h1, h2, h3, .site-title, .statement p, .number, .badge { font-stretch: var(--display-width); }
+h1 { font-size: calc(var(--display-scale) * clamp(2.6rem, 6vw, 4rem)); }
+h2 { font-size: calc(var(--display-scale) * clamp(1.9rem, 3.5vw, 2.3rem)); margin-top: 2.5rem; }
+h3 { font-size: calc(var(--display-scale) * 1.55rem); }
 
-/* Kicker: small, wide-tracked label above a headline */
+/* Kicker: the small label above a headline. Set in the reading font, in
+   normal upper and lower case, so it is easy to read. */
 .kicker {
-  font-family: var(--display);
+  font-family: var(--body);
   font-weight: 700;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.17em;
-  color: var(--teal);
+  font-size: 1.05rem;
+  color: var(--link);
   margin: 0 0 0.5rem;
 }
 
@@ -88,66 +86,121 @@ h3 { font-size: 1.3rem; }
 .rule {
   width: 3.5rem;
   height: 3px;
-  background: var(--moss);
+  background: var(--green);
   margin: 0.8rem 0 1.4rem;
 }
 
-/* Script flourish: ONE accent word at a time, never a full headline */
+/* The tagline: handwriting in the original look, a lighter weight in the rest */
 .script {
   font-family: var(--script);
-  font-weight: 400;
-  text-transform: none;
-  color: var(--moss);
+  font-weight: var(--script-weight);
+  text-transform: var(--script-case);
+  color: var(--green);
 }
 
 /* =====================================================================
-   4. HEADER AND FOOTER
+   4. HEADER, FOOTER, BUTTONS
    ===================================================================== */
-/* The header's .container becomes a flex row: title left, nav right.
-   flex-wrap lets the nav drop under the title on narrow phones. */
-.site-header { padding: 1.25rem 0; }
-.site-header .container {
+/* Wider column for the header, footer and homepage bands */
+.wide {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+.site-header {
+  position: sticky; top: 0;     /* stays in view while the page scrolls */
+  z-index: 20;
+  background: var(--sky);
+  padding: 0.75rem 0;
+}
+/* Title left, menu right. flex-wrap lets the menu drop below on phones. */
+.header-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 2rem;
+  gap: 0.5rem 2rem;
 }
 .site-title {
   font-family: var(--display);
-  font-weight: 800;
-  font-size: 1.3rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--deep-teal);
+  font-weight: var(--display-weight);
+  font-size: 1.5rem;
+  text-transform: var(--display-case);
+  color: var(--sky-text);
   text-decoration: none;
 }
+.site-title:hover { color: var(--sky-accent); }
 
 .nav-list {
   list-style: none;       /* remove bullets */
   margin: 0; padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  align-items: center;
+  gap: 0.25rem 1.6rem;
 }
-.nav-list a {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--teal);
+.nav-list a:not(.button) {
+  display: block;
+  padding: 0.6rem 0;
+  font-weight: 500;
+  color: var(--sky-text);
   text-decoration: none;
 }
-.nav-list a:hover { color: var(--moss); }
+.nav-list a:not(.button):hover { color: var(--sky-accent); text-decoration: underline; text-underline-offset: 0.35em; }
+
+.menu-button {
+  padding: 0.5rem 1rem;
+  background: none;
+  border: 1.5px solid var(--sky-text);
+  border-radius: 0.9rem 0.25rem 0.9rem 0.25rem;
+  color: var(--sky-text);
+  font: 700 1.05rem var(--body);
+  cursor: pointer;
+}
+@media (min-width: 56rem) { .menu-button { display: none; } }
+/* Below 56rem the menu waits behind the button, once site.js has added
+   the has-menu-button class. */
+@media (max-width: 55.99rem) {
+  .has-menu-button nav { display: none; width: 100%; }
+  .has-menu-button.menu-open nav { display: block; }
+  .has-menu-button .nav-list { flex-direction: column; align-items: flex-start; padding: 0.5rem 0 1rem; }
+}
+
+/* Buttons: leaf corners, three color versions */
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 1.5px solid transparent;
+  border-radius: 1.2rem 0.3rem 1.2rem 0.3rem;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  /* Hover fills the button with water: the second color waits just below the
+     button (a background twice as tall as it needs to be) and slides up. */
+  background: linear-gradient(var(--fill-from) 50%, var(--fill-to) 50%) 0 0 / 100% 210% no-repeat border-box;
+  transition: border-radius 0.35s, background-position 0.35s, color 0.2s;
+}
+.button:hover { border-radius: 0.3rem 1.2rem 0.3rem 1.2rem; background-position: 0 100%; }
+.button--lime { --fill-from: var(--lime); --fill-to: var(--river); color: var(--lime-text); }
+.button--lime:hover { color: var(--lime-text); }
+.button--dark { --fill-from: var(--deep); --fill-to: var(--link); color: var(--deep-text); }
+.button--dark:hover { color: var(--deep-text); }
+.button--outline { --fill-from: var(--sky); --fill-to: var(--sky-text); border-color: var(--sky-text); color: var(--sky-text); }
+.button--outline:hover { color: var(--sky); }
 
 .site-footer {
-  margin-top: 4rem;
-  padding: 2rem 0;
-  background: var(--deep-teal);
-  color: var(--paper);
-  font-size: 0.85rem;
+  position: relative;
+  margin-top: 8rem;              /* leaves room for the wave on top */
+  padding: 2rem 0 2.5rem;
+  background: var(--deep);
+  color: var(--deep-text);
+  font-size: 0.95rem;
 }
+main:has(> .band:last-child, > .join:last-child) + .site-footer { margin-top: 0; }
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
@@ -158,7 +211,7 @@ h3 { font-size: 1.3rem; }
 .footer-inner p { margin: 0; max-width: 34rem; }
 .footer-logos { display: flex; align-items: center; gap: 1.1rem; }
 .footer-logos img {
-  height: 2rem;
+  height: 2.2rem;
   width: auto;
   /* Black SVG -> white: brightness(0) makes it black, invert(1) flips to white */
   filter: brightness(0) invert(1);
@@ -173,9 +226,9 @@ h3 { font-size: 1.3rem; }
    top-left, top-right, bottom-right, bottom-left, so alternating
    big and small radii gives two round corners and two nearly square. */
 .callout {
-  background: var(--sand);
-  color: var(--teal);
-  font-style: italic;
+  background: var(--tint);
+  color: var(--heading);
+  font-size: 1.15rem;
   padding: 1.5rem 1.75rem;
   border-radius: 3rem 0.6rem 3rem 0.6rem;
   margin: 1.75rem 0;
@@ -185,12 +238,12 @@ h3 { font-size: 1.3rem; }
 .stats { display: flex; flex-wrap: wrap; gap: 2rem; margin: 1.75rem 0; }
 .stat .number {
   font-family: var(--display);
-  font-weight: 800;
-  font-size: 3rem;
+  font-weight: var(--display-weight);
+  font-size: calc(var(--display-scale) * 3.4rem);
   line-height: 1;
-  color: var(--moss);
+  color: var(--number);
 }
-.stat .caption { font-size: 0.9rem; max-width: 12rem; }
+.stat .caption { font-size: 0.98rem; line-height: 1.4; max-width: 13rem; margin-top: 0.35rem; }
 
 /* Factor list: moss dash marker instead of a bullet */
 .factors { list-style: none; padding: 0; }
@@ -200,234 +253,329 @@ h3 { font-size: 1.3rem; }
   position: absolute;
   left: 0; top: 0.75em;
   width: 0.9rem; height: 3px;
-  background: var(--moss);
+  background: var(--green);
 }
 
-/* Numbered badge: lime circle with a numeral */
+/* Numbered badge: a drop of water. Three round corners and one sharp one make
+   a teardrop lying on its side; turning it 45 degrees stands it up. The number
+   inside is turned back the other way. */
 .badge {
-  display: inline-flex;
-  align-items: center; justify-content: center;
+  display: inline-grid;
+  place-items: center;
   width: 2.2rem; height: 2.2rem;
-  border-radius: 50%;
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(45deg);
   background: var(--lime);
-  color: var(--deep-teal);
+  color: var(--lime-text);
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: var(--display-weight);
   font-size: 1.1rem;
 }
+.badge span { transform: rotate(-45deg); }
 
 /* Dark panel: reversed colors for emphasis (e.g. "Case 3, read with care") */
 .panel-dark {
-  background: var(--deep-teal);
-  color: var(--paper);
+  background: var(--deep);
+  color: var(--deep-text);
   padding: 2rem;
   border-radius: 0.6rem 3rem 0.6rem 3rem;
   margin: 2rem 0;
 }
-.panel-dark h2, .panel-dark h3 { color: var(--paper); margin-top: 0; }
-.panel-dark .kicker { color: var(--lime); }
-.panel-dark .rule  { background: var(--lime); }
+.panel-dark h2, .panel-dark h3 { color: var(--deep-text); margin-top: 0; }
+.panel-dark .kicker { color: var(--deep-accent); }
+.panel-dark .rule  { background: var(--deep-accent); }
 
-/* Pull quote: italic body text with an uppercase attribution */
-.pull-quote { font-style: italic; margin: 1.75rem 0; }
+/* Pull quote: large text with the speaker underneath */
+.pull-quote { font-size: 1.2rem; margin: 1.75rem 0; }
 .pull-quote cite {
   display: block;
   margin-top: 0.4rem;
-  font-family: var(--display);
   font-style: normal;
-  font-weight: 600;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--teal);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--link);
 }
 
-/* Round photo: square box + 50% radius = circle; object-fit crops, not squishes */
-.round-photo {
-  width: 14rem; height: 14rem;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-/* Case-study cards (home page). Now an h3, since the section owns the h2. */
+/* Card: used by the case-study index and the practitioners page */
 .card {
-  background: var(--sand);
+  background: var(--soft);
   padding: 1.5rem 1.75rem;
   border-radius: 3rem 0.6rem 3rem 0.6rem;
-  margin-bottom: 1.25rem;
 }
-.card h3 { margin-top: 0; font-size: 1.6rem; }
-.card h3 a { color: var(--deep-teal); text-decoration: none; }
-.card h3 a:hover { color: var(--teal); }
-.card p { margin-bottom: 0; }
 
 /* =====================================================================
-   6. HOME PAGE: hero, statement, audience split, questions
+   6. HOME PAGE, top to bottom
    ===================================================================== */
 
-/* ---- Hero: shared by both layouts ---- */
+/* ---- Hero: the plate that becomes a field (drawn by static/js/hero.js) ---- */
 .hero {
-  position: relative;            /* anchor for the decorative circles */
-  overflow: hidden;              /* clip circles that bleed off the edge */
-  background: var(--deep-teal);
-  color: var(--paper);
-  padding: 3rem 0 3.5rem;
+  position: relative;            /* anchor for the canvas and the slider */
+  overflow: hidden;
+  /* svh = the screen height that is really visible on phones.
+     4rem is roughly the height of the header above. */
+  height: calc(100svh - 4rem);
+  min-height: 38rem;
+  max-height: 60rem;
+  /* A glow in the lower right corner, away from the words */
+  background: radial-gradient(circle at 88% 78%, var(--sky-low), transparent 62%) var(--sky);
+  color: var(--sky-text);
 }
+/* Keep both buttons on one line on phones */
+@media (max-width: 30rem) { .hero .button { padding: 0.7rem 0.95rem; font-size: 0.95rem; } .hero .button-row { gap: 0.6rem; } }
+/* Phones need room for the text with the plate underneath it */
+@media (max-width: 47.5rem) { .hero { min-height: 43rem; } }
+.hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-inner { position: relative; padding-top: clamp(1.5rem, 7svh, 5rem); }
 
-/* Decorative circles from the cover: moss (28%) and water (24%).
-   ::before / ::after draw them with no extra HTML. */
-.hero::before, .hero::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;          /* never block clicks */
-}
-.hero::before {                  /* moss, lower left */
-  width: 14rem; height: 14rem;
-  background: var(--moss); opacity: 0.28;
-  left: -5rem; bottom: -4rem;
-}
-.hero::after {                   /* water, upper right */
-  width: 12rem; height: 12rem;
-  background: var(--water); opacity: 0.24;
-  right: -4rem; top: -3rem;
-}
-
-/* Lift the real content above the decorative circles */
-.hero-inner { position: relative; z-index: 1; }
-
-/* Text colors flip for the dark background */
-.hero .kicker { color: var(--paper); opacity: 0.85; }
-.hero h1 { color: var(--paper); font-size: 1rem; }   /* spans below set real sizes */
+.hero h1 { color: var(--sky-text); margin: 0; }
 .hero .script {
-  display: block;                /* script word on its own line */
-  color: var(--lime);
-  font-size: clamp(2.6rem, 8vw, 4.5rem);
+  display: block;                /* script words on their own line */
+  color: var(--sky-accent);
+  font-size: calc(var(--script-scale) * clamp(2.7rem, 5.6vw, 4.6rem));
   line-height: 1;
+  margin-top: 0.24em;
 }
 .hero-title-main {
   display: block;
-  font-size: clamp(3.6rem, 13vw, 7rem);
-  line-height: 0.82;
+  font-family: var(--title);
+  font-weight: var(--title-weight);
+  -webkit-text-stroke: var(--title-stroke) currentColor;   /* an outline, to thicken thin letters */
+  font-size: calc(var(--title-scale) * clamp(5rem, 13.5vw, 11rem));
+  line-height: 0.85;
+  /* hero.js sets --progress: 0 in the lab, 1 in the field. In the "Stretch"
+     fonts the letters widen on the way; elsewhere the two widths are equal. */
+  font-stretch: calc((var(--title-lab) + (var(--title-field) - var(--title-lab)) * var(--progress, 1)) * 1%);
 }
-.hero .rule { background: var(--lime); }
+.hero .rule { background: var(--green); width: 5rem; height: 4px; margin: 1.2rem 0; }
 .hero-subtitle {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(1.2rem, 3vw, 1.6rem);
-  text-transform: uppercase;
-  line-height: 1.1;
-  max-width: 20rem;
-  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.35;
+  max-width: 24rem;
+  margin: 0 0 1.4rem;
 }
+.button-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
 
-/* ---- Hero layout 1: "circle" (text beside a round photo) ---- */
-/* Mobile first: one column, so text stacks above the photo. */
-.hero--circle .hero-inner {
-  display: grid;
-  gap: 2.5rem;
-  align-items: center;
-}
-.hero-photo img {
-  display: block;
-  width: min(100%, 22rem);       /* never wider than the screen or 22rem */
-  aspect-ratio: 1;               /* force a square box... */
-  border-radius: 50%;            /* ...then a circle */
-  object-fit: cover;             /* crop rather than squish */
-  margin: 0 auto;
-}
-/* From ~768px up: two columns, text left, photo right */
-@media (min-width: 48rem) {
-  .hero--circle .hero-inner { grid-template-columns: 1.15fr 1fr; }
-  .hero--circle { padding: 4rem 0; }
-}
-
-/* ---- Hero layout 2: "wide" (full-bleed photo with the cover gradient) ---- */
-/* Two stacked backgrounds: the gradient from design-system.md on top,
-   the photo (passed in as --hero-img) underneath. */
-.hero--wide {
-  background-image:
-    linear-gradient(178deg,
-      rgba(138, 166, 60, .34) 0%,
-      rgba(28, 93, 99, .62) 42%,
-      rgba(14, 59, 69, .97) 88%),
-    var(--hero-img);
-  background-size: cover;
-  background-position: var(--hero-focus, 50% 50%);
-  min-height: 70vh;
+.hero-slider {
+  position: absolute;
+  right: max(clamp(1.25rem, 4vw, 3rem), 50% - 37rem);   /* lines up with .wide */
+  bottom: 5rem;                  /* above the wave */
   display: flex;
-  align-items: flex-end;         /* text sits low, where the gradient is darkest */
-  padding: 6rem 0 3rem;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 1.4rem;
+  background: var(--panel);
+  color: var(--panel-text);
+  border-radius: 1.4rem 0.4rem 1.4rem 0.4rem;
+  font-weight: 700;
 }
-.hero--wide .hero-inner { width: 100%; }
-.hero--wide::before, .hero--wide::after { display: none; } /* photo replaces circles */
+.hero-slider[hidden] { display: none; }
+/* The slider is a water pipe with a drop for a handle. Browsers name the parts
+   differently, so the same look is written twice: -webkit- for Chrome, Edge and
+   Safari, -moz- for Firefox. */
+.hero-slider input { appearance: none; background: none; width: clamp(9rem, 20vw, 15rem); height: 2rem; margin: 0; cursor: grab; }
+.hero-slider input::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 1rem; background: var(--river); }
+.hero-slider input::-moz-range-track { height: 0.5rem; border-radius: 1rem; background: var(--river); }
+.hero-slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.5rem; height: 1.5rem;
+  margin-top: -0.55rem;
+  border: 2px solid var(--panel);
+  border-radius: 0 50% 50% 50%;
+  background: var(--panel-accent);
+  transform: rotate(45deg);
+}
+.hero-slider input::-moz-range-thumb {
+  width: 1.3rem; height: 1.3rem;
+  border: 2px solid var(--panel);
+  border-radius: 0 50% 50% 50%;
+  background: var(--panel-accent);
+  transform: rotate(45deg);
+}
 
 /* ---- Statement of purpose ---- */
-.statement {
+.statement { padding-top: clamp(3.5rem, 9vw, 7rem); padding-bottom: clamp(3.5rem, 9vw, 7rem); }
+.statement p {
   font-family: var(--display);
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
-  line-height: 1.1;
-  text-transform: uppercase;
-  color: var(--deep-teal);
-  margin: 3rem 0 2.5rem;
+  font-weight: var(--display-weight);
+  font-size: calc(var(--display-scale) * clamp(2.4rem, 5.6vw, 4.6rem));
+  line-height: calc(var(--leading) + 0.04);
+  text-transform: var(--display-case);
+  text-wrap: balance;            /* even line lengths, no lonely last word */
+  color: var(--heading);
+  margin: 0;
 }
-.statement p { margin: 0; max-width: 40rem; }
-.statement strong { font-weight: 800; }
+.statement strong { font-weight: inherit; color: var(--number); }
 
-/* ---- Audience split: two big linked cards ---- */
-.audience-grid { display: grid; gap: 1.25rem; }
-@media (min-width: 40rem) {
-  .audience-grid { grid-template-columns: 1fr 1fr; }
+/* ---- DNA strands: they start apart and slide together (section 11) ---- */
+.strands { margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
+.strands svg { display: block; width: 100%; height: auto; overflow: visible; }
+.strand text { font: 700 19px var(--body); fill: var(--heading); text-anchor: middle; }
+.strand .strand-name { font-size: 24px; text-anchor: start; }
+.strand--bottom .strand-name { dominant-baseline: middle; }
+.backbone { fill: var(--heading); }
+.base--A { fill: var(--leaf); }
+.base--T { fill: color-mix(in srgb, var(--hill-near) 38%, var(--page)); }   /* softened, so its letter stays readable */
+.base--G { fill: var(--hill-far); }
+.base--C { fill: var(--river); }
+.strands figcaption { margin-top: 1.25rem; max-width: 36rem; font-size: 1.1rem; }
+
+/* Phones: keep the letters readable by letting the strands run off the right */
+@media (max-width: 40rem) {
+  .strands { margin-right: -1.25rem; overflow-x: clip; }
+  .strands svg { width: 220%; }
+  .strands figcaption { padding-right: 1.25rem; }
 }
-.audience-card {
+
+/* ---- Two doors: a clear photo with the words on a light card ---- */
+.doors { position: relative; display: flex; flex-direction: column; }
+.door {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 29rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.75rem;
-  text-decoration: none;         /* the whole card is the link */
+  align-items: flex-end;         /* the card sits at the bottom of the photo */
+  padding: 1.25rem;
+  overflow: hidden;
+  text-decoration: none;
 }
-.audience-card h2 { margin: 0 0 0.5rem; font-size: 1.9rem; }
-.audience-cta {
-  margin-top: auto;              /* push to the bottom of the card */
-  font-family: var(--display);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.door img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-/* Light variant: sand, leaf corners (same family as .callout) */
-.audience-card--light {
-  background: var(--sand);
+.door-text {
+  position: relative;            /* paints the card above the photo */
+  max-width: 30rem;
+  padding: 1.6rem 1.9rem 1.7rem;
+  display: grid;
+  gap: 0.55rem;
+  background: var(--page);
+  color: var(--text);
   border-radius: 3rem 0.6rem 3rem 0.6rem;
 }
-.audience-card--light .audience-cta { color: var(--teal); }
-.audience-card--light:hover .audience-cta { color: var(--moss); }
-/* Dark variant: deep teal, mirrored corners (same family as .panel-dark) */
-.audience-card--dark {
-  background: var(--deep-teal);
-  border-radius: 0.6rem 3rem 0.6rem 3rem;
+.door .kicker { margin: 0; font-size: 1.2rem; }
+.door-title {
+  font: var(--display-weight) calc(var(--display-scale) * clamp(1.9rem, 2.9vw, 2.6rem))/var(--leading) var(--display);
+  font-stretch: var(--display-width);   /* after `font`, which resets it */
+  text-transform: var(--display-case);
+  text-wrap: balance;
+  color: var(--heading);
 }
-.audience-card--dark h2 { color: var(--paper); }
-.audience-card--dark .kicker, .audience-card--dark .audience-cta { color: var(--lime); }
-.audience-card--dark:hover .audience-cta { color: var(--paper); }
+.door-cta { font-weight: 700; color: var(--link); text-decoration: underline; text-underline-offset: 0.25em; }
+@media (min-width: 48rem) {
+  .doors { flex-direction: row; }
+  .door { min-height: 38rem; padding: clamp(1.25rem, 3vw, 2.5rem); transition: flex-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .door:hover, .door:focus-visible { flex-grow: 1.35; }
+  .door:hover img, .door:focus-visible img { transform: scale(1.05); }
+}
+.door:focus-visible { outline-offset: -6px; }
+/* The last photo (on phones) or both (side by side) leave room for the wave */
+.door:last-of-type { padding-bottom: clamp(4rem, 8vw, 7rem); }
+@media (min-width: 48rem) { .door { padding-bottom: clamp(4rem, 8vw, 7rem); } }
 
-/* ---- Three questions: badge on the left, text on the right ---- */
+/* ---- Full-width band (holds the web) ---- */
+.band {
+  position: relative;            /* anchor for the waves */
+  background: var(--band);
+  color: var(--band-text);
+  padding: clamp(6rem, 11vw, 9rem) 0;
+  scroll-margin-top: 1rem;       /* stop just below the sticky header */
+}
+.band h2 { color: var(--band-text); }
+.section-head { display: grid; gap: 0.5rem 3rem; margin-bottom: 2rem; }
+.section-head h2 { margin: 0; font-size: calc(var(--display-scale) * clamp(2.4rem, 5vw, 4rem)); text-wrap: balance; }
+.section-head p { margin: 0; max-width: 32rem; font-size: 1.15rem; }
+@media (min-width: 56rem) { .section-head { grid-template-columns: 1.1fr 1fr; align-items: end; } }
+
+/* ---- Three questions: heading and photo stay put while questions scroll ---- */
+.asks { padding-top: clamp(4rem, 9vw, 7.5rem); display: grid; gap: 3rem clamp(2rem, 6vw, 6rem); }
+.asks h2 { margin: 0 0 1.75rem; font-size: calc(var(--display-scale) * clamp(2.3rem, 4.2vw, 3.4rem)); text-wrap: balance; }
+.asks-side img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6rem 1rem 6rem 1rem;
+}
 .questions { list-style: none; padding: 0; margin: 0; }
-.questions li {
-  display: grid;
-  grid-template-columns: 2.2rem 1fr;   /* badge column, text column */
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+.questions li { padding: 0 0 clamp(2.5rem, 7vw, 6rem); }
+.questions li:last-child { padding-bottom: 0; }
+.questions .badge { width: 3.2rem; height: 3.2rem; font-size: 1.6rem; margin: 0.7rem 0 1.4rem 0.4rem; }
+.questions h3 { font-size: calc(var(--display-scale) * clamp(1.9rem, 3.4vw, 2.7rem)); text-wrap: balance; }
+.questions p { margin: 0; font-size: 1.2rem; max-width: 34rem; }
+@media (min-width: 56rem) {
+  .asks { grid-template-columns: 1fr 1.1fr; }
+  .asks-side { position: sticky; top: 6rem; align-self: start; }
+  .questions { padding-top: 0.5rem; }
 }
-.questions h3 { margin: 0.2rem 0 0.35rem; }
-.questions p { margin: 0; }
 
+/* ---- Case studies: one full-width row each ---- */
+.cases { padding-top: clamp(4rem, 9vw, 7.5rem); scroll-margin-top: 1rem; }
+.cases > h2 { margin: 0 0 1.5rem; font-size: calc(var(--display-scale) * clamp(2.4rem, 5vw, 4rem)); }
+.case-row {
+  position: relative;            /* anchor for the stretched link below */
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  align-items: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: var(--soft);
+  border-radius: 4rem 0.8rem 4rem 0.8rem;
+  transition: border-radius 0.5s, background-color 0.3s;
+}
+.case-row:hover { border-radius: 0.8rem 4rem 0.8rem 4rem; background: var(--tint); }
+.case-row img {
+  width: 100%; height: 15rem;
+  object-fit: cover;
+  border-radius: 3.2rem 0.5rem 3.2rem 0.5rem;
+  transition: border-radius 0.5s;
+}
+.case-row:hover img { border-radius: 0.5rem 3.2rem 0.5rem 3.2rem; }
+.case-row h3 { font-size: calc(var(--display-scale) * clamp(1.9rem, 3vw, 2.6rem)); }
+.case-row h3 a { color: inherit; text-decoration: none; }
+.case-row h3 a::after { content: ""; position: absolute; inset: 0; }  /* whole row clickable */
+.case-row h3 a:focus-visible { outline: none; }
+.case-row:focus-within { outline: 3px solid var(--link); outline-offset: 3px; }
+.case-row p { margin-bottom: 0; }
+.case-row .kicker { margin-bottom: 0.4rem; }
+.case-row > div { padding: 0 1rem; }
+.case-row .stat { padding-bottom: 1rem; }
+.case-row .number { font-size: calc(var(--display-scale) * clamp(3.2rem, 6vw, 4.8rem)); line-height: 0.95; }
+.case-row .caption { font-size: 0.95rem; margin-top: 0.3rem; }
+@media (min-width: 56rem) {
+  .case-row { grid-template-columns: 19rem 1fr 14rem; }
+  .case-row > div { padding: 0; }
+  .case-row .stat { padding-bottom: 0; }
+}
+/* "Read with care": reversed colors */
+.case-row--care, .case-row--care:hover { background: var(--deep); color: var(--deep-text); }
+.case-row--care h3 { color: var(--deep-text); }
+.case-row--care .kicker, .case-row--care .number { color: var(--deep-accent); }
+
+/* ---- Invitation to the form ---- */
+.join { position: relative; margin-top: clamp(8rem, 14vw, 12rem); background: var(--join); color: var(--join-text); padding: clamp(2rem, 4vw, 3rem) 0 clamp(8rem, 14vw, 12rem); }
+.join h2 { color: var(--join-text); }
+.join-inner { display: grid; gap: 1.5rem 3rem; align-items: center; }
+.join h2 { margin: 0; font-size: calc(var(--display-scale) * clamp(3rem, 8vw, 6.5rem)); line-height: calc(var(--leading) - 0.06); text-wrap: balance; }
+.join p { margin: 0 0 1.4rem; font-size: 1.25rem; max-width: 30rem; }
+@media (min-width: 56rem) { .join-inner { grid-template-columns: 1.3fr 1fr; } }
 
 /* =====================================================================
    7. CONTENT PAGES: page header, prose, case pages, case cards
    ===================================================================== */
 
 /* ---- Page header (Researchers, Practitioners, About, Case index) ---- */
-.page-head { margin: 2.5rem 0 1.5rem; }
+.page-head {
+  position: relative;
+  background: radial-gradient(circle at 100% 100%, var(--sky-low), transparent 45%) var(--sky);
+  color: var(--sky-text);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(6rem, 11vw, 9rem);
+  margin-bottom: 2.5rem;
+}
+.page-head h1 { color: var(--sky-text); max-width: 48rem; text-wrap: balance; }
+.page-head .kicker { color: var(--sky-text); }
+.page-head .lede { margin-bottom: 0; }
 .lede {
   font-size: 1.25rem;
   line-height: 1.45;
@@ -441,7 +589,7 @@ h3 { font-size: 1.3rem; }
   content: "";
   display: block;
   width: 3.5rem; height: 3px;
-  background: var(--moss);
+  background: var(--green);
   margin-top: 0.8rem;
 }
 .prose h3 { margin-top: 1.75rem; }
@@ -453,32 +601,30 @@ h3 { font-size: 1.3rem; }
   position: absolute;
   left: 0; top: 0.75em;
   width: 0.9rem; height: 3px;
-  background: var(--moss);
+  background: var(--green);
 }
 .prose ol { padding-left: 1.4rem; }
 .prose ol li { margin-bottom: 0.5rem; }
 
 /* Dark panels inside prose: lime accents instead of moss */
-.prose .panel-dark h2::after { background: var(--lime); }
-.prose .panel-dark a { color: var(--lime); }
+.prose .panel-dark h2::after { background: var(--deep-accent); }
+.prose .panel-dark a { color: var(--deep-accent); }
 .panel-dark p:last-child { margin-bottom: 0; }
 
 /* Pull quotes inside a dark panel: lime attribution, tighter spacing */
 .pull-quote p { margin: 0; }
 .panel-dark .pull-quote { margin: 0 0 1.5rem; }
 .panel-dark .pull-quote:last-child { margin-bottom: 0; }
-.panel-dark .pull-quote cite { color: var(--lime); }
+.panel-dark .pull-quote cite { color: var(--deep-accent); }
 
 /* ---- Case page header ---- */
 .case-head { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
 .case-head h1 { margin: 0; }
+main > .kicker:first-child { padding-top: 2rem; }
 .case-head .kicker { margin-bottom: 0.25rem; }
 .case-meta {
-  font-family: var(--display);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--teal);
+  font-weight: 700;
+  color: var(--link);
   margin: 0 0 1rem;
 }
 
@@ -490,13 +636,16 @@ h3 { font-size: 1.3rem; }
   display: grid; place-items: center;
 }
 .icon-well img { height: 2.4rem; width: auto; max-width: 2.4rem; }
-.icon-well--mist { background: var(--mist); }
-.icon-well--sand { background: var(--sand); }
-.icon-well--dark { background: var(--deep-teal); }
-/* The droplet/seedling/soap SVGs are black; this filter tints them teal
-   (same filter chain the brochure used) */
-.icon-recolor {
-  filter: brightness(0) saturate(100%) invert(23%) sepia(28%) saturate(1200%) hue-rotate(150deg);
+.icon-well--mist { background: var(--tint); }
+.icon-well--sand { background: var(--soft); }
+.icon-well--dark { background: var(--deep); }
+/* An icon in the heading color. The drawing is used as a stencil (a "mask")
+   over a block of color, so one black SVG file works in every palette. */
+.icon {
+  width: 2.4rem; height: 2.4rem;
+  background: var(--heading);
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
 }
 
 /* ---- Photos and diagrams ---- */
@@ -508,15 +657,16 @@ h3 { font-size: 1.3rem; }
 .photo-pair figure:first-child img { border-radius: 0.5rem 3rem 0.5rem 0.5rem; }
 .photo-pair figure:last-child  img { border-radius: 3rem 0.5rem 0.5rem 0.5rem; }
 
-/* Diagrams come with white backgrounds, so they sit on a white card */
-.diagram { margin: 1.75rem 0; padding: 1rem; background: #fff; border-radius: 0.6rem; }
-.diagram img { display: block; width: 100%; height: auto; }
+/* The diagram files have white backgrounds. "multiply" mixes each pixel with
+   the card behind it, which turns white into the card's own color. */
+.diagram { margin: 1.75rem 0; padding: 1.25rem; background: var(--tint); border-radius: 2rem 0.6rem 2rem 0.6rem; }
+.diagram img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 
 /* ---- Side-by-side cards (Tanzania/Burkina Faso, Agriculture/Sanitation) ---- */
 .compare { display: grid; gap: 1.25rem; margin: 1.5rem 0; }
 @media (min-width: 40rem) { .compare { grid-template-columns: 1fr 1fr; } }
 .compare-card {
-  background: var(--sand);
+  background: var(--soft);
   padding: 1.5rem 1.75rem;
   border-radius: 3rem 0.6rem 3rem 0.6rem;
 }
@@ -532,11 +682,8 @@ h3 { font-size: 1.3rem; }
   gap: 1rem;
   margin-top: 3rem;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(20, 49, 58, 0.16);
-  font-family: var(--display);
+  border-top: 2px solid var(--soft);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 .case-pager a { text-decoration: none; }
 .case-pager .next { margin-left: auto; text-align: right; }  /* stay right even if alone */
@@ -544,41 +691,41 @@ h3 { font-size: 1.3rem; }
 /* ---- Case cards (index page and practitioners page) ---- */
 .case-cards { display: grid; gap: 1.25rem; margin: 1.5rem 0 2.5rem; }
 .case-card { position: relative; }       /* anchor for the stretched link below */
-.case-card h2 { margin-top: 0; font-size: 1.7rem; }
-.case-card h2 a { color: var(--deep-teal); text-decoration: none; }
-.case-card h2 a:hover { color: var(--teal); }
+.case-card h2 { margin-top: 0; font-size: calc(var(--display-scale) * 2.1rem); }
+.case-card h2 a { color: var(--heading); text-decoration: none; }
+.case-card h2 a:hover { color: var(--link); }
 .case-card h2 a::after {                 /* invisible layer covering the whole card */
   content: "";
   position: absolute;
   inset: 0;
 }
 .case-card h2 a:focus-visible { outline: none; }
-.case-card:focus-within { outline: 3px solid var(--water); outline-offset: 3px; }
+.case-card:focus-within { outline: 3px solid var(--link); outline-offset: 3px; }
 .case-card .stat { margin: 1rem 0 0; }
-.case-card .stat .number { font-size: 2.4rem; }
+.case-card .stat .number { font-size: calc(var(--display-scale) * 2.9rem); }
 .case-card p:last-child { margin-bottom: 0; }
 
 /* "Read with care" variant: dark card, mirrored corners, lime accents */
 .case-card--care {
-  background: var(--deep-teal);
-  color: var(--paper);
+  background: var(--deep);
+  color: var(--deep-text);
   border-radius: 0.6rem 3rem 0.6rem 3rem;
 }
-.case-card--care .kicker { color: var(--lime); }
-.case-card--care h2 a { color: var(--paper); }
-.case-card--care h2 a:hover { color: var(--lime); }
-.case-card--care .stat .number { color: var(--lime); }
+.case-card--care .kicker { color: var(--deep-accent); }
+.case-card--care h2 a { color: var(--deep-text); }
+.case-card--care h2 a:hover { color: var(--deep-accent); }
+.case-card--care .stat .number { color: var(--deep-accent); }
 
 /* =====================================================================
    8. HUB DIAGRAM (Researchers page): platform at center, six applications
    ===================================================================== */
 
-/* Card: pale-blue "mist" background (matches LIGHT in recolor_icons.py), leaf corners */
+/* Card: pale blue background, leaf corners */
 .hub {
   max-width: 30rem;
   margin: 2rem auto;
   padding: 1.5rem;
-  background: var(--mist);
+  background: var(--tint);
   border-radius: 3rem 0.6rem 3rem 0.6rem;
 }
 
@@ -591,7 +738,7 @@ h3 { font-size: 1.3rem; }
 .hub-arrows {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
-  color: var(--teal);
+  color: var(--blue);
 }
 .hub-arrows line { stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 
@@ -605,3 +752,294 @@ h3 { font-size: 1.3rem; }
   transform: translate(-50%, -50%);
 }
 .hub-icon--center { width: 26%; }
+
+/* =====================================================================
+   9. THE INTERACTIVE WEB (templates/_web.html, static/js/web.js)
+   ===================================================================== */
+
+.web { scroll-margin-top: 6rem; }      /* room for the sticky header when jumped to */
+
+/* ---- Highlight buttons, which double as the color key ---- */
+.web-key { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.web-key button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.95rem;
+  background: var(--band);
+  border: 1.5px solid color-mix(in srgb, var(--band-text) 40%, transparent);
+  border-radius: 1rem 0.3rem 1rem 0.3rem;
+  color: var(--band-text);
+  font: 500 1rem var(--body);
+  cursor: pointer;
+}
+.web-key button:hover { border-color: var(--band-text); }
+.web-key button[aria-pressed="true"] { background: var(--page); color: var(--heading); border-color: var(--band-text); }
+.dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid transparent; }
+.dot--lab { background: var(--page); border-color: var(--blue); }
+.dot--tech { background: var(--river); }
+.dot--case { background: var(--green); }
+.dot--partner { background: var(--brown); }
+.dot--need { background: var(--need); border-color: var(--need-ring); }
+.dash { width: 1.5rem; border-top: 3px dashed var(--band-accent); }
+.web-key button[aria-pressed="true"] .dash { border-color: var(--heading); }
+
+/* ---- Drawing on the left, details on the right ---- */
+.web-body { display: grid; gap: 1.5rem; }
+.web-svg { display: block; width: 100%; height: auto; }
+.web-svg--wide { display: none; }              /* phones get the tall one */
+@media (min-width: 48rem) {
+  .web-svg--wide { display: block; }
+  .web-svg--tall { display: none; }
+}
+@media (min-width: 68rem) {
+  .web-body { grid-template-columns: 1fr 21rem; gap: 2.5rem; align-items: start; }
+}
+
+/* ---- Lines ---- */
+.web-links path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--blue) 60%, var(--band-text));
+  stroke-width: 2;
+  transition: opacity 0.3s, stroke 0.3s;
+}
+.web-links .is-gap { stroke: var(--band-accent); stroke-width: 2.4; stroke-dasharray: 7 8; }
+.web-links .is-on { stroke: var(--band-text); stroke-width: 3; }
+.web-links .is-gap.is-on { stroke: var(--band-accent); stroke-width: 4; }
+.web .is-dim { opacity: 0.16; }
+
+/* ---- Circles ---- */
+.node { cursor: pointer; transition: opacity 0.3s; }
+.node:focus { outline: none; }
+.node .hit { fill: transparent; }              /* invisible, easier to tap */
+.node .disc { stroke: transparent; stroke-width: 4; transition: stroke 0.2s; }
+.node--lab .disc { fill: var(--page); stroke: var(--blue); }
+.node--tech .disc { fill: var(--river); }
+.node--case .disc { fill: var(--green); stroke: var(--green); }
+.node--partner .disc { fill: var(--brown); }
+.node--need .disc { fill: var(--need); stroke: var(--need-ring); }
+.node.is-new:not(.node--you) .disc { stroke: var(--band-text); stroke-width: 2.5; stroke-dasharray: 5 4; }   /* added by a visitor */
+.node--you .disc { fill: var(--sun); stroke: var(--band-text); }
+.node:hover .disc, .node.is-on .disc { stroke: var(--band-text); }
+.node:focus-visible .disc { stroke: var(--band-text); stroke-width: 7; }
+/* Rings that spread from the selected circle, like a drop landing in water
+   (section 12 moves them) */
+.ring { fill: none; stroke: var(--band-text); stroke-width: 2; opacity: 0; pointer-events: none; }
+.node text {
+  fill: var(--band-text);
+  font: 500 14.5px var(--body);
+  text-anchor: middle;                         /* centered under the circle */
+  /* An outline in the background color, painted behind the letters, keeps
+     labels readable where a line passes underneath. */
+  stroke: var(--band);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.node--case text { font-size: 16px; font-weight: 700; }
+.node--you text { font-weight: 700; }
+
+/* ---- Details panel ---- */
+.web-panel {
+  background: var(--panel);
+  color: var(--panel-text);
+  padding: 1.75rem;
+  border-radius: 3rem 0.6rem 3rem 0.6rem;
+}
+.web-panel h3 { font-size: calc(var(--display-scale) * 1.95rem); margin: 0 0 0.75rem; color: inherit; }
+.web-panel .kicker { color: var(--panel-accent); }
+.web-panel > p { margin: 0 0 1rem; }
+.web-panel > .kicker { margin-bottom: 0.4rem; }
+.web-list { list-style: none; margin: 1rem 0 0; padding: 0; }
+.web-list li { display: grid; gap: 0.1rem; padding: 0.7rem 0; border-top: 1px solid color-mix(in srgb, var(--panel-text) 25%, transparent); font-size: 0.98rem; line-height: 1.4; }
+.web-list strong, .web-list button { font: 700 1.08rem var(--body); color: inherit; }
+.web-list .is-gap strong, .web-list .is-gap button { color: var(--panel-accent); }
+.web-list button, .web-clear {
+  justify-self: start;
+  padding: 0.15rem 0;
+  background: none; border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.web-list button { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em; }
+.web-list button:hover { text-decoration-color: currentColor; }
+.web-clear { margin-top: 1rem; color: inherit; font: 500 1rem var(--body); text-decoration: underline; }
+
+.web-text { margin-top: 1.5rem; }
+.web-text summary { cursor: pointer; padding: 0.4rem 0; }
+.web-text ul { columns: 20rem; column-gap: 2.5rem; padding-left: 1.1rem; }
+.web-text li { break-inside: avoid; margin-bottom: 0.5rem; }
+
+/* =====================================================================
+   10. INTEREST FORM (connect.html)
+   ===================================================================== */
+.join-form { display: grid; gap: 1.5rem clamp(2rem, 5vw, 4.5rem); padding-top: 2.5rem; padding-bottom: 4rem; }
+.form-note { margin: 0; padding: 0.9rem 1.4rem; background: var(--soft); border-radius: 1.6rem 0.4rem 1.6rem 0.4rem; }
+.form-about, .form-interests { display: grid; gap: 1.5rem; align-content: start; }
+@media (min-width: 52rem) {
+  .join-form { grid-template-columns: 1fr 1.2fr; }
+  .form-note { grid-column: 1 / -1; justify-self: start; }
+}
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend, .field { font: 700 1.15rem var(--body); color: var(--heading); }
+legend { padding: 0; margin-bottom: 0.6rem; }
+.field { display: grid; gap: 0.4rem; }
+.field input, .field textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  background: var(--tint);
+  border: 1.5px solid var(--link);
+  border-radius: 0.9rem 0.25rem 0.9rem 0.25rem;
+  color: var(--text);
+  font: 400 1.05rem/1.45 var(--body);
+  resize: vertical;
+}
+/* Choices look like buttons. The real checkbox or radio is still there, only
+   see-through, so keyboards and screen readers use it as normal. */
+.choices { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.choice { position: relative; cursor: pointer; }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choice span {
+  display: block;
+  padding: 0.6rem 1.1rem;
+  border: 1.5px solid var(--link);
+  border-radius: 1.1rem 0.3rem 1.1rem 0.3rem;
+  transition: border-radius 0.3s, background-color 0.2s;
+}
+.choice:hover span { background: var(--tint); }
+.choice input:checked + span {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--deep-text);
+  border-radius: 0.3rem 1.1rem 0.3rem 1.1rem;
+}
+/* The box under "Other" appears once Other is ticked. :has() reads as "a
+   fieldset that contains a ticked Other". */
+.other-text { display: none; margin-top: 0.8rem; font-size: 1.05rem; }
+fieldset:has([data-other]:checked) .other-text { display: grid; }
+.field input::placeholder { color: var(--text); opacity: 0.65; }
+.form-error { margin: 0; font-weight: 700; }
+.form-error:empty { display: none; }
+.join-form .button { justify-self: start; }
+
+/* Keyboard focus for everything that is not a plain link */
+:is(button, input, textarea, summary):focus-visible,
+.choice input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 3px; }
+.band :focus-visible { outline-color: var(--band-text); }
+.site-header :focus-visible, .hero :focus-visible { outline-color: var(--sky-text); }
+.web-panel :focus-visible { outline-color: var(--panel-text); }
+
+/* =====================================================================
+   11. MOTION
+   Everything that moves by itself lives inside this check, so people whose
+   device asks for reduced motion get a still page.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Pages cross-fade when you follow a link, in browsers that support it */
+  @view-transition { navigation: auto; }
+
+  /* The two strands wait apart until site.js removes is-waiting */
+  .strand { transition: transform 1.8s cubic-bezier(0.6, 0, 0.15, 1); }
+  .is-waiting .strand--top { transform: translate(-60px, -26px); }
+  .is-waiting .strand--bottom { transform: translate(60px, 26px); }
+
+  /* The web's lines draw themselves. Each line is "1 unit" long (pathLength),
+     so a dash of 1 shifted by 1 is invisible, and shifting back reveals it. */
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes draw-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes draw-back { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 0; } }
+  .web-links .is-built { stroke-dasharray: 1; }
+  .is-seen .web-links .is-built { animation: draw 1.6s ease-out backwards; }
+  .is-seen .web-links .is-built.is-on { animation: draw-again 0.7s ease-out; }
+  .is-seen .web-links .is-built.is-on.is-reversed { animation: draw-back 0.7s ease-out; }
+
+  /* Missing links: dashes travel from the lab toward the need, three times */
+  @keyframes travel { to { stroke-dashoffset: -60; } }
+  .is-seen .web-links .is-gap { animation: travel 3s linear 3; }
+  .is-seen .web-links .is-gap.is-on { animation: travel 2.5s linear 4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* =====================================================================
+   12. WATER: wavy edges, ripples (shapes from water.py)
+   ===================================================================== */
+.wave {
+  position: absolute;
+  left: 0; bottom: -1px;         /* 1px overlap hides a hairline gap */
+  width: 100%;
+  height: clamp(2.5rem, 6vw, 5.5rem);
+  fill: currentColor;            /* the color set in _water.html */
+  overflow: hidden;
+  pointer-events: none;          /* clicks pass through to what is behind */
+}
+.wave--top { bottom: calc(100% - 1px); }
+.wave-back { opacity: 0.45; }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scrolling moves the water. animation-timeline: view() ties an animation to
+     how far the element has travelled up the screen instead of to a clock, so
+     nothing moves unless the reader does. Older browsers skip this block and
+     show still water. */
+  @supports (animation-timeline: view()) {
+    @keyframes drift-left  { to { transform: translateX(-9%); } }
+    @keyframes drift-right { from { transform: translateX(-9%); } }
+    .wave path { transform-box: view-box; }   /* % means % of the visible drawing */
+    .wave-front { animation: drift-left linear both; animation-timeline: view(); }
+    .wave-back { animation: drift-right linear both; animation-timeline: view(); }
+  }
+
+  @keyframes ripple { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.9); opacity: 0; } }
+  .node.is-on .ring { animation: ripple 1.3s ease-out; }
+  .node.is-on .ring + .ring { animation-delay: 0.35s; }
+}
+
+/* =====================================================================
+   13. LOOK SWITCHER (templates/_looks.html). Only on the page in
+   builds made with `python build.py --looks`.
+   ===================================================================== */
+.looks {
+  position: fixed;
+  left: 1rem; bottom: 1rem;
+  z-index: 50;
+  width: min(23rem, 100vw - 2rem);
+  font-size: 0.95rem;
+}
+.looks summary {
+  width: max-content;
+  padding: 0.7rem 1.2rem;
+  background: var(--deep);
+  color: var(--deep-text);
+  border: 2px solid var(--page);
+  border-radius: 1.2rem 0.3rem 1.2rem 0.3rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.looks[open] summary { border-radius: 0 0 1.2rem 0.3rem; }
+.looks-body {
+  max-height: min(37rem, 100svh - 9rem);
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--page);
+  color: var(--text);
+  border: 2px solid var(--deep);
+  border-radius: 1.4rem 0.4rem 1.4rem 0;
+}
+/* <details> puts its summary first; this puts the panel above the button */
+.looks[open] { display: flex; flex-direction: column-reverse; }
+.looks fieldset + fieldset { margin-top: 1rem; }
+.looks legend { font-size: 1rem; margin-bottom: 0.3rem; }
+.looks label { position: relative; display: block; padding: 0.45rem 0.7rem; border-radius: 0.8rem 0.25rem 0.8rem 0.25rem; cursor: pointer; }
+.looks label:hover { background: var(--soft); }
+.looks label:has(:checked) { background: var(--tint); box-shadow: inset 0 0 0 2px var(--link); }
+.looks label:has(:focus-visible) { outline: 3px solid var(--link); }
+.looks input { position: absolute; opacity: 0; }
+.looks b { display: block; font-size: 1.05rem; }
+.looks small { display: block; font-size: 0.88rem; line-height: 1.35; }
+.swatches { display: flex; margin: 0.15rem 0 0.25rem; border-radius: 0.5rem; overflow: hidden; }
+.swatches i { flex: 1; height: 1.35rem; }

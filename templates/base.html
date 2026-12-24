@@ -1,52 +1,76 @@
-<!DOCTYPE html>
+{% import "_water.html" as water with context %}<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}From Lab to Field{% endblock %}</title>
+  {# Pages set only their own title; the site's name is added here, so it is
+     never typed by hand. `site` comes from content/site.yml. #}
+  <title>{% block title %}{% endblock %}{{ site.name }}: {{ site.tagline }}</title>
+  <meta name="description" content="{{ site.description }}">
 
-  <!-- Fonts: Big Shoulders Display (headings), Karla (body), Yellowtail (script).
+  <!-- What messaging apps and social sites show when someone shares a link -->
+  <meta property="og:title" content="{{ self.title() }}{{ site.name }}: {{ site.tagline }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts: chosen in content/themes.yml.
        preconnect warms up the connection to Google before the CSS asks for fonts.
        display=swap shows fallback text immediately instead of blank text. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800&family=Karla:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Yellowtail&display=swap" rel="stylesheet">
+  <link href="{{ themes.font_url }}" rel="stylesheet">
 
-  <link rel="stylesheet" href="{{ base_url }}/static/css/style.css">
+  {# look.css holds the colors and fonts, style.css uses them.
+     ?v=... changes whenever they change, so browsers never show an old copy #}
+  <link rel="stylesheet" href="{{ base_url }}/static/css/look.css?v={{ version }}">
+  <link rel="stylesheet" href="{{ base_url }}/static/css/style.css?v={{ version }}">
+  {% if site.look.switcher %}
+  <!-- No defer: this one must run before anything is painted, so that the page
+       never flashes in one palette and then jumps to another. -->
+  <script src="{{ base_url }}/static/js/looks.js?v={{ version }}"></script>
+  {% endif %}
+  <!-- defer: download now, run after the page has been read -->
+  <script src="{{ base_url }}/static/js/site.js?v={{ version }}" defer></script>
+  {% block scripts %}{% endblock %}
 </head>
-<body>
+<body class="{% block page_kind %}inner{% endblock %}">
   <!-- Skip link: invisible until a keyboard user tabs to it, then lets them
        jump past the nav straight to the content. -->
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="container">
-      <a class="site-title" href="{{ base_url }}/index.html">From Lab to Field</a>
-      <nav aria-label="Main">
+    <div class="wide header-inner">
+      <a class="site-title" href="{{ base_url }}/index.html">{{ site.name }}</a>
+      <!-- Phones only: opens and closes the menu (static/js/site.js).
+           It stays hidden until that script runs, so the menu can never be
+           stuck closed. -->
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+      <nav id="menu" aria-label="Main">
         <ul class="nav-list">
-          <li><a href="{{ base_url }}/researchers.html">For researchers</a></li>
-          <li><a href="{{ base_url }}/practitioners.html">For practitioners</a></li>
-          <!-- CHANGED: now the real case-study index page -->
-          <li><a href="{{ base_url }}/case-studies/index.html">Case studies</a></li>
-          <li><a href="{{ base_url }}/about.html">About</a></li>
+          {% for item in site.nav %}
+          <li><a href="{{ base_url }}{{ item.href }}">{{ item.label }}</a></li>
+          {% endfor %}
+          <li><a class="button button--lime" href="{{ base_url }}{{ site.nav_button.href }}">{{ site.nav_button.label }}</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- The hero block is OUTSIDE <main class="container"> so it can span the
-       full browser width. Pages that don't define a hero leave it empty. -->
+  <!-- Full-width band at the top of the page. It sits outside <main> because
+       most pages limit <main> to a readable column. -->
   {% block hero %}{% endblock %}
 
-  <main id="main" class="container">
+  {# The homepage replaces "container" with nothing, to get full-width bands #}
+  <main id="main" class="{% block main_class %}container{% endblock %}">
     {% block content %}{% endblock %}
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    {{ water.top("deep") }}
+    <div class="wide footer-inner">
       <p>Supported by NSF SynBAS NRT Training Grant No. 2021900.
          Northwestern Center for Synthetic Biology · Engineers Without Borders Chicagoland Professional Chapter</p>
-      <!-- Logos are black SVGs; CSS inverts them to white on the deep-teal footer.
+      <!-- Logos are black SVGs; CSS inverts them to white on the dark footer.
            Alt text is the organization name, per image-inventory.md. -->
       <div class="footer-logos">
         <img src="{{ base_url }}/static/img/ewb-globe.svg" alt="Engineers Without Borders">
@@ -55,5 +79,6 @@
       </div>
     </div>
   </footer>
+  {% if site.look.switcher %}{% include "_looks.html" %}{% endif %}
 </body>
 </html>

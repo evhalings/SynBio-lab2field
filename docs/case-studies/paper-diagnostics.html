@@ -3,41 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paper Diagnostics for Viral Disease · From Lab to Field</title>
+  
+  <title>Paper Diagnostics for Viral Disease · Anneal: From Lab to Field</title>
+  <meta name="description" content="An initiative connecting synthetic biology and global development.">
 
-  <!-- Fonts: Big Shoulders Display (headings), Karla (body), Yellowtail (script).
+  <!-- What messaging apps and social sites show when someone shares a link -->
+  <meta property="og:title" content="Paper Diagnostics for Viral Disease · Anneal: From Lab to Field">
+  <meta property="og:description" content="An initiative connecting synthetic biology and global development.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts: chosen in content/themes.yml.
        preconnect warms up the connection to Google before the CSS asks for fonts.
        display=swap shows fallback text immediately instead of blank text. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800&family=Karla:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Yellowtail&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Yellowtail&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/SynBio-lab2field/static/css/style.css">
+  
+  <link rel="stylesheet" href="/SynBio-lab2field/static/css/look.css?v=cea30ce9">
+  <link rel="stylesheet" href="/SynBio-lab2field/static/css/style.css?v=cea30ce9">
+  
+  <!-- defer: download now, run after the page has been read -->
+  <script src="/SynBio-lab2field/static/js/site.js?v=cea30ce9" defer></script>
+  
 </head>
-<body>
+<body class="inner">
   <!-- Skip link: invisible until a keyboard user tabs to it, then lets them
        jump past the nav straight to the content. -->
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="container">
-      <a class="site-title" href="/SynBio-lab2field/index.html">From Lab to Field</a>
-      <nav aria-label="Main">
+    <div class="wide header-inner">
+      <a class="site-title" href="/SynBio-lab2field/index.html">Anneal</a>
+      <!-- Phones only: opens and closes the menu (static/js/site.js).
+           It stays hidden until that script runs, so the menu can never be
+           stuck closed. -->
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+      <nav id="menu" aria-label="Main">
         <ul class="nav-list">
+          
           <li><a href="/SynBio-lab2field/researchers.html">For researchers</a></li>
+          
           <li><a href="/SynBio-lab2field/practitioners.html">For practitioners</a></li>
-          <!-- CHANGED: now the real case-study index page -->
+          
           <li><a href="/SynBio-lab2field/case-studies/index.html">Case studies</a></li>
+          
           <li><a href="/SynBio-lab2field/about.html">About</a></li>
+          
+          <li><a class="button button--lime" href="/SynBio-lab2field/connect.html">Join the web</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- The hero block is OUTSIDE <main class="container"> so it can span the
-       full browser width. Pages that don't define a hero leave it empty. -->
+  <!-- Full-width band at the top of the page. It sits outside <main> because
+       most pages limit <main> to a readable column. -->
   
 
+  
   <main id="main" class="container">
     
 <p class="kicker"><a href="/SynBio-lab2field/case-studies/index.html">&larr; All case studies</a></p>
@@ -45,8 +68,9 @@
 <header class="case-head">
   
   <div class="icon-well icon-well--sand">
-    <img class=""
-         src="/SynBio-lab2field/static/img/icon-readout.svg" alt="">
+    
+    <img src="/SynBio-lab2field/static/img/icon-readout.svg" alt="">
+    
   </div>
   <div>
     <p class="kicker">Case 2</p>
@@ -55,8 +79,8 @@
 </header>
 <div class="rule"></div>
 
-<p class="case-meta">Pardee / Collins Labs · Clinical trial: Recife, Brazil</p>
-<p class="lede">A portable test for viral outbreaks — originally developed for Zika — giving lab-grade accuracy without a PCR machine or a cold supply chain.</p>
+<p class="case-meta">Pardee / Collins Labs · Patient-sample study: Recife, Brazil · 2022</p>
+<p class="lede">A paper-based test, originally developed for Zika, that matched a PCR test on 98.5% of patient samples and is read by a portable $500 device.</p>
 
 <div class="prose">
   <div class="photo-pair">
@@ -65,43 +89,59 @@
 </div>
 
 <div class="stats">
-  <div class="stat"><div class="number">98.5%</div><div class="caption">accuracy vs. CDC gold-standard PCR</div></div>
-  <div class="stat"><div class="number">$5</div><div class="caption">per test, used live in the 2015–16 outbreak in Recife, Brazil</div></div>
-  <div class="stat"><div class="number">268</div><div class="caption">patient samples tested during active outbreak</div></div>
+  <div class="stat"><div class="number">98.5%</div><div class="caption">agreement with the CDC's PCR test for Zika</div></div>
+  <div class="stat"><div class="number">268</div><div class="caption">patient samples, collected during the 2015–16 outbreak in Pernambuco, Brazil</div></div>
+  <div class="stat"><div class="number">69 of 73</div><div class="caption">infections detected, with no false positives</div></div>
+  <div class="stat"><div class="number">$5.48</div><div class="caption">in reagents per test, not counting about $5 to extract RNA from each sample</div></div>
 </div>
 
 <h2>The technology</h2>
 <ul>
-<li>Cell-free RNA sensors, freeze-dried onto paper, with a colorimetric readout</li>
-<li>PLUM reader: ~$500, portable</li>
-<li>Programmable to pathogen sequences</li>
+<li>Cell-free RNA sensors on paper discs that turn from yellow to purple</li>
+<li>PLUM reader: about $500, portable</li>
+<li>Can be reprogrammed for other pathogens. A chikungunya version agreed with PCR on 64 of 65 samples</li>
 </ul>
 <figure class="diagram"><img src="/SynBio-lab2field/static/img/dia-sensor.webp" alt="Diagram of sensor development on a paper disc" loading="lazy"></figure>
 
 <figure class="diagram"><img src="/SynBio-lab2field/static/img/dia-zika-readout.webp" alt="Diagram of the Zika visual readout: yellow negative, purple positive" loading="lazy"></figure>
 
-<h2>What made it field-deployable</h2>
+<h2>What helped it work in the field</h2>
 <ul>
-<li>Fiocruz as partner from planning stage, so in-country expertise shaped the design</li>
-<li>Tested during the 2015–2016 outbreak</li>
-<li>No PCR supply chain dependency</li>
-<li>Visual readout, minimal training</li>
+<li>The evaluation was run in Recife, where Zika had hit hard, rather than only in the lab that invented the test</li>
+<li>No PCR machine needed for the test itself</li>
+<li>Software in the reader calls the result, so nobody has to judge the color</li>
+</ul>
+<h2>What still has to improve</h2>
+<ul>
+<li><strong>Sample preparation.</strong> RNA was still extracted from each patient sample with lab kits</li>
+<li><strong>Storage.</strong> Earlier work showed these tests can be freeze-dried to travel without refrigeration, but this study did not use the freeze-dried version</li>
+<li><strong>Cost.</strong> The price is based on research-grade reagents. The authors expect it to fall at larger scale</li>
 </ul>
 <h2>What the partnership looked like</h2>
 <ul>
-<li>Fiocruz, the Brazilian public health institute, was a partner from the planning stage — not brought in after the fact</li>
-<li>In-country expertise shaped what the design needed to be</li>
-<li>It later became a startup (En Carta Diagnostics, Paris) — a real path from field pilot to lasting local capacity</li>
+<li>A team at Fiocruz, the Brazilian public health institute, led the Brazilian side of the study, and its researchers are co-authors</li>
+<li>Patient samples were tested in Recife, by the study's partners there</li>
+<li>The paper's lead author went on to co-found a company, En Carta Diagnostics, in Paris</li>
 </ul>
 <h2>Why this case matters</h2>
 <ul>
-<li>Tested during active outbreak</li>
-<li>Demonstrates real-world urgency tests</li>
-<li>Complete arc: lab → field → commercial</li>
+<li>It compares a synthetic biology test with standard PCR on real patient samples, in the region the disease affected</li>
+<li>It shows how much work sits between a promising 2016 prototype and a 2022 field evaluation</li>
 </ul>
 <div class="panel-dark">
   <blockquote class="pull-quote"><p>"Access to bioreagents is a real limit in the Global South — antibodies and enzymes get stuck in customs, and cost far more once they arrive."</p><cite>Keith Pardee · University of Toronto — Paper Diagnostics</cite></blockquote>
 </div>
+
+  
+  
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://doi.org/10.1038/s41551-022-00850-0">Karlikow et al. (2022). Field validation of the performance of paper-based tests for the detection of the Zika and chikungunya viruses in serum samples. Nature Biomedical Engineering.</a></li>
+    <li><a href="https://doi.org/10.1016/j.cell.2016.04.059">Pardee et al. (2016). Rapid, low-cost detection of Zika virus using programmable biomolecular components. Cell.</a></li>
+    <li><a href="https://www.utoronto.ca/news/we-took-it-real-world-and-it-worked-rapid-zika-testing-platform-clears-hurdle-brazil-trial">University of Toronto (2022). On the Brazilian team and En Carta Diagnostics.</a></li>
+    
+  </ul>
+  
 </div>
 
 
@@ -117,10 +157,16 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    
+<svg class="wave wave--top" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--deep)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
+    <div class="wide footer-inner">
       <p>Supported by NSF SynBAS NRT Training Grant No. 2021900.
          Northwestern Center for Synthetic Biology · Engineers Without Borders Chicagoland Professional Chapter</p>
-      <!-- Logos are black SVGs; CSS inverts them to white on the deep-teal footer.
+      <!-- Logos are black SVGs; CSS inverts them to white on the dark footer.
            Alt text is the organization name, per image-inventory.md. -->
       <div class="footer-logos">
         <img src="/SynBio-lab2field/static/img/ewb-globe.svg" alt="Engineers Without Borders">
@@ -129,5 +175,6 @@
       </div>
     </div>
   </footer>
+  
 </body>
 </html>

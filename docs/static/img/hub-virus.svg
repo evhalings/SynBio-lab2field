@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130" fill="#0E3B45">
+<g stroke="#0E3B45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M65.0 28.8L65.0 10.2"/>
+<circle cx="65.0" cy="10.2" r="4" fill="#0E3B45"/>
+<path d="M65.0 101.2L65.0 119.8"/>
+<circle cx="65.0" cy="119.8" r="4" fill="#0E3B45"/>
+<path d="M33.6 83.1L17.6 92.4"/>
+<circle cx="17.6" cy="92.4" r="4" fill="#0E3B45"/>
+<path d="M96.4 83.1L112.4 92.4"/>
+<circle cx="112.4" cy="92.4" r="4" fill="#0E3B45"/>
+<path d="M96.4 46.9L112.4 37.6"/>
+<circle cx="112.4" cy="37.6" r="4" fill="#0E3B45"/>
+<path d="M33.6 46.9L17.6 37.6"/>
+<circle cx="17.6" cy="37.6" r="4" fill="#0E3B45"/>
+<polygon points="65.0,40.1 43.4,77.4 86.6,77.4" fill="#0E3B45"/>
+<polygon points="65.0,40.1 43.4,77.4 30.1,44.9" fill="#DCEBEE"/>
+<polygon points="65.0,40.1 86.6,77.4 99.9,44.9" fill="#DCEBEE"/>
+<polygon points="65.0,40.1 65.0,24.7 99.9,44.9" fill="#DCEBEE"/>
+<polygon points="65.0,40.1 65.0,24.7 30.1,44.9" fill="#DCEBEE"/>
+<polygon points="43.4,77.4 86.6,77.4 65.0,105.3" fill="#DCEBEE"/>
+<polygon points="43.4,77.4 30.1,85.1 30.1,44.9" fill="#DCEBEE"/>
+<polygon points="43.4,77.4 30.1,85.1 65.0,105.3" fill="#DCEBEE"/>
+<polygon points="86.6,77.4 99.9,85.1 99.9,44.9" fill="#DCEBEE"/>
+<polygon points="86.6,77.4 99.9,85.1 65.0,105.3" fill="#DCEBEE"/>
+</g>
+</svg>

@@ -12,7 +12,7 @@ IMG = Path(__file__).parent / "static" / "img"
 DARK = "#0E3B45"    # icon color (deep teal). Change it here, re-run, rebuild.
 LIGHT = "#DCEBEE"   # must match the hub card background (--mist)
 
-ICONS = ["droplet", "seedling", "soap", "readout", "mosquito", "pipette", "pathogen"]
+ICONS = ["droplet", "seedling", "soap", "readout", "mosquito", "pipette", "csb", "virus"]
 
 # The mosquito file is light green (drawn for a dark background), so
 # "light -> LIGHT" would make it vanish. Force every color in it to DARK.

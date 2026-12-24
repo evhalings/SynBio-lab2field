@@ -1,0 +1,39 @@
+# Facts about the site as a whole. build.py loads this file once and makes it
+# available in EVERY template as `site`, e.g. {{ site.name }}.
+#
+# RENAMING THE PROJECT: change `name` and `tagline`, rebuild, and the header,
+# browser tabs, homepage hero and link previews all update. If the new name is
+# not Anneal, also change or delete `strands` in content/home.yml.
+# (Working name: the domain and trademark have not been checked yet.)
+
+name: Anneal
+tagline: From Lab to Field
+
+description: >-
+  An initiative connecting synthetic biology and global development.
+
+# The look: one palette and one font set, by id, from content/themes.yml.
+# This is a working choice and can change at any time.
+# switcher: true adds the "Try a look" panel for comparing them on the page.
+# It stays false here so that visitors to the public site do not see the panel.
+# To build a copy that has it:  python build.py --looks
+look:
+  palette: seaglass
+  fonts: horizon
+  switcher: false
+
+# Main menu, in order. href is relative; the template adds base_url.
+nav:
+  - label: For researchers
+    href: /researchers.html
+  - label: For practitioners
+    href: /practitioners.html
+  - label: Case studies
+    href: /case-studies/index.html
+  - label: About
+    href: /about.html
+
+# The highlighted button at the end of the menu.
+nav_button:
+  label: Join the web
+  href: /connect.html
