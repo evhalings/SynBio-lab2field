@@ -3,7 +3,7 @@ title: Why lab success doesn't guarantee field success
 kicker: For synthetic biology researchers
 lede: Synthetic biology is producing tools directly relevant to problems communities face — water quality, food safety, disease. But the lab-to-field pathway is often built through opportunistic partnerships, and much of the research happens inside an academic bubble without local context.
 ---
-In all three of our case studies, researchers in Kenya, Brazil and Tanzania helped carry out the work and are co-authors of the results. Three cases can't prove a rule, but they point the same way: build the local partnership alongside the tool, not afterward.
+In three of our case studies, researchers in Kenya, Brazil and Tanzania helped carry out the work and are co-authors of the results. A few cases can't prove a rule, but they point the same way: build the local partnership alongside the tool, not afterward.
 
 <div class="callout">Grounded in: experience on EWB water infrastructure projects in Central America — sustainable development requires community independence. A solution that requires outside experts to return isn't sustainable.</div>
 
@@ -11,7 +11,7 @@ In all three of our case studies, researchers in Kenya, Brazil and Tanzania help
 
 ### 1. Who is defining the problem?
 
-You cannot tell a community what their problem is. In all three case studies, researchers in the country helped carry out the work, and didn't only host it.
+You cannot tell a community what their problem is. In the Kenya, Brazil and Tanzania studies, researchers in the country helped carry out the work, and didn't only host it.
 
 ### 2. Independence or dependency?
 
@@ -23,11 +23,13 @@ Include social scientists in design. Explicitly consider how your design would c
 
 ## Five deployment readiness factors
 
-- **Cold chain** — independence from refrigeration
-- **Partnership model** — local co-design vs. co-execution
-- **Regulatory path** — environmental & political
-- **Cost target** — under $5–10 per use for most cases
-- **Usability design** — non-expert interpretable output
+- **[Cold chain]({{ base_url }}/web.html#cold-chain)** — independence from refrigeration
+- **[Partnership model]({{ base_url }}/web.html#partnership)** — local co-design vs. co-execution
+- **[Regulatory path]({{ base_url }}/web.html#rules)** — environmental & political
+- **[Cost target]({{ base_url }}/web.html#cost)** — under $5–10 per use for most cases
+- **[Usability design]({{ base_url }}/web.html#ease-of-use)** — non-expert interpretable output
+
+Each link shows, on the web, who has solved that one and who is still stuck.
 
 <figure class="hub">
   <div class="hub-stage" role="img" aria-label="Diagram: a central cell-free biosensing platform with arrows pointing to six applications: water, agriculture, sanitation, diagnostics, mosquitoes, and lab tools.">
@@ -80,4 +82,4 @@ Include social scientists in design. Explicitly consider how your design would c
   <blockquote class="pull-quote"><p>"Access to bioreagents is a real limit in the Global South — antibodies and enzymes get stuck in customs, and cost far more once they arrive."</p><cite>Keith Pardee · University of Toronto — Paper Diagnostics</cite></blockquote>
 </div>
 
-See how three technologies handled these questions in the [case studies]({{ base_url }}/case-studies/index.html).
+See how eight projects handled these questions in the [case studies]({{ base_url }}/case-studies/index.html), or find your own technology on [the web]({{ base_url }}/web.html).

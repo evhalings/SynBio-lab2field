@@ -1,0 +1,25 @@
+{# Sugar, a tank of yeast, and tablets #}
+{% for x, y in [(45, 175), (75, 190), (55, 210), (88, 160)] %}
+<rect class="sugar" x="{{ x }}" y="{{ y }}" width="24" height="24" rx="4" transform="rotate({{ loop.index0 * 17 }} {{ x + 12 }} {{ y + 12 }})"/>
+{% endfor %}
+<text class="label" x="80" y="300">Sugar</text>
+<path class="arrow a-fade" style="--d: 0.4s" d="M135 190 H185 M172 178 L186 190 L172 202"/>
+{# The tank #}
+<clipPath id="tank"><path d="M212 70 Q290 35 368 70 V240 Q290 275 212 240 Z"/></clipPath>
+<path class="glass" d="M212 70 Q290 35 368 70 V240 Q290 275 212 240 Z"/>
+<g clip-path="url(#tank)">
+  <rect class="a-tint brew" style="--d: 1.2s; --from: var(--river-pale)" x="205" y="110" width="170" height="170"/>
+  {% for x, y in [(240, 150), (285, 140), (330, 158), (255, 195), (305, 188), (343, 205), (275, 230), (322, 235)] %}
+  <g class="a-fade" style="--d: {{ 0.8 + loop.index0 * 0.12 }}s"><ellipse class="yeast" cx="{{ x }}" cy="{{ y }}" rx="15" ry="12"/><circle class="yeast" cx="{{ x + 14 }}" cy="{{ y - 9 }}" r="6"/></g>
+  {% endfor %}
+</g>
+<path class="outline" d="M212 70 Q290 35 368 70 V240 Q290 275 212 240 Z M235 250 V275 M345 250 V275"/>
+<text class="label" x="290" y="300">Yeast</text>
+<text class="note" x="290" y="330">artemisinic acid</text>
+<path class="arrow a-fade" style="--d: 2.2s" d="M392 190 H442 M429 178 L443 190 L429 202"/>
+{% for row in range(3) %}{% for col in range(2) %}
+<circle class="tablet a-fade" style="--d: {{ 2.5 + (row * 2 + col) * 0.12 }}s" cx="{{ 495 + col * 46 }}" cy="{{ 140 + row * 46 }}" r="17"/>
+{% endfor %}{% endfor %}
+<rect class="outline" x="466" y="108" width="104" height="156" rx="14"/>
+<text class="label" x="518" y="300">Medicine</text>
+<text class="note" x="518" y="330">artemisinin</text>

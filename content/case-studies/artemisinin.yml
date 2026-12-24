@@ -1,0 +1,130 @@
+order: 7
+title: The malaria drug brewed by yeast
+problem: medicines
+summary: Yeast can make the key ingredient of the best malaria medicines. It reached tens of millions of treatments, then lost to a plant on price.
+lede: Synthetic biology's first big medicine worked in every technical sense. Then the farmers' version got cheaper.
+where: Berkeley, California, and Garessio, Italy
+when: 2004 to 2016
+who: UC Berkeley, Amyris, PATH and the drug company Sanofi, funded by the Gates Foundation
+image_alt: Drawing of a field of sweet wormwood with a steel brewing tank behind it
+stat: 39 million+
+stat_caption: treatments made with it by 2016, by one count
+stage: 4
+stage_note: >-
+  Approved, manufactured and shipped to patients. Production then stopped in
+  2015 because the plant was cheaper. We could not confirm its status today.
+
+story:
+  - kind: chapter
+    title: A medicine that grows in a field
+    text: |
+      The best malaria treatments depend on artemisinin, which comes from sweet
+      wormwood. From planting to finished ingredient takes about a year.
+
+      Farmers plant when prices are high and stop when they crash. So the supply
+      swings between shortage and glut.[@kindermans]
+    number: "$350 → $1,000+"
+    caption: per kilogram, the jump in artemisinin's price during the 2004 shortage. By 2007 it was near $200.[@kindermans]
+
+  - kind: how
+    title: How to brew a plant's chemistry
+    drawing: artemisinin
+    alt: "Animation: sugar goes into a tank of yeast, the yeast makes artemisinic acid, and chemists turn it into medicine"
+    steps:
+      - "**Move the recipe.** Scientists copied the plant's genes for the job into baker's yeast.[@ro]"
+      - "**Brew.** The yeast eats sugar and makes artemisinic acid, one step short of the drug."
+      - "**Finish.** Chemists turn the acid into artemisinin, the same molecule the plant makes.[@paddon]"
+
+  - kind: timeline
+    title: From a test tube to a factory
+    events:
+      - date: "2004"
+        title: A partnership with a promise
+        text: PATH, Amyris, UC Berkeley and Sanofi team up with Gates Foundation money.[@path] The rights to the yeast are later given away free of charge.[@paddon]
+      - date: 2006 to 2013
+        title: 250 times more
+        text: The first yeast makes 100 milligrams per liter.[@ro] Seven years later the best one makes 25 grams.[@paddon]
+      - date: May 2013
+        title: Approved
+        text: The World Health Organization accepts it for use in medicines, a month after the factory in Garessio starts commercial production.[@path]
+      - date: August 2014
+        title: The first shipment
+        text: 1.7 million treatments leave for African countries.[@path]
+      - date: "2015"
+        title: The tank goes quiet
+        tone: setback
+        text: Sanofi makes none at all this year. The plant version now costs less.[@peplow]
+      - date: "2016"
+        title: Factory for sale
+        tone: setback
+        text: The Garessio plant is being sold to another company, Huvepharma, which says it plans to start again.[@peplow]
+
+  - kind: bars
+    title: The numbers that decided it
+    text: Price per kilogram around 2016. Sanofi had promised to make neither a profit nor a loss.[@peplow]
+    max: 400
+    rows:
+      - label: From the plant
+        value: 250
+        shown: under $250
+      - label: From yeast
+        value: 400
+        shown: $350 to $400
+        tone: ours
+
+  - kind: chapter
+    title: So did it fail?
+    text: |
+      It depends on what you wanted. As a replacement for farmers, yes. Rival drug
+      makers were also slow to buy from a competitor, and better testing meant
+      fewer people were treated without need.[@peplow]
+
+      As a safety net, PATH calls it a success: a second source helped keep
+      prices steady.[@path] That still matters. PATH says 97% of
+      the plant artemisinin used in global health supply comes from a single
+      country.[@path]
+    number: 10%
+    caption: of demand, about, was met by the yeast version over its first years[@peplow]
+
+  - kind: split
+    left:
+      title: What went right
+      points:
+        - One partner for each job, from discovery to factory
+        - Rights to the yeast given free of charge
+        - The same molecule as before, so doctors had nothing new to learn
+    right:
+      title: What went wrong
+      points:
+        - The price target was set during a shortage, and the shortage ended
+        - The buyers were the manufacturer's competitors
+        - Nobody was paid for keeping a backup ready
+
+takeaways:
+  researchers: |
+    You aren't competing with today's price. You are competing with the price the
+    old way can reach by the time you are ready.
+  practitioners: |
+    A second source is a kind of insurance. If it matters, someone has to pay for
+    it in the years when it looks unnecessary.
+
+sources:
+  kindermans:
+    text: "Kindermans et al. (2007). Ensuring sustained ACT production and reliable artemisinin supply. Malaria Journal."
+    url: https://doi.org/10.1186/1475-2875-6-125
+  ro:
+    text: "Ro et al. (2006). Production of the antimalarial drug precursor artemisinic acid in engineered yeast. Nature."
+    url: https://doi.org/10.1038/nature04640
+    note: We read the abstract, not the full paper.
+  paddon:
+    text: "Paddon et al. (2013). High-level semi-synthetic production of the potent antimalarial artemisinin. Nature."
+    url: https://doi.org/10.1038/nature12051
+    note: We read the abstract, not the full paper.
+  path:
+    text: "PATH. Semi-synthetic artemisinin."
+    url: https://www.path.org/who-we-are/programs/market-dynamics/semi-synthetic-artemisinin/
+    note: The partnership's own account. It counts 51 million treatments by the end of 2015.
+  peplow:
+    text: "Peplow (2016). Synthetic biology's first malaria drug meets market resistance. Nature."
+    url: https://doi.org/10.1038/530390a
+    note: News report. It counts more than 39 million treatments.

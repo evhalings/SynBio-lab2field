@@ -1,0 +1,19 @@
+{# A hand pump by a river, with glowing vials. See style.css, section 14 #}
+<rect class="art-sky" width="640" height="440"/>
+<circle class="art-sun" cx="500" cy="105" r="52"/>
+<path class="art-far" d="M0 230 Q120 165 260 215 T520 200 T640 215 V440 H0 Z"/>
+<path class="art-near" d="M0 275 Q150 235 330 270 T640 255 V440 H0 Z"/>
+<path class="art-river" d="M640 262 C520 275 560 310 430 320 S330 370 380 440 H640 Z"/>
+<g class="art-dark">
+  <path d="M95 250 L150 205 L205 250 V300 H95 Z"/><path d="M80 254 L150 196 L220 254" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M262 372 V250 Q262 236 276 236 T290 250 V372 Z M255 372 H297 V386 H255 Z"/>
+  <path d="M276 244 L345 214 M288 268 H314 V286" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect class="art-sun" x="137" y="262" width="26" height="38"/>
+{% for x, o in [(420, 0.25), (478, 0.6), (536, 1)] %}
+<circle class="art-glow" cx="{{ x + 19 }}" cy="365" r="{{ 34 + o * 14 }}" opacity="{{ o * 0.5 }}"/>
+<rect class="art-page" x="{{ x }}" y="315" width="38" height="92" rx="10"/>
+<rect class="art-water" x="{{ x + 5 }}" y="340" width="28" height="62" rx="7"/>
+<rect class="art-glow" x="{{ x + 5 }}" y="340" width="28" height="62" rx="7" opacity="{{ o }}"/>
+<rect class="art-dark" x="{{ x + 5 }}" y="304" width="28" height="14" rx="4"/>
+{% endfor %}

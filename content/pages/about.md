@@ -19,7 +19,7 @@ Synthetic biology is producing tools directly relevant to the problems many comm
 
 ## Methods: multi-source research synthesis
 
-- Case study analysis: three synbio projects that have been tested in the field or are in development in global development contexts, analyzed using a consistent five-factor [deployment readiness framework]({{ base_url }}/researchers.html)
+- Case study analysis: eight projects that used engineered biology on problems in global development, from water tests to vaccines. The first three were analyzed with a five-factor [deployment readiness framework]({{ base_url }}/researchers.html), and five more were added from a review of the literature
 - Literature synthesis across synthetic biology, global health, humanitarian engineering, and development practice
 - Stakeholder interviews across three groups (below)
 
@@ -39,11 +39,12 @@ Interview themes: partnership structure, translation barriers, community ownersh
 
 ## References
 
-Each case study ends with the sources for its numbers.
+Each case study ends with all of its sources. These are the main ones for the first three.
 
 - [Thavarajah et al., npj Clean Water (2023)](https://doi.org/10.1038/s41545-023-00221-5)
 - [Jung et al., Nature Biotechnology (2020)](https://doi.org/10.1038/s41587-020-0571-7)
 - [Pardee et al., Cell (2016)](https://doi.org/10.1016/j.cell.2016.04.059)
 - [Karlikow et al., Nature Biomedical Engineering (2022)](https://doi.org/10.1038/s41551-022-00850-0)
-- [Ribeiro da Silva et al., medRxiv (2025)](https://doi.org/10.1101/2025.10.15.25338083), a preprint that has not been peer reviewed
+- [da Silva et al., Science Advances (2026)](https://doi.org/10.1126/sciadv.aeb7039)
+- [da Silva et al., medRxiv (2025)](https://doi.org/10.1101/2025.10.15.25338083), a preprint that has not been peer reviewed
 - [Habtewold et al., Nature (2025)](https://doi.org/10.1038/s41586-025-09685-6)

@@ -1,0 +1,11 @@
+{# A hub and 15 partners on an ellipse. `spots` is worked out in Python by
+   partner_spots() in build.py #}
+{% for x, y in partner_spots %}
+<g class="a-fade" style="--d: {{ 0.4 + loop.index0 * 0.13 }}s">
+  <path class="link" d="M300 190 L{{ x }} {{ y }}"/>
+  <circle class="partner" cx="{{ x }}" cy="{{ y }}" r="19"/>
+</g>
+{% endfor %}
+<circle class="solid" cx="300" cy="190" r="66"/>
+<text class="on-solid" x="300" y="185">Cape Town</text>
+<text class="on-solid" x="300" y="209">hub</text>

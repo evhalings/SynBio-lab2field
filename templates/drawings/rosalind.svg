@@ -1,0 +1,19 @@
+{# Two tubes of dried powder, water, and one turning yellow #}
+{% for tube in [{"x": 150, "name": "A little fluoride", "ends": "stays clear", "yellow": false},
+                {"x": 380, "name": "Too much fluoride", "ends": "turns yellow", "yellow": true}] %}
+<g transform="translate({{ tube.x }} 0)">
+  {# The liquid is drawn first, so that the glass outline sits on top of it #}
+  <clipPath id="tube-{{ loop.index }}"><path d="M0 60 V210 L35 275 L70 210 V60 Z"/></clipPath>
+  <g clip-path="url(#tube-{{ loop.index }})">
+    <rect class="a-grow{% if tube.yellow %} a-tint assay-yellow{% else %} water{% endif %}" style="--d: 0.9s; --from: var(--river-pale)" x="0" y="120" width="70" height="160"/>
+    <path class="powder a-gone" style="--d: 1.4s" d="M8 225 Q35 205 62 225 L35 275 Z"/>
+  </g>
+  <path class="outline" d="M-6 56 H76 M0 60 V210 L35 275 L70 210 V60"/>
+  <text class="label" x="35" y="315">{{ tube.name }}</text>
+  <text class="note a-fade" style="--d: 3.2s" x="35" y="345">{{ tube.ends }}</text>
+</g>
+{% endfor %}
+{# The dropper #}
+{% for x in [185, 415] %}
+<g class="a-gone" style="--d: 1.4s"><path class="solid" d="M{{ x - 9 }} 0 h18 v26 l-5 12 h-8 l-5 -12 Z"/></g>
+{% endfor %}

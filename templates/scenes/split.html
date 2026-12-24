@@ -1,0 +1,12 @@
+{# Two lists side by side, usually what helped and what got in the way.
+   `left` and `right` each have a `title` and `points`. #}
+<div class="wide split">
+  <div class="split-side">
+    <h2>{{ scene.left.title | safe }}</h2>
+    <ul>{% for p in scene.left.points %}<li>{{ p | safe }}</li>{% endfor %}</ul>
+  </div>
+  <div class="split-side split-side--right">
+    <h2>{{ scene.right.title | safe }}</h2>
+    <ul>{% for p in scene.right.points %}<li>{{ p | safe }}</li>{% endfor %}</ul>
+  </div>
+</div>

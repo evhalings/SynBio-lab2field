@@ -2,11 +2,14 @@
 {% block title %}Case studies · {% endblock %}
 
 {% block hero %}
-{% set kicker = "Three technologies" %}
+{% set kicker = "Four problems, two attempts at each" %}
 {% set title = "Case studies" %}
-{% set lede = "Each case shows what the technology does, what it takes to deploy it, and what a good research partnership looked like from the community side." %}
+{% set lede = "What engineered biology has done outside the lab so far: what worked, what broke, and who had to say yes. Dots show how far each one has come." %}
+{% set width = "wide" %}
 {% include "_page_head.html" %}
 {% endblock %}
+
+{% block main_class %}wide{% endblock %}
 
 {% block content %}
 {% include "_case_cards.html" %}

@@ -1,0 +1,14 @@
+{# 16 young mosquitoes in two rows of eight. In the study 48% and 94% of the
+   offspring inherited the gene, which is closest to 8 and 15 out of 16. #}
+{% for y, name, count in [(20, "An ordinary gene", 8), (205, "With the drive", 15)] %}
+<text class="label label--left" x="20" y="{{ y + 18 }}">{{ name }}</text>
+<text class="note note--right a-fade" style="--d: 2.6s" x="580" y="{{ y + 18 }}">about {{ count }} of 16</text>
+{% for i in range(16) %}
+{% set cx = 48 + (i % 8) * 72 %}
+{% set cy = y + 62 + (i // 8) * 66 %}
+{# Without the drive, every second one inherits. With it, all but one do #}
+{% set has = (i + i // 8) % 2 == 0 if count == 8 else i != 11 %}
+<g transform="translate({{ cx }} {{ cy }})"><use href="#mosquito" class="bug-body{% if has %} bug-body--has a-tint{% endif %}" style="--from: var(--bug-plain); --d: {{ 0.3 + i * 0.12 }}s"/></g>
+{% endfor %}
+{% endfor %}
+<defs>{% include "drawings/_mosquito.svg" %}</defs>

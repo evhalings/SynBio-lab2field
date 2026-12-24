@@ -1,0 +1,48 @@
+# How everything on the site is sorted. The problems are the rivers of the web
+# (riverweb.py) and the groups on the case study page (stories.py).
+
+# ---- The problems. Each case names one of these ids as its `problem`. ----
+# words: if a visitor types one of these on the web page, this problem lights
+#        up. A word of five letters or more also finds longer words that start
+#        with it: "pollut" finds "pollution". A shorter one must match exactly,
+#        apart from a plural s.
+problems:
+  - id: water
+    title: Safe water
+    text: Water can hold too much fluoride or arsenic and still look, smell and taste fine. People need a way to see it.
+    words: [water, well, wells, drinking, fluoride, arsenic, lead, sanitation, latrine, pesticide, contamina, pollut]
+  - id: diagnosis
+    title: Finding infections
+    text: Standard tests need a laboratory. Outbreaks often start a long way from one.
+    words: [diagnos, infect, virus, outbreak, epidemi, zika, ebola, lassa, malaria test, tuberculosis, patient, clinic]
+  - id: mosquitoes
+    title: Mosquitoes that spread disease
+    text: Two ways to change the mosquito itself. One is built to spread through a wild population, the other to disappear from it.
+    words: [mosquito, malaria, dengue, vector, insect]
+  - id: medicines
+    title: Making medicines and vaccines
+    text: Who makes a medicine, and where, decides who gets it. In both stories the science was the easier part.
+    words: [medicine, drug, vaccin, manufactur, antivenom, snake, snakebite, pharma, therap]
+  - id: food
+    title: Food and soil
+    text: Farmers lose crops to disease, poor soil and mold. This river has no case study yet, only early work and ideas.
+    words: [food, crop, farm, farmer, farming, soil, agricult, maize, corn, plant, fertili, nitrogen, aflatoxin, mold, nutrition, hunger]
+
+# ---- How far from the lab? The five stops on the river at the top of a story ----
+# A case's `stage` is a number from 1 to 5. The rating is our own reading.
+stages:
+  - Works in a lab
+  - Made or tested in the region
+  - Tried in the field
+  - Approved and used
+  - Routine
+
+# ---- Two more stops, before the first one. Only the web uses them ----
+# These are guesses about the future, so the web hides them under mist until a
+# visitor asks for them. On the web they are stages -1 and 0.
+#   means: the sentence shown with every idea at that stop
+ideas:
+  - name: Only an idea
+    means: This is speculation. We know of nobody who has built it.
+  - name: The pieces exist
+    means: The parts have been shown to work, but we know of nobody who has put them together for this job.

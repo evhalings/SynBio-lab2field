@@ -1,75 +1,388 @@
-# The data behind the interactive web. webgraph.py reads this file, works out
-# where every circle goes, and stops with a clear message if a link has a typo.
+# The data behind the interactive web. riverweb.py reads this file, works out
+# where everything goes, and stops with a clear message if an id has a typo.
 #
-# TO ADD A CASE STUDY LATER: add one node with kind `case`, any new labs,
-# partners or needs, and the links between them. The layout redraws itself.
+# HOW THE WEB WORKS
+#   rivers    the problems, from content/problems.yml
+#   stones    the entries below. Each sits in one river, further along the
+#             closer it is to everyday use
+#   threads   the technologies. Each runs through every stone that uses it
 #
-# Every claim here was checked against the papers listed at the bottom of each
-# case study. Do not add a claim without a source.
+# TO ADD A STONE: copy one, change it, build. The rivers grow to fit.
+# A case study gets its stone by using the case's file name as the id. Its
+# problem, stage and picture then come from the case study itself.
+#
+# Every claim needs a source, either here or in the case study. An idea that is
+# only ours must say so and have a stage of -1 or 0.
 
-# ---- The kinds of circle, in order from the lab side to the field side ----
-# at:     where this kind gathers: 0 = lab edge, 1 = field edge
-# radius: size of the circle
-# one:    the label for a single item of this kind
-kinds:
-  lab:     {label: Research labs,  one: Research lab,    at: 0.07, radius: 13}
-  tech:    {label: Technologies,   one: Technology,      at: 0.27, radius: 17}
-  case:    {label: Case studies,   one: Case study,      at: 0.51, radius: 42}
-  partner: {label: Field partners, one: Field partner,  at: 0.74, radius: 13}
-  need:    {label: Needs,          one: Need,            at: 0.92, radius: 25}
+# ---- The threads: technologies ----
+# words: what a visitor might type to mean this one (see problems.yml)
+technologies:
+  - id: cell-free
+    title: Cell-free tests
+    text: The working parts of a cell in a tube, without the cell. Nothing in it is alive, so nothing can grow or spread.
+    words: [cell-free, cell free, biosensor, riboswitch, toehold, transcription factor, tx-tl, sensor]
+  - id: freeze-drying
+    title: Freeze-drying
+    text: Drying the ingredients to a powder that wakes up when water is added. It makes shipping easier, though heat can still ruin it.
+    words: [freeze-dr, freeze dr, lyophil, shelf, cold chain, storage]
+  - id: living-cells
+    title: Engineered living cells
+    text: Bacteria or yeast given a new job. They build their own parts, but they count as modified organisms, which changes the rules.
+    words: [bacteria, yeast, microb, whole-cell, whole cell, ferment, strain, metabolic, nitrogen]
+  - id: crispr
+    title: CRISPR tests
+    text: A protein that finds one exact genetic sequence, used here as a detector and not as an editor.
+    words: [crispr, cas9, cas12, cas13, sherlock, guide rna]
+  - id: insects
+    title: Engineered mosquitoes
+    text: Changing the mosquito so that it carries less disease, or has fewer daughters.
+    words: [gene drive, mosquito, insect, sterile]
+  - id: protein-design
+    title: Protein design
+    text: Using computers and large screens to make a protein better at its job, or to invent one.
+    words: [protein, machine learning, ai, design, antibod, nanobod, enzyme, directed evolution]
+  - id: local-making
+    title: Making it locally
+    text: Producing tests, medicines or their ingredients in the country that needs them.
+    words: [manufactur, local, biomanufactur, reagent, supply, open source, hardware, mrna, production]
+  - id: remote-sensing
+    title: Sensing from a distance
+    text: Reading a biological signal with a camera from far away, instead of collecting samples.
+    words: [camera, drone, hyperspectral, satellite, remote, imaging, optic]
 
-# ---- The circles ----
-# id:     short unique name, used by the links below
-# image:  photo inside the circle (case studies)
-# icon:   drawing inside the circle (needs)
-# slug:   links the circle to content/case-studies/<slug>.md
-nodes:
-  - {id: lucks, kind: lab, label: Lucks Lab, text: "Northwestern University. Developed the ROSALIND water test."}
-  - {id: pardee, kind: lab, label: Pardee / Collins Labs, text: "Developed paper-based tests for viral disease, originally for Zika."}
-  - {id: imperial, kind: lab, label: Imperial College London, text: "Works with the Ifakara Health Institute in Tanzania on gene drive mosquitoes."}
+# ---- The checklist: the five readiness factors ----
+# The same five are explained on the researchers page.
+# question: what to ask about any technology
+factors:
+  - {id: cold-chain, title: Cold chain, question: "Does it survive the journey without a fridge?"}
+  - {id: partnership, title: Partnership, question: "Who shapes the work, and who only hosts it?"}
+  - {id: rules, title: Rules, question: "Who has to say yes, and have they?"}
+  - {id: cost, title: Cost, question: "Who pays, now and in five years?"}
+  - {id: ease-of-use, title: Ease of use, question: "Can the person who needs it run it and read it?"}
 
-  - {id: cellfree, kind: tech, label: Cell-free biosensing, text: "Biological sensors that work outside living cells. With no living organism in the test, there is no GMO release."}
-  - {id: freezedry, kind: tech, label: Freeze-dried reactions, text: "Freeze-drying makes tests easier to store and ship. Heat can still damage them, so they are not yet fully free of the cold chain."}
-  - {id: paper, kind: tech, label: Paper RNA sensors, text: "RNA sensors on paper discs that change color, and can be reprogrammed for different pathogens."}
-  - {id: genedrive, kind: tech, label: Gene drive, text: "A way to make a trait spread through wild populations. None has ever been released. It carries the highest regulatory and ethical stakes in this guide."}
-  - {id: fecal, kind: tech, label: Fecal biosensors, text: "Fecal biosensors exist, but Engineers Without Borders lacks community tools to verify latrine performance after deployment."}
+# How a stone does on one factor: 3, 2 or 1. This is our own reading.
+answers: {3: Worked out, 2: Partly, 1: Still open}
 
-  - {id: rosalind, kind: case, label: ROSALIND, slug: rosalind, image: photo-crop-team.webp, text: "A freeze-dried water test that households in Kenya used to check their own water for fluoride."}
-  - {id: paperdx, kind: case, label: Paper diagnostics, slug: paper-diagnostics, image: photo-paper-diagnostic.webp, text: "A paper-based Zika test, evaluated in Recife, Brazil, on patient samples from the 2015–16 outbreak."}
-  - {id: mosquito, kind: case, label: Gene drive mosquitoes, slug: gene-drive, image: photo-mosquito-lab.webp, text: "Mosquitoes engineered in Tanzania to hold back malaria parasites. Still in the lab: no field release has happened."}
+# ---- The stones ----
+# id        for a case study, its file name
+# river     a problem id                       (case studies already have one)
+# stage     -1 only an idea, 0 the pieces exist, 1 to 5 as in problems.yml
+# label     the few words on the stone
+# title     the longer name, in the details    (case studies already have one)
+# text      what it is, in plain words
+# missing   what stands between here and everyday use
+# threads   technology ids
+# checks    factor id: [3, 2 or 1, "why"]. Leave out what is not known
+# sources   {text, url, note}. Case studies list theirs on their own page
+stones:
+  # ======== Safe water ========
+  - id: rosalind
+    label: Fluoride test
+    missing: A version that survives heat, so that it can travel without a fridge.
+    threads: [cell-free, freeze-drying]
+    checks:
+      cold-chain: [1, "Heat ruined the first shipment. The second one travelled refrigerated."]
+      partnership: [2, "Kenyan researchers did the work and are co-authors. The tests were designed and made in Illinois."]
+      rules: [2, "With no living cells, nothing engineered is released. US regulators don't accept tests like it as legal proof."]
+      cost: [2, "$0.73 for a test and its control, at lab scale."]
+      ease-of-use: [2, "People and trained staff agreed on 56 of 57 tubes. A result could take up to six hours."]
 
-  - {id: kenya, kind: partner, label: Kenyan co-investigators, text: "Researchers from Kenyan universities who worked on the fluoride study in Nakuru County and are co-authors."}
-  - {id: fiocruz, kind: partner, label: Fiocruz, text: "The Brazilian public health institute. Its researchers led the Brazilian side of the Zika test study."}
-  - {id: ifakara, kind: partner, label: Ifakara Health Institute, text: "The Tanzanian institute whose Bagamoyo campus holds the contained lab where the engineering was done."}
-  - {id: ewb, kind: partner, label: Engineers Without Borders, text: "Its water infrastructure projects in Central America are the experience behind this guide."}
+  - id: arsenic-bacteria
+    label: Glowing arsenic test
+    missing: A clear answer from regulators on what a sealed vial of engineered bacteria counts as.
+    threads: [living-cells, freeze-drying]
+    checks:
+      cold-chain: [1, "The vials had to be kept at 4 °C."]
+      rules: [1, "Approval stalled in Bangladesh and in Europe because the bacteria are engineered."]
+      cost: [2, "About €1 a test, plus a €4,000 light meter shared by all of them."]
+      ease-of-use: [1, "It needed electricity and a trained person."]
 
-  - {id: water, kind: need, label: Safe drinking water, icon: hub-droplet.svg, text: "Detecting contaminants like fluoride in drinking water, without a lab."}
-  - {id: virus, kind: need, label: Viral outbreaks, icon: hub-virus.svg, text: "Testing patients where PCR machines and supplies are hard to get."}
-  - {id: malaria, kind: need, label: Malaria, icon: hub-mosquito.svg, text: "Reducing how often mosquitoes pass on malaria parasites."}
-  - {id: aflatoxin, kind: need, label: Food safety, icon: hub-seedling.svg, text: "Aflatoxin, a mold toxin, is widespread in crops across sub-Saharan Africa. Quick strip tests exist, but few suit small farms."}
-  - {id: sanitation, kind: need, label: Sanitation, icon: hub-soap.svg, text: "Knowing whether a latrine still performs after it has been built."}
+  - id: lead-test
+    river: water
+    stage: 1
+    label: Lead test
+    title: A sharper test for lead
+    text: >-
+      The fluoride test's method, pointed at lead. Researchers improved the
+      sensing protein until freeze-dried reactions picked up lead at about 6
+      parts per billion, and were less often fooled by zinc.
+    missing: A trial in people's homes. This is laboratory work so far.
+    threads: [cell-free, freeze-drying, protein-design]
+    sources:
+      - {text: "Wang et al. (2025). Active learning-guided optimization of cell-free biosensors for lead testing in drinking water. Nature Communications.", url: "https://doi.org/10.1038/s41467-025-66964-6"}
+      - {text: "Ekas et al. (2024). Engineering a PbrR-based biosensor for cell-free detection of lead at the legal limit. ACS Synthetic Biology.", url: "https://doi.org/10.1021/acssynbio.4c00456"}
 
-# ---- The lines ----
-# Each link: [from, to, what the connection is]
-links:
-  - [lucks, rosalind, "Designed at Northwestern"]
-  - [cellfree, rosalind, "The sensing platform inside the test"]
-  - [freezedry, rosalind, "Freeze-dried to store and ship more easily"]
-  - [rosalind, kenya, "Kenyan researchers worked on the study and are co-authors"]
-  - [rosalind, water, "57 water samples tested across 36 households"]
-  - [pardee, paperdx, "Developed the test"]
-  - [paper, paperdx, "The sensing platform inside the test"]
-  - [freezedry, paperdx, "Can be freeze-dried, though the Recife study did not use that version"]
-  - [paperdx, fiocruz, "Led the Brazilian side of the study"]
-  - [paperdx, virus, "268 patient samples from the 2015–16 Zika outbreak"]
-  - [imperial, mosquito, "Developed with Tanzanian partners"]
-  - [genedrive, mosquito, "How the trait could one day spread"]
-  - [mosquito, ifakara, "Engineered at its Bagamoyo campus, with Tanzanian scientists helping to lead"]
-  - [mosquito, malaria, "Engineered to slow parasite growth"]
-  - [ewb, water, "Water infrastructure projects in Central America"]
-  - [ewb, sanitation, "Lacks community tools to verify latrine performance"]
+  - id: pesticide-test
+    river: water
+    stage: 0
+    label: Weedkiller test
+    title: A test for chemicals nature has no sensor for
+    text: >-
+      No natural sensor is known for the weedkiller glyphosate. In the lab, an
+      enzyme first turned it into something a sensor does recognize. The same
+      two-step trick could open up many other chemicals.
+    missing: The authors call it groundwork. It is not yet a test that works on real water.
+    threads: [cell-free]
+    sources:
+      - {text: "Rasmussen et al. (2026). In vitro detection of glyphosate by coupling enzymatic conversion and transcriptional biosensors. ACS Synthetic Biology.", url: "https://doi.org/10.1021/acssynbio.6c00152"}
 
-# ---- Connections that aren't built yet (drawn dashed) ----
-gaps:
-  - [cellfree, aflatoxin, "Cell-free sensors can detect small molecules, but we know of no cell-free aflatoxin test in regular use on farms"]
-  - [fecal, sanitation, "The sensors exist, but not as a tool communities can use"]
+  - id: germs-test
+    river: water
+    stage: 0
+    label: Germs in water, today
+    title: A same-day test for germs in water
+    text: >-
+      Checking water for sewage germs usually means growing them for 18 to 24
+      hours. UNICEF has published what it wants instead: an answer within six
+      hours, for $1 to $6, with no lab and no fridge. Cell-free tests might fit.
+      That match is our own suggestion.
+    missing: Someone to build it. Most of the recent work we found uses light or electronics, not engineered biology.
+    threads: [cell-free, freeze-drying]
+    checks:
+      cold-chain: [1, "UNICEF's target rules out a cold chain."]
+      cost: [1, "UNICEF's target is $1 to $6 a test."]
+      ease-of-use: [1, "UNICEF's target asks for minimal training."]
+    sources:
+      - {text: "UNICEF (2021). Target product profile for rapid water quality testing.", url: "https://www.unicef.org/innovation/media/16096/file"}
+
+  - id: borehole-sensor
+    river: water
+    stage: -1
+    label: A sensor that stays in the well
+    title: A sensor that stays in the well
+    text: >-
+      Almost every test here is used once. Cell-free reactions held in a soft gel
+      could in principle keep running. A strip that sits in a well and changes
+      color would mean nobody has to remember to test.
+    missing: A way to keep the reaction fed. The gel is at the laboratory stage, and using it in a well is our own suggestion.
+    threads: [cell-free]
+    sources:
+      - {text: "Arce et al. (2026). Cell-free biosensors: where have we been and where do we need to go? Current Opinion in Biotechnology.", url: "https://doi.org/10.1016/j.copbio.2026.103451", note: "Describes the gels, not this use."}
+
+  - id: latrine-check
+    river: water
+    stage: -1
+    label: Is the latrine still working?
+    title: Checking that a latrine still works
+    text: >-
+      A latrine can be built well and fail quietly later. A simple test of the
+      soil or water nearby could tell a community when that happens, without
+      calling an engineer back.
+    missing: This gap comes from Engineers Without Borders projects. Someone would first have to agree with communities on what to measure.
+    threads: [cell-free]
+
+  # ======== Finding infections ========
+  - id: paper-diagnostics
+    label: Zika test on paper
+    missing: A way to skip the step where a skilled person extracts RNA from each sample.
+    threads: [cell-free, freeze-drying, local-making]
+    checks:
+      partnership: [3, "The study was led in Brazil by the public health institute Fiocruz."]
+      cost: [2, "$5.48 in reagents, plus about $5 to prepare each sample."]
+      ease-of-use: [1, "A skilled person still has to extract RNA first."]
+
+  - id: crispr-outbreaks
+    label: CRISPR for Ebola and Lassa
+    missing: Many more patient samples, and fresh ones. Most so far were stored.
+    threads: [crispr]
+    checks:
+      partnership: [3, "Hospitals and scientists in Nigeria and Sierra Leone were partners in the study."]
+      cost: [1, "It competes with PCR, which keeps getting cheaper."]
+      ease-of-use: [2, "The strip needs no large machine. The phone app read 21 strips with 93% accuracy."]
+
+  - id: glucose-meter
+    river: diagnosis
+    stage: 1
+    label: Read by a glucose meter
+    title: Tests that a glucose meter can read
+    text: >-
+      Glucose meters are already sold all over the world. In the lab, cell-free
+      reactions have been made to release sugar when they find their target, so
+      an ordinary meter shows the result as a number in about two hours.
+    missing: A trial outside the lab, with the people who would use it.
+    threads: [cell-free]
+    sources:
+      - {text: "Arce et al. (2026). Cell-free biosensors: where have we been and where do we need to go? Current Opinion in Biotechnology.", url: "https://doi.org/10.1016/j.copbio.2026.103451", note: "A review that describes this work."}
+
+  - id: malaria-switch
+    river: diagnosis
+    stage: 0
+    label: Malaria test you can update
+    title: A malaria test that keeps up with the parasite
+    text: >-
+      Most malaria rapid tests look for one protein, and some parasites have
+      stopped making it. In parts of the Horn of Africa those tests miss up to 80%
+      of cases. A test read from genetic material could be pointed at a new target
+      by changing one ingredient, as the paper Zika test was for chikungunya.
+      Using it this way is our own suggestion.
+    missing: Price and speed. Rapid tests cost very little and need no lab, and new ones for a different protein were approved in 2026.
+    threads: [cell-free, crispr]
+    sources:
+      - {text: "World Health Organization (2026). On new malaria rapid tests.", url: "https://who.int/news/item/24-04-2026-who-prequalifies-first-ever-malaria-treatment-for-newborns-and-infants-adds-new-diagnostic-tests"}
+
+  # ======== Mosquitoes ========
+  - id: gene-drive
+    label: Gene drive
+    missing: Agreement, well beyond one village or one ministry, on who has the right to say yes.
+    threads: [insects]
+    checks:
+      partnership: [2, "Tanzanian scientists engineered the mosquitoes in Tanzania. Wider public agreement is a separate question."]
+      rules: [1, "No gene drive mosquito has ever been released, anywhere."]
+
+  - id: self-limiting-mosquitoes
+    label: Males whose daughters die young
+    missing: Independent results on disease, not only on the number of mosquitoes.
+    threads: [insects]
+    checks:
+      partnership: [2, "Djibouti's health ministry runs the program on the ground. A company makes the mosquitoes."]
+      rules: [2, "Approved for commercial use in Brazil. In Djibouti it is a pilot."]
+      cost: [1, "Releases have to be paid for again every season."]
+
+  - id: drive-detector
+    river: mosquitoes
+    stage: 0
+    label: A field test for gene drives
+    title: A field test for gene drives
+    text: >-
+      If a gene drive were ever released, people nearby should be able to check
+      where it has gone. In 2026 researchers published what such a test would need
+      to do, so that communities and regulators could do the checking themselves.
+    missing: The test. The wish list exists and we found no product.
+    threads: [crispr, cell-free]
+    sources:
+      - {text: "Verma et al. (2026). A target product profile for a rapid diagnostic test to monitor mosquito gene drive presence and frequency. Malaria Journal.", url: "https://doi.org/10.1186/s12936-026-06065-x", note: "We read the abstract, not the full paper."}
+
+  # ======== Medicines ========
+  - id: artemisinin
+    label: Malaria drug from yeast
+    missing: Someone to pay for a backup supply in the years when the plant is cheaper.
+    threads: [living-cells]
+    checks:
+      partnership: [2, "Each partner had one job, from discovery to factory. The buyers were the maker's competitors."]
+      rules: [3, "The World Health Organization accepted it for use in medicines in 2013."]
+      cost: [1, "$350 to $400 a kilogram, against under $250 from the plant."]
+      ease-of-use: [3, "It is the same molecule, so doctors had nothing new to learn."]
+
+  - id: mrna-hub
+    label: mRNA vaccine hub
+    missing: A finished product, and buyers willing to pay a little more for a supply close to home.
+    threads: [local-making]
+    checks:
+      partnership: [3, "A company in Cape Town developed the method and shares it with 15 partners."]
+      rules: [2, "Certified in 2026 to make material for early human trials. No vaccine is approved."]
+      cost: [1, "Its vaccines will probably cost more than those of the big companies."]
+
+  - id: benchtop-maker
+    river: medicines
+    stage: 2
+    label: Proteins made on the bench
+    title: Making proteins where they are needed
+    text: >-
+      Labs in the Global South can wait months for enzymes from abroad. Partner
+      teams in several countries have now made their own from a freeze-dried mix. A
+      benchtop machine that automates the job has been tried in Brazil and
+      Colombia.
+    missing: Steady supply of the dried mix, which customs held for up to four months. The machine is for research use only.
+    threads: [cell-free, freeze-drying, local-making]
+    sources:
+      - {text: "da Silva et al. (2026). International multisite implementation of distributed cell-free protein biomanufacturing to advance health and research equity. Science Advances.", url: "https://doi.org/10.1126/sciadv.aeb7039"}
+      - {text: "da Silva et al. (2025). The MANGO machine. medRxiv.", url: "https://doi.org/10.1101/2025.10.15.25338083", note: "A preprint, so other scientists have not formally reviewed it."}
+
+  - id: antivenom
+    river: medicines
+    stage: 1
+    label: Snakebite antivenom without horses
+    title: Snakebite antivenom without horses
+    text: >-
+      Antivenom is still made from the blood of horses, and works on some snakes
+      and not others. A mix of eight small lab-made antibodies protected mice from
+      the venom of 17 African snakes.
+    missing: Trials in people. None have been done.
+    threads: [protein-design]
+    sources:
+      - {text: "Ahmadi et al. (2025). Nanobody-based recombinant antivenom for cobra, mamba and rinkhals bites. Nature.", url: "https://doi.org/10.1038/s41586-025-09661-0"}
+
+  - id: emailed-antibodies
+    river: medicines
+    stage: -1
+    label: Test parts sent by email
+    title: Test ingredients you can send by email
+    text: >-
+      Most rapid tests need antibodies, which are made in animals, kept cold and
+      shipped. Computers can now design proteins that do a similar job. A design is
+      only a file, so in principle it could be emailed and made on a local machine.
+    missing: Both halves exist separately. Joining them is our own suggestion, and nobody has shown that it works.
+    threads: [protein-design, local-making]
+    sources:
+      - {text: "Vázquez Torres et al. (2025). De novo designed proteins neutralize lethal snake venom toxins. Nature.", url: "https://doi.org/10.1038/s41586-024-08393-x", note: "We read the abstract, not the full paper."}
+      - {text: "da Silva et al. (2025). The MANGO machine. medRxiv.", url: "https://doi.org/10.1101/2025.10.15.25338083", note: "A preprint."}
+
+  # ======== Food and soil ========
+  - id: maize-microbes
+    river: food
+    stage: 1
+    label: Microbes that feed maize
+    title: Microbes that feed maize
+    text: >-
+      Some bacteria turn nitrogen from the air into plant food. A project led from
+      MIT, with Kenyatta University, wants them to live on maize roots so that
+      small farms in Kenya need less fertilizer. An economist who studies how
+      farmers take up new tools is one of its leaders.
+    missing: Results. The project was funded in 2025, tests with farmers are planned, and we found nothing published yet.
+    threads: [living-cells]
+    checks:
+      partnership: [2, "Kenyatta University shares the lab work, and soil and root samples come from Kenyan farms."]
+    sources:
+      - {text: "MIT J-WAFS (2025). Food security in Africa through microbiome engineering.", url: "https://jwafs.mit.edu/projects/2025/food-security-africa-through-microbiome-engineering", note: "The project's own description."}
+
+  - id: soil-map
+    river: food
+    stage: 0
+    label: Soil that shows up on camera
+    title: A field that reports on its own soil
+    text: >-
+      Researchers gave bacteria a color signature that a special camera could pick
+      out from 90 meters away. The authors suggest mapping nutrients or pollution
+      across a whole field, with no samples to collect.
+    missing: >-
+      A lot. In the trial the bacteria sat in plastic boxes, an ordinary phone camera couldn't
+      read them, and spreading engineered bacteria on a field would need approval.
+    threads: [living-cells, remote-sensing]
+    checks:
+      rules: [1, "It would mean putting engineered bacteria on open ground."]
+      ease-of-use: [1, "It needs a special camera. A phone couldn't read the signal."]
+    sources:
+      - {text: "Chemla et al. (2026). Hyperspectral reporters for long-distance and wide-area detection of gene expression in living bacteria. Nature Biotechnology.", url: "https://doi.org/10.1038/s41587-025-02622-y", note: "Funded by US and Israeli defense agencies. The senior author founded a company with rights to the method."}
+
+  - id: aflatoxin-test
+    river: food
+    stage: -1
+    label: Mold toxin test for farmers
+    title: A mold toxin test for the farm gate
+    text: >-
+      Aflatoxin is a poison made by mold on maize and peanuts. Quick strip tests
+      exist, but cost and supply limit them on small farms. A cell-free test, using
+      the same two-step trick as the weedkiller test, might be cheaper.
+      That is our own suggestion.
+    missing: >-
+      A sensor that recognizes it. A better test is also only half the answer:
+      experts say most errors come from how the grain is sampled, not from the test.
+    threads: [cell-free, freeze-drying]
+    sources:
+      - {text: "On aflatoxin in crops across sub-Saharan Africa.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7797627"}
+      - {text: "On what limits strip tests on small farms.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11769523/"}
+      - {text: "Partnership for Aflatoxin Control in Africa, fourth platform meeting, synthesis report. On sampling."}
+
+  - id: crops-that-signal
+    river: food
+    stage: -1
+    label: Crops that call for help
+    title: Crops that signal before they look sick
+    text: >-
+      What if a plant changed color for a camera on the first day of an infection,
+      before any leaf wilts? The team behind the camera work says plants could in
+      principle carry such a signal.
+    missing: Everything after the idea. Linking the signal to crop disease on small farms is our own extrapolation.
+    threads: [remote-sensing]
+    sources:
+      - {text: "Chemla et al. (2026). Hyperspectral reporters for long-distance and wide-area detection of gene expression in living bacteria. Nature Biotechnology.", url: "https://doi.org/10.1038/s41587-025-02622-y", note: "Raises the general idea for plants. Its experiments were on bacteria."}

@@ -1,0 +1,16 @@
+{# Vaccine vials in front of a flat-topped mountain and the sea #}
+<rect class="art-sky" width="640" height="440"/>
+<circle class="art-sun" cx="530" cy="95" r="48"/>
+<path class="art-far" d="M0 290 L70 250 L125 145 Q135 128 160 130 L430 124 Q452 124 460 142 L515 235 L590 200 L640 240 V330 H0 Z"/>
+<path class="art-page" opacity="0.75" d="M120 152 Q130 118 175 126 T290 116 T410 118 Q455 112 464 150 Q440 138 410 146 T300 142 T190 148 Q150 140 120 152 Z"/>
+<path class="art-river" d="M0 285 Q110 268 220 285 T440 285 T640 280 V440 H0 Z"/>
+<path class="art-near" d="M0 372 Q160 345 330 372 T640 362 V440 H0 Z"/>
+{% for x, h in [(150, 128), (262, 168), (386, 128)] %}
+<g transform="translate({{ x }} {{ 408 - h }})">
+  <rect class="art-dark" x="20" y="-34" width="52" height="24" rx="5"/>
+  <rect class="art-page" x="26" y="-12" width="40" height="16"/>
+  <rect class="art-page" y="2" width="92" height="{{ h }}" rx="16"/>
+  <rect class="art-water" x="8" y="{{ h * 0.4 }}" width="76" height="{{ h * 0.6 - 6 }}" rx="11"/>
+  <path class="art-dark" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M20 {{ h * 0.68 }} q9 -14 18 0 t18 0 t17 0" style="fill: none"/>
+</g>
+{% endfor %}

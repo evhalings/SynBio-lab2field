@@ -1,0 +1,179 @@
+# One case study. The fields at the top fill the page's header and the cards on
+# other pages. `story` is a list of scenes, shown in this order. Each `kind` is
+# a template in templates/scenes/, and the comment at the top of that template
+# says which fields it takes.
+#
+# Text may use Markdown. [@name] points to an entry under `sources` at the
+# bottom and becomes a small number on the page.
+
+order: 1
+featured: true                 # gets a row on the homepage
+title: A water test you can read by eye
+problem: water                 # an id from content/problems.yml
+summary: Households in Kenya checked their own water for fluoride with a freeze-dried test that turns yellow.
+lede: The poison has no color and no smell. So researchers built a tube that turns yellow when it is there, and asked families in Kenya to try it.
+where: Nakuru County, Kenya
+when: 2021 to 2022, published 2023
+who: Northwestern University, with Kenyan researchers and community mobilizers
+image: photo-crop-team.webp
+image_alt: The field team standing together in a green field
+stat: 98.2%
+stat_caption: of 57 water samples were read correctly by Kenyan participants
+stage: 3                       # 1 to 5, see `stages` in content/problems.yml
+stage_note: >-
+  Families have used it on their own water in one study. It is not yet a
+  product, and heat can still ruin it on the way.
+
+story:
+  - kind: chapter
+    title: The water looks fine
+    text: |
+      Too much fluoride damages teeth and bones. Below about 2.4 parts per
+      million you can't taste it, and the World Health Organization's limit is
+      lower than that, at 1.5.
+
+      In Barut Ward, in Kenya's Rift Valley, most people had already seen the
+      harm. Hardly anyone could say which water caused it.[@thavarajah]
+    number: 71%
+    caption: of the people surveyed knew someone with fluorosis, the damage fluoride does
+
+  - kind: dots
+    title: Worry and danger didn't match
+    text: The team asked people about the water in their own homes, then measured it.[@thavarajah]
+    groups:
+      - filled: 10
+        total: 57
+        title: Samples people worried about
+        text: Most of the water seemed safe to the people drinking it.
+      - filled: 45
+        total: 57
+        tone: miss
+        title: Samples at or over the limit
+        text: Measured with a laboratory-grade meter.
+
+  - kind: how
+    title: How the tube knows
+    drawing: rosalind
+    alt: "Animation: water is added to two tubes of dried powder. The one with little fluoride stays clear, and the one with too much turns yellow"
+    steps:
+      - "**It starts dry.** The powder holds the working parts of a cell, but no living cell. Nothing in it can grow or spread."
+      - "**Add water.** One part is a switch made of RNA, borrowed from a soil bacterium. It closes around fluoride."
+      - "**Wait.** If the switch finds enough fluoride, the mix makes an enzyme that turns the tube yellow.[@thavarajah]"
+
+  - kind: timeline
+    title: The first shipment was ruined by heat
+    events:
+      - date: Before Kenya
+        title: A small trial in Costa Rica
+        text: One doctoral student tested nine water sources. It worked, but the person holding the tube was an expert.[@thavarajah]
+      - date: November 2021
+        title: Every tube turns yellow
+        tone: setback
+        text: The tests flew from Illinois through Dubai to Nairobi without cooling. In 16 households, even the tubes that should have stayed clear turned faintly yellow. 33 samples were lost.[@thavarajah]
+      - date: January 2022
+        title: They try again, on ice
+        text: A new batch travels refrigerated, then spends weeks in customs, still refrigerated.
+      - date: March 2022
+        title: Families test their own water
+        text: After about five minutes of explanation, people in 36 households run the test and read it themselves.[@thavarajah]
+
+  - kind: dots
+    title: Did it work?
+    text: Mostly, and the misses are as useful as the hits.[@thavarajah]
+    groups:
+      - filled: 56
+        total: 57
+        title: Read the same way
+        text: Participants and trained staff agreed on all but one tube.
+      - filled: 51
+        total: 57
+        title: Right answer
+        text: The test agreed with the meter. Three of the 12 safe samples were wrongly flagged as unsafe.
+      - filled: 10
+        total: 57
+        tone: miss
+        title: Control tubes that failed
+        text: A control should always turn yellow. About one in six didn't.
+
+  - kind: chapter
+    title: The first step wasn't a test
+    text: |
+      Community meetings came before any data. Local mobilizers helped find
+      households, the county gave its permission, and ethics boards in the
+      United States and Kenya reviewed the plan.
+
+      Everyone who took part saw and discussed their own results. Each household
+      also got a ceramic filter, so nobody was left with bad news and nothing to
+      do about it.[@thavarajah]
+    image: photo-field-julius.webp
+    alt: Researchers testing water samples in a Kenyan maize field
+
+  - kind: split
+    left:
+      title: What helped
+      points:
+        - The answer is a color. No reader, no app.
+        - No living cells, so nothing engineered is released
+        - Kenyan researchers did the work and are co-authors
+        - "Cheap to make: $0.73 for a test and its control at lab scale[@thavarajah]"
+    right:
+      title: What got in the way
+      points:
+        - Heat. The authors say wide use needs a test that never needs a fridge
+        - Time. A result could take up to six hours
+        - The tests were designed and made in Illinois, not in Kenya
+
+  - kind: chapter
+    title: What the lab did next
+    text: |
+      The same idea now reaches other contaminants. The platform, called
+      ROSALIND, can sense 17 of them,[@jung2020] and newer versions pick up lead at
+      about 5 parts per billion.[@ekas][@wang]
+
+      Others are working on how to make thousands: robots can now fill the
+      tubes.[@brown] A 2026 review by the group says what is still
+      missing, including a place in the rules. US regulators see tests like this
+      as useful for screening, but don't accept them as proof that water meets
+      the legal limit.[@arce]
+    number: "130"
+    caption: high school students have run cell-free sensors at home, in a teaching study[@jung2023]
+
+  - kind: quote
+    text: For impactful technology you need to understand the whole ecosystem — technical, regulatory, political.
+    name: Julius Lucks
+    role: Northwestern University, interviewed for this project
+
+takeaways:
+  researchers: |
+    Ship your test before you trust it. The journey, not the chemistry, broke
+    the first batch. And measure whether people can use it, not only whether it
+    is right.
+  practitioners: |
+    A test like this is good at showing which water sources to look at first. Ask how it
+    was stored, whether it comes with a control tube, and what happens after a
+    bad result.
+
+sources:
+  thavarajah:
+    text: "Thavarajah et al. (2023). The accuracy and usability of point-of-use fluoride biosensors in rural Kenya. npj Clean Water."
+    url: https://doi.org/10.1038/s41545-023-00221-5
+    note: The Kenya study. Most of this page comes from it.
+  jung2020:
+    text: "Jung et al. (2020). Cell-free biosensors for rapid detection of water contaminants. Nature Biotechnology."
+    url: https://doi.org/10.1038/s41587-020-0571-7
+  ekas:
+    text: "Ekas et al. (2024). Engineering a PbrR-based biosensor for cell-free detection of lead at the legal limit. ACS Synthetic Biology."
+    url: https://doi.org/10.1021/acssynbio.4c00456
+  wang:
+    text: "Wang et al. (2025). Active learning-guided optimization of cell-free biosensors for lead testing in drinking water. Nature Communications."
+    url: https://doi.org/10.1038/s41467-025-66964-6
+  brown:
+    text: "Brown et al. (2025). Semiautomated production of cell-free biosensors. ACS Synthetic Biology."
+    url: https://doi.org/10.1021/acssynbio.4c00703
+  arce:
+    text: "Arce et al. (2026). Cell-free biosensors: where have we been and where do we need to go? Current Opinion in Biotechnology."
+    url: https://doi.org/10.1016/j.copbio.2026.103451
+    note: A review written by the group behind the test.
+  jung2023:
+    text: "Jung et al. (2023). At-home, cell-free synthetic biology education modules for transcriptional regulation and environmental water quality monitoring. ACS Synthetic Biology."
+    url: https://doi.org/10.1021/acssynbio.3c00223

@@ -1,0 +1,113 @@
+order: 2
+title: Bacteria that glow when a well is poisoned
+problem: water
+summary: Engineered bacteria measured arsenic in Bangladeshi wells for about one euro a test. The rules, not the biology, kept them out of routine use.
+lede: In Bangladesh, a safe well and a poisoned one can stand side by side. Engineered bacteria could tell them apart. What they couldn't get was permission.
+where: Six villages in Bangladesh
+when: Tested 2010, published 2012
+who: The ARSOlux project, with researchers from Germany and Bangladesh
+image_alt: Drawing of a village hand pump beside a river, with a row of glowing test vials
+stat: €1
+stat_caption: per test, roughly, in the 2010 field trial
+stage: 3
+stage_note: >-
+  It worked in village wells. We found no sign that it became a routine
+  service, and later attempts met the same wall.
+
+story:
+  - kind: chapter
+    title: Which well is safe?
+    text: |
+      Arsenic in groundwater is natural, invisible and slow. It causes cancer
+      after years of drinking.
+
+      It is also patchy. Neighboring wells can be completely different, so
+      simply switching to another pump can protect a family, if someone can say
+      which one.[@siegfried]
+    number: 140 million
+    caption: people in at least 70 countries drink water with more arsenic than the World Health Organization advises[@who]
+
+  - kind: how
+    title: How a bacterium becomes a meter
+    drawing: arsenic
+    alt: "Animation: well water is added to four vials of dried bacteria. The more arsenic in the water, the brighter the vial glows"
+    steps:
+      - "**Borrow an alarm.** Many bacteria can sense arsenic and switch on genes to pump it out."
+      - "**Rewire it.** Here the alarm switches on light instead. More arsenic, more light."
+      - "**Dry and seal.** The bacteria are freeze-dried in a closed vial. Inject well water, wait two hours, read the glow.[@siegfried]"
+
+  - kind: facts
+    title: In the villages, autumn 2010
+    items:
+      - number: "2 hours"
+        caption: from adding the water to a result
+      - number: "48"
+        caption: samples one person could test in a day
+      - number: "€1"
+        caption: per test, about
+      - number: "€4,000"
+        caption: for the light meter, shared by every test[@siegfried]
+
+  - kind: split
+    left:
+      title: What worked
+      points:
+        - Close agreement with the laboratory once the samples were treated to stop the iron in them from hiding the arsenic
+        - At the strictest limit it missed no poisoned well, and wrongly flagged two safe ones
+        - Far less hazardous waste than the chemical kits already in use[@siegfried]
+    right:
+      title: What it still needed
+      points:
+        - Vials kept at 4 °C
+        - Electricity
+        - A trained person, and a way to sterilize the used vials[@siegfried]
+
+  - kind: timeline
+    title: Then came the paperwork
+    events:
+      - date: "2010"
+        title: Tested in six villages
+        text: The vials stay sealed and are sterilized after use, so the bacteria never touch the soil. Is that a release of a modified organism? Nobody has a simple answer.[@siegfried]
+      - date: Afterwards
+        title: Bangladesh
+        tone: setback
+        text: Commercial approval proves difficult. The rules for engineered organisms are unclear, and politics are unstable.[@sundaram]
+      - date: Afterwards
+        title: Germany
+        tone: setback
+        text: Approved only inside a van, as a mobile laboratory with trained scientists on board. That ends the idea of a kit anyone can buy.[@sundaram]
+      - date: 2012 to 2016
+        title: A second team tries
+        tone: setback
+        text: A project linking the UK and Nepal builds a sensor from a different bacterium. The European process stalls, the money runs out, and the work turns toward sensors with no living cell at all.[@sundaram]
+
+  - kind: chapter
+    title: The lesson travelled
+    text: |
+      Put this story next to the fluoride test in Kenya. That test keeps the
+      sensing parts and leaves the living cell behind, so there is no engineered
+      organism to approve.
+
+      It gives something up in return. A living sensor builds its own parts. A
+      cell-free one needs every part supplied, and kept from spoiling.
+
+takeaways:
+  researchers: |
+    Talk to the regulator while you are still choosing the design. "Living or
+    not" turned out to matter more than sensitivity or price.
+  practitioners: |
+    Ask what category a tool falls into in your country before planning around
+    it. A sealed vial can still count as a modified organism.
+
+sources:
+  siegfried:
+    text: "Siegfried et al. (2012). Field testing of arsenic in groundwater samples of Bangladesh using a test kit based on lyophilized bioreporter bacteria. Environmental Science & Technology."
+    url: https://doi.org/10.1021/es203511k
+    note: The field trial.
+  who:
+    text: "World Health Organization. Arsenic: fact sheet."
+    url: https://www.who.int/news-room/fact-sheets/detail/arsenic
+  sundaram:
+    text: "Sundaram, Ajioka and Molloy (2023). Synthetic biology regulation in Europe: containment, release and beyond. Synthetic Biology."
+    url: https://doi.org/10.1093/synbio/ysad009
+    note: What happened after the trial. Its authors include people from the UK and Nepal project.

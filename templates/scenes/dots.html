@@ -1,0 +1,17 @@
+{# Numbers you can count. Each group shows `total` dots with `filled` of them
+   colored in: {total, filled, title, text}. `tone: miss` colors them brown. #}
+<div class="wide">
+  <h2>{{ scene.title | safe }}</h2>
+  {% if scene.text %}<p class="scene-intro">{{ scene.text | safe }}</p>{% endif %}
+  <div class="dot-groups">
+    {% for g in scene.groups %}
+    <div class="dot-group{% if g.tone %} dot-group--{{ g.tone }}{% endif %}" data-reveal>
+      <p class="number">{{ g.filled }} <small>of {{ g.total }}</small></p>
+      <h3>{{ g.title | safe }}</h3>
+      {# --i is the dot's position. CSS uses it to fill the dots in one by one #}
+      <div class="dots" aria-hidden="true">{% for i in range(g.total) %}<i{% if i < g.filled %} class="is-on"{% endif %} style="--i: {{ i }}"></i>{% endfor %}</div>
+      <p>{{ g.text | safe }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,9 @@
+{# Two to four key numbers, as leaves of different sizes: {number, caption} #}
+<div class="wide">
+  {% if scene.title %}<h2>{{ scene.title | safe }}</h2>{% endif %}
+  <div class="leaves leaves--{{ scene["items"] | length }}">
+    {% for item in scene["items"] %}
+    <div class="leaf"><span class="number">{{ item.number | safe }}</span><span>{{ item.caption | safe }}</span></div>
+    {% endfor %}
+  </div>
+</div>

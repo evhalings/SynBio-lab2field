@@ -1,0 +1,18 @@
+{# Two discs of paper. Above each, the RNA strand: folded, or pulled open #}
+{% for x, name, ends, zika in [(165, "No Zika", "stays yellow", false), (435, "Zika", "turns purple", true)] %}
+<circle class="paper" cx="{{ x }}" cy="215" r="88"/>
+<circle class="{% if zika %}a-tint assay-purple{% else %}assay-yellow{% endif %}" style="--d: 2s; --from: var(--assay-yellow)" cx="{{ x }}" cy="215" r="66"/>
+<text class="label" x="{{ x }}" y="332">{{ name }}</text>
+<text class="note a-fade" style="--d: 3s" x="{{ x }}" y="362">{{ ends }}</text>
+{% endfor %}
+{# Folded: a hairpin #}
+<path class="strand-line" d="M95 90 H150 V45 C135 5 195 5 180 45 V90 H235"/>
+<path class="strand-rungs" d="M150 50 H180 M150 64 H180 M150 78 H180"/>
+{# The same hairpin gives way to an open strand with its match on top #}
+<g class="a-gone a-gone--fully" style="--d: 0.9s">
+  <path class="strand-line" d="M365 90 H420 V45 C405 5 465 5 450 45 V90 H505"/>
+  <path class="strand-rungs" d="M420 50 H450 M420 64 H450 M420 78 H450"/>
+</g>
+<g class="a-fade" style="--d: 1.1s"><path class="strand-line" d="M340 90 H530"/>
+  <path class="strand-rungs" d="M362 74 V88 M384 74 V88 M406 74 V88 M428 74 V88 M450 74 V88"/></g>
+<path class="strand-line strand-line--match a-move" style="--d: 0.4s; --dx: 90px; --dy: -60px" d="M350 72 H462"/>

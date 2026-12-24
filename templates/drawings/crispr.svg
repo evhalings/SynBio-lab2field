@@ -1,0 +1,20 @@
+{# Cas13 finds virus RNA, starts cutting, and a line appears on the strip #}
+<path class="strand-line strand-line--match a-move" style="--d: 0.2s; --dx: -110px" d="M40 150 C80 130 100 170 140 150 S200 130 235 150"/>
+<path class="solid" d="M95 95 C95 45 205 45 205 95 C205 118 190 126 178 126 H122 C110 126 95 118 95 95 Z"/>
+<path class="solid" d="M112 178 H188 C205 178 212 200 200 214 C185 234 115 234 100 214 C88 200 95 178 112 178 Z"/>
+<text class="on-solid" x="150" y="98">Cas13</text>
+<text class="note" x="135" y="272">virus RNA</text>
+{# Tagged strands: whole at first, then in two pieces #}
+{% for x, y in [(285, 70), (320, 130), (280, 190), (330, 235)] %}
+<g class="a-gone a-gone--fully" style="--d: {{ 1.2 + loop.index0 * 0.25 }}s"><path class="strand-line" d="M{{ x }} {{ y }} h54"/></g>
+<g class="a-fade" style="--d: {{ 1.2 + loop.index0 * 0.25 }}s"><path class="strand-line" d="M{{ x }} {{ y - 6 }} h20 M{{ x + 34 }} {{ y + 8 }} h20"/></g>
+<circle class="tag" cx="{{ x }}" cy="{{ y }}" r="8"/>
+{% endfor %}
+<text class="note" x="325" y="272">cut tags</text>
+{# The strip #}
+<rect class="paper" x="455" y="30" width="92" height="270" rx="16"/>
+<rect class="water" x="467" y="240" width="68" height="48" rx="8"/>
+<rect class="solid" x="467" y="92" width="68" height="9" rx="4"/>
+<rect class="solid a-fade" style="--d: 2.7s" x="467" y="138" width="68" height="9" rx="4"/>
+<text class="label" x="501" y="332">Two lines</text>
+<text class="note" x="501" y="361">virus found</text>
