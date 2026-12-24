@@ -30,6 +30,7 @@
   <h2>How far from the lab?</h2>
   {{ bits.stage(study) }}
   <p>{{ study.stage_note | safe }}</p>
+  <p><a href="{{ base_url }}/web.html#{{ study.slug }}">See what else is trying to solve this, on the web</a></p>
 </section>
 
 {# The story itself. Each scene is drawn by templates/scenes/<kind>.html, which

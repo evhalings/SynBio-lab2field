@@ -25,10 +25,10 @@ python build.py --base-url /SynBio-lab2field
 |---|---|
 | The project's name, tagline or menu | `content/site.yml` |
 | Homepage wording | `content/home.yml` |
-| The interactive web: circles and lines | `content/web.yml` |
+| The interactive web: technologies, ideas and the checklist | `content/web.yml` |
 | The choices on the "Join the web" form | `content/connect.yml` |
 | A case study | `content/case-studies/*.yml` |
-| The problems that case studies are sorted under | `content/problems.yml` |
+| The problems and the stages from idea to everyday use | `content/problems.yml` |
 | The "How it works" drawings | `templates/drawings/` (its `README.md` explains the animation) |
 | The other pages | `content/pages/*.md` |
 | Which color palette and fonts to use | `look:` in `content/site.yml` |
@@ -41,13 +41,13 @@ python build.py --base-url /SynBio-lab2field
 |---|---|
 | `build.py` | Reads `content/`, fills `templates/`, writes `docs/` |
 | `stories.py` | Loads the case studies, numbers their sources, and checks for typos |
-| `webgraph.py` | Works out where every circle and line of the web goes |
+| `riverweb.py` | Places the web's rivers (problems), stones and threads (technologies) |
 | `themes.py` | Turns `content/themes.yml` into CSS and checks that text is readable |
 | `water.py` | Works out the wavy edges and the river beside a timeline |
 | `make_capsid.py` | Draws the virus icon from the geometry of an icosahedron (run by hand) |
 | `static/js/hero.js` | Homepage animation: lab plate to water to field |
 | `static/js/looks.js` | The "Try a look" panel, only in builds made with `--looks` |
-| `static/js/web.js` | Clicks on the web, and the preview form |
+| `static/js/web.js` | Clicks on the web, the mist, the search box and the preview form |
 | `static/js/site.js` | Phone menu, and starting animations on scroll |
 
 JavaScript is used only for things that react while someone is looking at the
@@ -87,7 +87,14 @@ site do not see the panel and download only the fonts they need.
    Check every number against the original paper, list the paper under `sources`,
    and point to it in the text with `[@its-name]`. The build stops if a name has
    a typo or a source is never used.
-2. In `content/web.yml`, add a node with `kind: case` and `slug:` set to the new
-   file's name, plus any new labs, partners or needs, and the links between them.
-3. Build. The web lays itself out again. A misspelled link stops the build with a
-   message saying which one.
+2. In `content/web.yml`, add a stone whose `id` is the new file's name. It needs
+   a `label`, what is `missing`, its `threads` (technologies) and its `checks`
+   (the checklist). The problem and stage come from the case study.
+3. Build. The rivers grow to fit. A misspelled id, or a case study without a
+   stone, stops the build with a message saying which one.
+
+## Add an idea to the web
+
+Copy any stone in `content/web.yml` that has a `river` and a `stage`. Use stage
+-1 for something nobody has built and 0 when only the parts exist. Say in
+`missing` what stands in the way, and whose idea it is.

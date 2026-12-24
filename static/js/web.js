@@ -1,51 +1,98 @@
 /* The interactive web: what happens when someone selects something.
 
-   WHY JAVASCRIPT: Python has already drawn the web (webgraph.py chose every
-   position). Reacting to a click happens in the visitor's browser, after
-   Python has finished, and browsers only run JavaScript.
+   WHY JAVASCRIPT: Python has already drawn the web (riverweb.py chose every
+   position, _web.html wrote every word). Reacting to a click happens in the
+   visitor's browser, after Python has finished, and browsers only run
+   JavaScript. So this file only decides what is lit, what is under the mist,
+   and which text to copy into the panel.
 
-   So this file never decides where things go. It adds and removes CSS classes
-   ("is-dim", "is-on") and rewrites the text panel. The one exception is the
-   form on connect.html, which has to find a free spot for the visitor.
+   THE STATE is three variables. Every click changes them and calls draw().
+     picked   the problems, technologies and checklist question chosen
+     opened   the stone whose details are showing, or null
+     mist     how many columns are covered, counted from the left
 
    READING THIS AS A PYTHON PROGRAMMER
-     {a: 1}                      a dict (called an object); read it as d.a or d["a"]
-     list.filter(x => test)      [x for x in list if test]
-     list.map(x => f(x))         [f(x) for x in list]
+     list.filter((x) => test)    [x for x in list if test]
+     list.map((x) => f(x))       [f(x) for x in list]
+     list.some((x) => test)      any(test for x in list)
      new Set([...])              set([...])
+     [...thing]                  list(thing)
      `Hello ${name}`             f"Hello {name}"                                */
 
 const box = document.querySelector("[data-web]");
+const find = (selector) => [...box.querySelectorAll(selector)];
 const panel = box.querySelector("[data-panel]");
-const web = JSON.parse(box.querySelector("[data-web-json]").textContent);   // like json.loads
-const siteRoot = document.querySelector(".site-title").href.replace("index.html", "");
-const panelAtStart = [...panel.childNodes];      // kept, to restore on "clear"
-let selected = null;                             // id of the selected circle
+const panelAtStart = [...panel.childNodes];      // kept, to restore later
+const stones = find("[data-stone]");
+const slider = box.querySelector("[data-mist]");
+const cover = box.querySelector("[data-mist-cover]");
+const listen = JSON.parse(box.querySelector("[data-words]").textContent);   // like json.loads
 
-// ---- Highlighting ----------------------------------------------------------
-function highlight(nodeIds, isLinkOn) {
-  // Everything in nodeIds stays bright and the rest fades. isLinkOn is a
-  // function that takes a line's two ends and answers true or false.
-  box.classList.add("is-active");
-  for (const el of box.querySelectorAll("[data-node]")) {
-    el.classList.toggle("is-dim", !nodeIds.has(el.dataset.node));
-    el.classList.toggle("is-on", el.dataset.node === selected);
-  }
-  for (const el of box.querySelectorAll(".web-links path")) {
-    const on = isLinkOn(el);
-    el.classList.toggle("is-dim", !on);
-    el.classList.toggle("is-on", on);
-    // Lines are drawn from a to b; if we selected b, run the effect backward
-    el.classList.toggle("is-reversed", el.dataset.b === selected);
-  }
+// Which group each id belongs to: "problem", "technology" or "check"
+const groupOf = Object.fromEntries(listen.map((item) => [item.id, item.group]));
+const titleOf = Object.fromEntries(listen.map((item) => [item.id, item.title]));
+
+let picked = new Set();
+let opened = null;
+let mist = 2;
+let loose = false;             // true after the form: any pick is enough to match
+let visitor = null;            // filled in by the form on connect.html
+
+const tagsOf = (stone) => stone.dataset.tags.split(" ");
+const isHidden = (stone) => Number(stone.dataset.column) < mist;
+
+function matches(stone) {
+  // Does this stone fit what was picked? Within one group any pick will do
+  // ("water OR food"). Between groups all must fit ("water AND CRISPR").
+  const tags = tagsOf(stone);
+  if (loose) return tags.some((tag) => picked.has(tag));
+  return ["problem", "technology", "check"].every((group) => {
+    const wanted = [...picked].filter((id) => groupOf[id] === group);
+    return !wanted.length || wanted.some((id) => tags.includes(id));
+  });
 }
 
-function clear() {
-  selected = null;
-  box.classList.remove("is-active");
-  for (const el of box.querySelectorAll(".is-dim, .is-on")) el.classList.remove("is-dim", "is-on");
-  for (const b of box.querySelectorAll("[data-kind]")) b.setAttribute("aria-pressed", false);
-  panel.replaceChildren(...panelAtStart);
+// ---- Drawing the current state ---------------------------------------------
+function draw() {
+  const active = picked.size > 0 || opened !== null;
+  const openStone = stones.find((s) => s.dataset.stone === opened);
+  // With a stone open, its own threads and river stay bright
+  const bright = new Set(openStone ? tagsOf(openStone) : picked);
+
+  for (const stone of stones) {
+    const lit = openStone && !picked.size ? stone === openStone : matches(stone);
+    stone.classList.toggle("is-dim", active && !lit && stone !== openStone);
+    stone.classList.toggle("is-open", stone === openStone);
+    stone.classList.toggle("is-misty", isHidden(stone));
+  }
+  // A picked problem lights the threads that run through it
+  const reached = new Set(picked.size && !openStone ? stones.filter(matches).flatMap(tagsOf) : []);
+  const pickedThread = [...bright].some((id) => groupOf[id] === "technology");
+  for (const thread of find("[data-thread]")) {
+    const id = thread.dataset.thread;
+    thread.classList.toggle("is-on", bright.has(id) || (!pickedThread && reached.has(id)));
+    thread.classList.toggle("is-dim", active);
+  }
+  const pickedRiver = [...bright].some((id) => groupOf[id] === "problem");
+  for (const river of find("[data-river]")) {
+    river.classList.toggle("is-dim", pickedRiver && !bright.has(river.dataset.river));
+  }
+  for (const button of find("[data-pick]")) {
+    const id = button.dataset.pick;
+    button.setAttribute("aria-pressed", picked.has(id));
+    // Hint at what connects, but only in groups where nothing is picked yet
+    const hint = groupOf[id] !== "check" && ![...picked].some((other) => groupOf[other] === groupOf[id]);
+    button.classList.toggle("is-reached", hint && (openStone ? bright : reached).has(id));
+  }
+  slider.value = mist;
+  const from = box.querySelectorAll(".web-axis li")[mist].firstChild.textContent.trim().toLowerCase();
+  const says = mist ? `Showing: ${from}, and everything further along` : "Showing everything, ideas included";
+  slider.setAttribute("aria-valuetext", says);   // read out instead of a number
+  box.querySelector("[data-mist-says]").textContent = says;
+  panel.classList.toggle("is-left", Boolean(openStone) && Number(openStone.dataset.column) > 2);
+  box.style.setProperty("--mist", mist);         // CSS moves the cover
+  box.classList.toggle("is-active", active);
+  drawVisitor();
 }
 
 // ---- The text panel --------------------------------------------------------
@@ -58,141 +105,169 @@ function make(tag, text, className) {
   return el;
 }
 
-function select(id) {
-  selected = id;
-  for (const b of box.querySelectorAll("[data-kind]")) b.setAttribute("aria-pressed", false);
-  const node = web.nodes[id];
-  const links = web.links.filter((l) => l.a === id || l.b === id);
-  const near = new Set([id, ...links.map((l) => (l.a === id ? l.b : l.a))]);
-  highlight(near, (el) => el.dataset.a === id || el.dataset.b === id);
-
-  const list = make("ul", "", "web-list");
-  for (const link of links) {
-    const other = link.a === id ? link.b : link.a;
-    const item = make("li", "", link.gap ? "is-gap" : "");
-    const jump = make("button", web.nodes[other].label);     // walk along the web
-    jump.type = "button";
-    jump.addEventListener("click", () => select(other));
-    item.append(jump, make("span", (link.gap ? "Not built yet. " : "") + link.note));
-    list.append(item);
-  }
-
-  const parts = [make("p", node.kind_label, "kicker"), make("h3", node.label), make("p", node.text)];
-  for (const fact of node.facts || []) parts.push(make("p", fact));     // only the visitor has these
-  if (node.slug) {
-    const a = make("a", "Read the case study", "button button--lime");
-    a.href = `${siteRoot}case-studies/${node.slug}.html`;
-    parts.push(a);
-  }
-  const back = make("button", "Show the whole web", "web-clear");
-  back.type = "button";
-  back.addEventListener("click", clear);
-  panel.replaceChildren(...parts, list, back);
-}
-
-function showKind(kind, button) {
-  if (button.getAttribute("aria-pressed") === "true") return clear();   // press again to undo
-  clear();
-  button.setAttribute("aria-pressed", true);
-  if (kind === "gap") {
-    const gaps = web.links.filter((l) => l.gap);
-    highlight(new Set(gaps.flatMap((l) => [l.a, l.b])), (el) => el.classList.contains("is-gap"));
-  } else {
-    const ids = Object.keys(web.nodes).filter((id) => web.nodes[id].kind === kind);
-    highlight(new Set(ids), () => false);
-  }
-}
-
-// ---- Clicks and keys -------------------------------------------------------
-// One listener on the whole box, instead of one per circle: it looks at what
-// was clicked. This also covers the visitor's circle, which is added later.
-box.addEventListener("click", (event) => {
-  const node = event.target.closest("[data-node]");
-  const kind = event.target.closest("[data-kind]");
-  if (node) select(node.dataset.node);
-  else if (kind) showKind(kind.dataset.kind, kind);
-  else if (event.target.closest(".web-stage")) clear();      // empty space
-});
-box.addEventListener("keydown", (event) => {
-  const node = event.target.closest("[data-node]");
-  if (node && (event.key === "Enter" || event.key === " ")) {
-    event.preventDefault();                                  // stop space from scrolling
-    select(node.dataset.node);
-  }
-  if (event.key === "Escape") clear();
-});
-
-// ---- Draw the lines in when the web first scrolls into view ----------------
-new IntersectionObserver((entries, observer) => {
-  if (entries[0].isIntersecting) {
-    box.classList.add("is-seen");
-    observer.disconnect();
-  }
-}, { threshold: 0.15 }).observe(box);
-
-// ---- The form on connect.html: put the visitor on the web ------------------
-const form = document.querySelector("[data-join]");
-
-function freeSpot(drawing, goal, wanted) {
-  // Test a grid of points and take the one closest to `goal` that is clear of
-  // every circle already there. `wanted` is how much space we would like around
-  // it. Also returns how much room that point really has.
-  const spots = Object.entries(drawing.spots);
-  let best = null, bestScore = Infinity, bestRoom = 0;
-  for (let x = 45; x < drawing.width - 45; x += 10) {
-    for (let y = 35; y < drawing.height - 60; y += 10) {
-      const room = Math.min(...spots.map(([id, s]) => {
-        const labelMiddle = s[1] + 18;       // each circle has a label under it
-        return Math.hypot((x - s[0]) * 0.8, y + 10 - labelMiddle) - web.nodes[id].radius;
-      }));
-      // Being cramped costs far more than being a bit further away
-      const score = Math.hypot(x - goal[0], y - goal[1]) + Math.max(0, wanted - room) * 30;
-      if (score < bestScore) { bestScore = score; best = [x, y]; bestRoom = room; }
-    }
-  }
-  return { spot: best, room: bestRoom };
-}
-
-function middle(points) {
-  // The average position of a list of [x, y] points
-  const sum = (axis) => points.reduce((total, p) => total + p[axis], 0);
-  return [sum(0) / points.length, sum(1) / points.length];
-}
-
-function svg(tag, attributes) {
-  // SVG elements need this longer spelling of document.createElement
-  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-  for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+function button(text, className, action) {
+  const el = make("button", text, className);
+  el.type = "button";
+  el.addEventListener("click", action);
   return el;
 }
 
-function wrap(text) {
-  // Split a label into at most two lines of about 15 letters, as webgraph.py does
-  const lines = [""];
-  for (const word of text.split(" ")) {
-    const longer = `${lines.at(-1)} ${word}`.trim();
-    if (longer.length <= 15 || !lines.at(-1)) lines[lines.length - 1] = longer;
-    else lines.push(word);
-  }
-  const short = lines.slice(0, 2).map((l) => (l.length > 18 ? l.slice(0, 17) + "…" : l));
-  if (lines.length > 2) short[1] += "…";
-  return short;
+function show(...parts) {
+  panel.replaceChildren(...parts);
+  panel.scrollTop = 0;
 }
 
-function addCircle(picture, id, [x, y]) {
-  const node = web.nodes[id];
-  const group = svg("g", { class: `node node--${node.kind} is-new`, "data-node": id, "data-added": "",
-                           transform: `translate(${x} ${y})`, tabindex: 0, role: "button",
-                           "aria-label": `${node.label}, ${node.kind_label}` });
-  const label = svg("text", { y: node.radius + 18 });
-  wrap(node.label).forEach((line, i) => {
-    const part = svg("tspan", { x: 0, dy: i ? 16 : 0 });
-    part.textContent = line;
-    label.append(part);
-  });
-  group.append(svg("circle", { class: "disc", r: node.radius }), label);
-  picture.append(group);
+const clearButton = () => button("Show the whole web", "web-clear", () => { clear(); goTo(""); });
+
+function showStone() {
+  // Copy the details that Python already wrote into the list below the map
+  const parts = [...box.querySelector(`[data-details="${opened}"]`).cloneNode(true).childNodes];
+  if (picked.size) parts.unshift(button("Back to the list", "web-clear web-back", () => { opened = null; draw(); showList(); }));
+  show(...parts, clearButton());
 }
+
+function showList() {
+  const found = stones.filter(matches);
+  const covered = found.filter(isHidden);
+  const ids = [...picked];
+  const parts = [make("h3", ids.map((id) => titleOf[id]).join(" + "))];
+  if (ids.length === 1) parts.push(make("p", box.querySelector(`[data-about="${ids[0]}"]`).textContent));
+  if (visitor) parts.unshift(...visitorCard());
+  if (!found.length) parts.push(make("p", "Nothing here connects these yet. That may be a gap worth filling."));
+
+  const check = ids.find((id) => groupOf[id] === "check");
+  const list = make("ul", "", "web-list");
+  for (const stone of found.filter((s) => !isHidden(s))) {
+    const item = make("li");
+    item.append(button(stone.querySelector("span").textContent, "", () => open(stone.dataset.stone)));
+    // With a checklist question picked, show how this stone answers it.
+    // Otherwise show how far it has come.
+    const answer = check && box.querySelector(`[data-details="${stone.dataset.stone}"] [data-check="${check}"]`);
+    if (answer) item.append(...[".web-bar", ".web-why"].map((part) => answer.querySelector(part).cloneNode(true)));
+    else item.append(make("span", stone.querySelector("small").textContent));
+    list.append(item);
+  }
+  parts.push(list);
+  if (covered.length) {
+    const count = covered.length === 1 ? "1 more is" : `${covered.length} more are`;
+    parts.push(make("p", `${count} under the mist.`),
+               button("Lift the mist", "button button--lime", () => { mist = 0; draw(); showList(); }));
+  }
+  show(...parts, clearButton());
+}
+
+// ---- Changing the state ----------------------------------------------------
+function clear() {
+  picked.clear();
+  opened = null;
+  visitor = null;
+  loose = false;
+  box.querySelector("[data-heard]").textContent = "";
+  draw();
+  show(...panelAtStart);
+}
+
+function pick(id) {
+  opened = null;
+  if (picked.has(id)) picked.delete(id);
+  else {
+    // Only one checklist question at a time, or the panel would mix answers
+    if (groupOf[id] === "check") for (const other of [...picked]) if (groupOf[other] === "check") picked.delete(other);
+    picked.add(id);
+  }
+  if (!picked.size) return clear();
+  draw();
+  showList();
+}
+
+function open(id) {
+  opened = id;
+  // An idea can be opened from a link while it is still covered
+  mist = Math.min(mist, Number(stones.find((s) => s.dataset.stone === id).dataset.column));
+  draw();
+  showStone();
+}
+
+function goTo(id) {
+  // Put the choice in the address, so it can be shared, without scrolling
+  history.replaceState(null, "", id ? `#${id}` : location.pathname);
+}
+
+// ---- Clicks and keys -------------------------------------------------------
+// One listener on the whole box: it looks at what was clicked. That also
+// covers the links and buttons that are copied into the panel later.
+box.addEventListener("click", (event) => {
+  const target = event.target.closest("[data-pick], [data-stone], .web-jumps a");
+  if (target?.dataset.pick) { pick(target.dataset.pick); goTo([...picked].at(-1)); }
+  else if (target?.dataset.stone) { open(target.dataset.stone); goTo(opened); }
+  else if (target) { event.preventDefault(); picked.clear(); pick(target.hash.slice(1)); goTo(target.hash.slice(1)); }
+});
+box.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && (picked.size || opened)) { clear(); goTo(""); }
+});
+
+slider.addEventListener("input", () => {
+  mist = Number(slider.value);
+  const openStone = stones.find((s) => s.dataset.stone === opened);
+  if (openStone && isHidden(openStone)) opened = null;
+  draw();
+  if (opened) return;
+  if (picked.size) showList();
+  else show(...panelAtStart);
+});
+
+// ---- Links such as web.html#water or web.html#rosalind ---------------------
+function followAddress() {
+  const id = location.hash.slice(1);
+  const isStone = stones.some((s) => s.dataset.stone === id);
+  if (!isStone && !groupOf[id]) return;
+  picked.clear();
+  if (isStone) open(id);
+  else pick(id);
+  if (isStone) stones.find((s) => s.dataset.stone === id).scrollIntoView({ block: "center" });
+  else box.scrollIntoView();
+}
+window.addEventListener("hashchange", followAddress);
+
+// ---- The search box --------------------------------------------------------
+function hear(text) {
+  // Which problems and technologies does this text mention? Plain matching: an
+  // entry counts if one of its words starts a word in the text, so "ferment"
+  // finds "fermentation".
+  const tidy = ` ${text.toLowerCase().replace(/[^\p{L}\p{N}-]+/gu, " ")} `;
+  return listen.filter((item) => item.words.some((word) => {
+    if (word.length > 4) return tidy.includes(` ${word}`);
+    // Short words must match completely, except for a plural s. Otherwise
+    // "lead" would find "leadership".
+    return tidy.includes(` ${word} `) || tidy.includes(` ${word}s `);
+  })).map((item) => item.id);
+}
+
+const search = box.querySelector("[data-search]");
+search.addEventListener("submit", (event) => {
+  event.preventDefault();                        // do not reload the page
+  const ids = hear(search.querySelector("input").value);
+  const heard = search.querySelector("[data-heard]");
+  if (!ids.length) {
+    heard.textContent = "No match yet. Try a shorter word, such as water or CRISPR.";
+    return;
+  }
+  heard.textContent = `Matched: ${ids.map((id) => titleOf[id]).join(", ")}`;
+  choose(ids);
+});
+
+function choose(ids) {
+  picked = new Set(ids);
+  opened = null;
+  // If only covered ideas match, show them rather than an empty map
+  const found = stones.filter(matches);
+  if (found.length && found.every(isHidden)) mist = 0;
+  draw();
+  showList();
+}
+
+// ---- The form on connect.html: put the visitor on the web ------------------
+const form = document.querySelector("[data-join]");
 
 function chosen(answers, name) {
   // The ticked options of one group, plus whatever was typed under "Other"
@@ -202,19 +277,50 @@ function chosen(answers, name) {
   return [...answers.getAll(name), ...typed];
 }
 
-function removeVisitor() {
-  // Undo the last time the form was used: circles, lines, positions and data
-  for (const el of box.querySelectorAll("[data-added]")) el.remove();
-  web.links = web.links.filter((l) => l.a !== "you");
-  for (const id of Object.keys(web.nodes)) {
-    if (id !== "you" && !id.startsWith("new-")) continue;
-    delete web.nodes[id];
-    for (const drawing of Object.values(web.drawings)) delete drawing.spots[id];
+function visitorCard() {
+  // The first lines of the panel, once the form has been used
+  const parts = [make("p", visitor.role, "kicker"), make("h3", visitor.name)];
+  for (const line of visitor.facts) parts.push(make("p", line));
+  return parts;
+}
+
+function drawVisitor() {
+  // The visitor's stone sits level with the middle of everything that matches,
+  // on the free strip between two rivers, with a line to each of them.
+  for (const el of find("[data-added]")) el.remove();
+  if (!visitor || !picked.size) return;
+  const found = stones.filter((s) => matches(s) && !isHidden(s));
+  const map = box.querySelector(".web-map");
+  const drawing = box.querySelector(".web-strings");
+  const [, , width] = drawing.getAttribute("viewBox").split(" ").map(Number);
+  // Read the --x and --y that Python wrote on each stone
+  const spot = (el, name) => parseFloat(el.style.getPropertyValue(name));
+  const average = (list) => list.reduce((sum, n) => sum + n, 0) / (list.length || 1);
+
+  const strips = find(".web-title").map((title) => spot(title, "--y") + 24);
+  const goal = average(found.map((s) => spot(s, "--y")));
+  const y = strips.reduce((best, n) => (Math.abs(n - goal) < Math.abs(best - goal) ? n : best));
+  const x = Math.min(Math.max(average(found.map((s) => spot(s, "--x"))), 38), 88);
+
+  for (const stone of found) {
+    // SVG elements need this longer spelling of document.createElement
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const [x2, y2] = [spot(stone, "--x") * width / 100, spot(stone, "--y")];
+    const [x1, middle] = [x * width / 100, (y + y2) / 2];
+    line.setAttribute("d", `M${x1} ${y} C${x1} ${middle} ${x2} ${middle} ${x2} ${y2}`);
+    line.setAttribute("class", "web-visitor-line");
+    line.setAttribute("data-added", "");
+    drawing.append(line);
   }
+  const you = make("p", visitor.name, "web-visitor");
+  you.dataset.added = "";
+  you.style.setProperty("--x", `${x}%`);
+  you.style.setProperty("--y", `${y}px`);
+  map.append(you);
 }
 
 function joinWeb(event) {
-  event.preventDefault();                    // do not reload the page
+  event.preventDefault();
   const answers = new FormData(form);
   const error = form.querySelector("[data-error]");
   error.textContent = "";
@@ -229,86 +335,39 @@ function joinWeb(event) {
     }
   }
 
-  removeVisitor();
-  // Topics are either circles we already have (by id) or new ones (by name)
-  const interests = new Set(answers.getAll("interest"));
-  const known = Object.entries(web.nodes);
-  let count = 0;
-  for (const [kind, kindLabel] of [["tech", "Technology, new to the web"], ["need", "Need, new to the web"]]) {
-    for (const label of chosen(answers, kind)) {
-      // Someone may type the name of a circle that exists: use that one
-      const match = known.find(([, n]) => n.label.toLowerCase() === label.toLowerCase());
-      if (match) { interests.add(match[0]); continue; }
-      const id = `new-${count++}`;
-      web.nodes[id] = { kind, kind_label: kindLabel, label, radius: 17,
-                        text: "Not on the web yet. You brought it here." };
-      interests.add(id);
-    }
-  }
-  if (!interests.size) {
-    error.textContent = "Choose or type at least one technology or need to appear on the web.";
+  // Topics are either on the web already (their id) or new to it (their name).
+  // A new one may still contain a word we know.
+  const extras = [...chosen(answers, "tech"), ...chosen(answers, "need")];
+  const fresh = extras.filter((text) => !hear(text).length);
+  const ids = new Set([...answers.getAll("interest"), ...extras.flatMap(hear)]);
+  if (!ids.size && !fresh.length) {
+    error.textContent = "Choose or type at least one technology or problem to appear on the web.";
     return;
   }
 
-  // Add the visitor to the same data that select() reads
   const place = answers.get("place").trim();
   const looking = chosen(answers, "looking");
-  web.nodes.you = {
-    kind: "you", radius: 24,
-    kind_label: chosen(answers, "role").join(", ") || "You",
-    label: answers.get("who").trim() || "You",
-    text: answers.get("work").trim() || nearestCases([...interests]),
-    facts: [place && `Based in: ${place}`, looking.length && `Looking for: ${looking.join(", ")}`].filter((f) => f),
+  visitor = {
+    name: answers.get("who").trim() || "You",
+    role: chosen(answers, "role").join(", ") || "New on the web",
+    facts: [answers.get("work").trim(), place && `Based in: ${place}`,
+            looking.length && `Looking for: ${looking.join(", ")}`,
+            fresh.length && `Not on the web yet: ${fresh.join(", ")}. You would be the first.`].filter((f) => f),
   };
-  for (const id of interests) {
-    web.links.push({ a: "you", b: id, gap: false, note: web.nodes[id].text });
-  }
-
-  for (const [drawingName, drawing] of Object.entries(web.drawings)) {
-    const picture = box.querySelector(`[data-drawing="${drawingName}"]`);
-    // The visitor goes near the circles they chose, or in the middle if every
-    // topic is new
-    const near = [...interests].filter((id) => drawing.spots[id]).map((id) => drawing.spots[id]);
-    const goal = near.length ? middle(near) : [drawing.width / 2, drawing.height / 2];
-    drawing.spots.you = freeSpot(drawing, goal, 48).spot;
-    const you = drawing.spots.you;
-
-    // New topics go level with the visitor, among others of their kind
-    for (const id of interests) {
-      if (!id.startsWith("new-")) continue;
-      const alike = known.filter(([, n]) => n.kind === web.nodes[id].kind).map(([key]) => drawing.spots[key]);
-      const [x, y] = middle(alike);
-      const { spot, room } = freeSpot(drawing, drawing.flow === "x" ? [x, you[1]] : [you[0], y], 66);
-      // A full picture has no space left. The topic still appears in the panel.
-      if (room > 38) drawing.spots[id] = spot;
-    }
-    for (const id of interests) {
-      if (!drawing.spots[id]) continue;
-      const [x2, y2] = drawing.spots[id];
-      picture.querySelector(".web-links").append(
-        svg("path", { d: `M${you[0]} ${you[1]} L${x2} ${y2}`, class: "is-built", pathLength: 1,
-                      "data-a": "you", "data-b": id, "data-added": "" }));
-      if (id.startsWith("new-")) addCircle(picture, id, [x2, y2]);
-    }
-    addCircle(picture, "you", you);
-  }
-
-  select("you");
-  // Two drawings hold a "you" circle, but only one is showing on this screen
-  const mine = [...box.querySelectorAll('[data-node="you"]')].find((el) => el.getClientRects().length);
-  mine.scrollIntoView({ block: "center" });  // smooth or instant: CSS decides
+  loose = true;
+  if (ids.size) choose(ids);
+  else show(...visitorCard(), clearButton());
+  box.scrollIntoView();                        // smooth or instant: CSS decides
 }
-
-function nearestCases(interests) {
-  // Case studies one step away from anything the visitor chose
-  const names = new Set();
-  for (const l of web.links) {
-    for (const [from, to] of [[l.a, l.b], [l.b, l.a]]) {
-      if (interests.includes(from) && web.nodes[to].kind === "case") names.add(web.nodes[to].label);
-    }
-  }
-  return names.size ? `Closest case studies: ${[...names].join(", ")}.`
-                    : "No case study connects to these yet, which makes this a gap worth filling.";
-}
-
 if (form) form.addEventListener("submit", joinWeb);
+
+// ---- Start -----------------------------------------------------------------
+for (const el of [search, cover, box.querySelector("[data-mist-control]")]) el.hidden = false;
+draw();
+followAddress();
+// The threads draw themselves once the map scrolls into view
+new IntersectionObserver((entries, observer) => {
+  if (!entries[0].isIntersecting) return;
+  box.classList.add("is-seen");
+  observer.disconnect();
+}).observe(box.querySelector(".web-map"));

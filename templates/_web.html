@@ -1,80 +1,171 @@
-{# The interactive web. Used by index.html and connect.html.
-   Needs `web`, which webgraph.py builds from content/web.yml.
+{# The interactive web. Used by web.html and connect.html.
+   `web` comes from riverweb.py, which has already worked out every position.
 
-   HOW IT IS DRAWN: SVG is a drawing written as HTML-like tags. Python has
-   already worked out every coordinate, so this template only loops over the
-   circles and lines and prints a tag for each one. #}
-<div class="web" data-web>
-  <!-- Buttons that highlight one group at a time. They are also the color key. -->
-  <div class="web-key" role="group" aria-label="Highlight one group">
-    {% for id, kind in web.kinds.items() %}
-    <button type="button" data-kind="{{ id }}" aria-pressed="false"><i class="dot dot--{{ id }}"></i>{{ kind.label }}</button>
-    {% endfor %}
-    <button type="button" data-kind="gap" aria-pressed="false"><i class="dash"></i>Not built yet</button>
+   WHAT IS INSIDE
+     .web-tools   the search box and the buttons for technologies
+     .web-map     the map: two SVGs, the rivers and the threads, and on top of them
+                  ordinary buttons for the stones, so that text stays text
+     .web-panel   the details of whatever is selected
+     .web-text    the same details as a plain list. web.js copies the panel's
+                  content from here, so every fact is written only once
+
+   HOW web.js KNOWS WHAT BELONGS TOGETHER
+     Each stone carries its problem, technologies and checks in data-tags, for
+     example data-tags="water cell-free freeze-drying cold-chain".
+
+   ON PHONES the map turns into a list, one river after another (style.css). #}
+
+{# One stone's details. Printed in the list; copied into the panel. #}
+{% macro details(s) %}
+<p class="kicker">{{ s.place.name }}</p>
+<h3>{{ s.title }}</h3>
+{% if s.place.is_idea %}<p class="web-guess">{{ s.place.means }}</p>{% endif %}
+<p>{{ s.text }}</p>
+{% if s.study %}
+<p><a class="button button--lime" href="{{ base_url }}/case-studies/{{ s.id }}.html">Read the story</a></p>
+{% endif %}
+<h4>What is still missing</h4>
+<p>{{ s.missing }}</p>
+{% if s.checks %}
+<h4>The checklist</h4>
+<ul class="web-checks">
+  {% for f in web.factors if f.id in s.checks %}
+  {% set level, why = s.checks[f.id] %}
+  <li data-check="{{ f.id }}" data-level="{{ level }}">
+    <strong>{{ f.title }}</strong>
+    {# The bar repeats what the words next to it say, so screen readers skip it #}
+    <span class="web-bar" aria-hidden="true">{% for n in [1, 2, 3] %}<i{% if n <= level %} class="is-full"{% endif %}></i>{% endfor %}</span>
+    <em>{{ web.answers[level] }}</em>
+    <span class="web-why">{{ why }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+<h4>Threads</h4>
+<p class="web-jumps">{% for t in s.threads %}<a href="#{{ t.id }}">{{ t.title }}</a>{% endfor %}<a href="#{{ s.river }}">{{ problems | selectattr("id", "equalto", s.river) | map(attribute="title") | first }}</a></p>
+{% if s.sources %}
+<h4>Sources</h4>
+<ul class="web-sources">
+  {% for source in s.sources %}
+  <li>{% if source.url %}<a href="{{ source.url }}">{{ source.text }}</a>{% else %}{{ source.text }}{% endif %}{% if source.note %} {{ source.note }}{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endmacro %}
+
+<div class="web web-wide" data-web id="web">
+  <div class="web-tools">
+    <!-- Hidden until web.js runs, because without it the box does nothing -->
+    <form class="web-search" data-search hidden>
+      <label for="web-words">What do you work on, or worry about?</label>
+      <div>
+        <input id="web-words" type="text" maxlength="200" placeholder="CRISPR, crop disease, safe water">
+        <button class="button button--dark" type="submit">Find it</button>
+      </div>
+      <p data-heard aria-live="polite"></p>
+    </form>
+
+    <!-- The checklist as buttons: one at a time -->
+    <div class="web-lens" role="group" aria-label="Show one checklist question">
+      <span>Where are they stuck?</span>
+      {% for f in web.factors %}
+      <button type="button" data-pick="{{ f.id }}" aria-pressed="false">{{ f.title }}</button>
+      {% endfor %}
+    </div>
   </div>
 
   <div class="web-body">
-    <div class="web-stage">
-      {% for d in web.drawings %}
-      {# Two drawings of the same web: `wide` for computers, `tall` for phones.
-         CSS hides the one that does not fit. #}
-      <svg class="web-svg web-svg--{{ d.name }}" data-drawing="{{ d.name }}"
-           viewBox="0 0 {{ d.width }} {{ d.height }}" role="group" aria-label="Web of labs, technologies, case studies, field partners and needs">
-        <!-- Lines first, so the circles are painted on top of them.
-             pathLength="1" lets CSS treat every line as exactly 1 unit long,
-             whatever its real length, which makes the drawing-in effect simple. -->
-        <g class="web-links">
-          {% for link in web.links %}
-          <path d="{{ d.paths[loop.index0] }}" data-a="{{ link.a }}" data-b="{{ link.b }}"
-                {% if link.gap %}class="is-gap"{% else %}class="is-built" pathLength="1"{% endif %}/>
-          {% endfor %}
-        </g>
-        {% for n in web.nodes %}
-        {% set x, y = d.spots[n.id] %}
-        <!-- translate() moves the group, so (0,0) inside it is the circle's center -->
-        <g class="node node--{{ n.kind }}" data-node="{{ n.id }}" transform="translate({{ x }} {{ y }})"
-           tabindex="0" role="button" aria-label="{{ n.label }}, {{ n.kind_label }}">
-          <circle class="hit" r="{{ [n.radius + 8, 24] | max }}"/>
-          <circle class="ring" r="{{ n.radius }}"/><circle class="ring" r="{{ n.radius }}"/>
-          <circle class="disc" r="{{ n.radius }}"/>
-          {% if n.image %}
-          <clipPath id="clip-{{ d.name }}-{{ n.id }}"><circle r="{{ n.radius - 4 }}"/></clipPath>
-          <image href="{{ base_url }}/static/img/{{ n.image }}" clip-path="url(#clip-{{ d.name }}-{{ n.id }})"
-                 x="{{ 4 - n.radius }}" y="{{ 4 - n.radius }}" width="{{ 2 * n.radius - 8 }}" height="{{ 2 * n.radius - 8 }}"
-                 preserveAspectRatio="xMidYMid slice"/>
-          {% elif n.icon %}
-          <image href="{{ base_url }}/static/img/{{ n.icon }}" x="-14" y="-14" width="28" height="28"/>
-          {% endif %}
-          <text y="{{ n.radius + 18 }}">{% for line in n.lines %}<tspan x="0" dy="{{ 0 if loop.first else 16 }}">{{ line }}</tspan>{% endfor %}</text>
-        </g>
+    <div class="web-main">
+      <!-- One button per technology. Its thread hangs from the middle of it. -->
+      <div class="web-threads" role="group" aria-label="Technologies" style="--count: {{ web.threads | length }}">
+        {% for t in web.threads %}
+        <button type="button" data-pick="{{ t.id }}" aria-pressed="false">{{ t.title }}</button>
         {% endfor %}
-      </svg>
-      {% endfor %}
+      </div>
+
+      <div class="web-map" style="--height: {{ web.height | round | int }}px; --columns: {{ web.columns | length }}">
+        <!-- preserveAspectRatio="none" lets the drawing stretch sideways with
+             the window while its height stays the same -->
+        <svg class="web-drawing" viewBox="0 0 {{ web.width }} {{ web.height | round | int }}" preserveAspectRatio="none" aria-hidden="true">
+          {% for r in web.rivers %}
+          <g class="web-river" data-river="{{ r.id }}">{% for d in r.banks %}<path d="{{ d }}"/>{% endfor %}</g>
+          {% endfor %}
+        </svg>
+        <svg class="web-drawing web-strings" viewBox="0 0 {{ web.width }} {{ web.height | round | int }}" preserveAspectRatio="none" aria-hidden="true">
+          {% for t in web.threads %}
+          <path class="web-thread" data-thread="{{ t.id }}" d="{{ t.path }}"/>
+          {% endfor %}
+        </svg>
+
+        <!-- How far to look: the mist covers everything to the left of the
+             handle. A normal range input, so arrow keys work too. -->
+        <div class="web-axis">
+          <label class="web-mist-control" data-mist-control hidden>
+            <span>Drag the mist back to see ideas</span>
+            <input type="range" min="0" max="{{ web.columns | length - 1 }}" value="2" step="1" data-mist aria-label="How much to hide, from only an idea to approved and used">
+            <output data-mist-says></output>
+          </label>
+          <ol>
+            {% for c in web.columns %}<li{% if c.is_idea %} class="is-idea"{% endif %}>{{ c.name }}{% if not web.stones | selectattr("column", "equalto", loop.index0) | list %} <small>(nothing here yet)</small>{% endif %}</li>{% endfor %}
+          </ol>
+        </div>
+
+        {% for r in web.rivers %}
+        <section class="web-group" aria-labelledby="river-{{ r.id }}">
+          <h3 class="web-title" id="river-{{ r.id }}" style="--y: {{ r.top | round | int }}px">
+            <button type="button" data-pick="{{ r.id }}" aria-pressed="false">{{ r.title }}</button>
+          </h3>
+          {% for s in r.stones | sort(attribute="column", reverse=true) %}
+          <button type="button" class="stone{% if s.study %} stone--story{% endif %}{% if s.place.is_idea %} stone--idea{% endif %}"
+                  style="--x: {{ s.left }}%; --y: {{ s.y | round | int }}px"
+                  data-stone="{{ s.id }}" data-column="{{ s.column }}"
+                  data-tags="{{ s.river }}{% for t in s.threads %} {{ t.id }}{% endfor %}{% for f in s.checks %} {{ f }}{% endfor %}">
+            <span>{{ s.label }}</span>
+            <small>{{ s.place.name }}</small>
+          </button>
+          {% endfor %}
+        </section>
+        {% endfor %}
+
+        <div class="web-mist" data-mist-cover aria-hidden="true" hidden><i></i><i></i><i></i></div>
+      </div>
     </div>
 
-    <!-- Details of the selected circle. aria-live tells screen readers to read
-         out the new text when web.js changes it. -->
+    <!-- aria-live tells screen readers to read out the text when it changes -->
     <aside class="web-panel" aria-live="polite" data-panel>
-      <h3>Where the connections aren't built yet</h3>
-      <ul class="web-list">
-        {% for link in web.links if link.gap %}
-        <li class="is-gap"><strong>{{ link.a_label }} to {{ link.b_label }}</strong>{{ link.note }}</li>
-        {% endfor %}
+      <h3>Pick anything</h3>
+      <p>Choose a technology to follow its thread, a problem to see its river, or a stone to read about one attempt.</p>
+      <ul class="web-legend">
+        <li><i class="stone stone--story"></i>Has a full story</li>
+        <li><i class="stone"></i>Shown to work, at least in a lab</li>
+        <li><i class="stone stone--idea"></i>A guess about the future</li>
       </ul>
+      <p>Where each one sits is our own reading of the published work.</p>
     </aside>
   </div>
 
-  <!-- The same information as plain text: for screen readers, for printing, and
-       for anyone who prefers a list. <details> opens and closes by itself. -->
+  <!-- Everything on the map as plain text. <details> opens by itself. -->
   <details class="web-text">
-    <summary>Read every connection as a list</summary>
-    <ul>
-      {% for link in web.links %}
-      <li><strong>{{ link.a_label }} to {{ link.b_label }}{% if link.gap %} (not built yet){% endif %}:</strong> {{ link.note }}</li>
-      {% endfor %}
-    </ul>
+    <summary>Read everything on the web as a list</summary>
+    {% for r in web.rivers %}
+    <h2>{{ r.title }}</h2>
+    <p data-about="{{ r.id }}">{{ r.text }}</p>
+    {% for s in r.stones | sort(attribute="column", reverse=true) %}
+    <article data-details="{{ s.id }}">{{ details(s) }}</article>
+    {% endfor %}
+    {% endfor %}
+    <h2>Technologies</h2>
+    {% for t in web.threads %}
+    <h3>{{ t.title }}</h3>
+    <p data-about="{{ t.id }}">{{ t.text }}</p>
+    {% endfor %}
+    <h2>Checklist</h2>
+    {% for f in web.factors %}
+    <h3>{{ f.title }}</h3>
+    <p data-about="{{ f.id }}">{{ f.question }}</p>
+    {% endfor %}
   </details>
 
-  <!-- The data web.js reads. The browser does not run or show it. -->
-  <script type="application/json" data-web-json>{{ web.json | safe }}</script>
+  <!-- What to listen for in the search box. The browser does not run this. -->
+  <script type="application/json" data-words>{{ web.words | safe }}</script>
 </div>

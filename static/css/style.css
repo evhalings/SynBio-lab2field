@@ -730,121 +730,265 @@ main:has(> .band:last-child, > .join:last-child) + .site-footer { margin-top: 0;
 
 /* =====================================================================
    9. THE INTERACTIVE WEB (templates/_web.html, static/js/web.js)
+   riverweb.py decides every position and passes it on as --x (percent across)
+   and --y (pixels down). Phones ignore both and show a list instead.
    ===================================================================== */
 
-.web { scroll-margin-top: 6rem; }      /* room for the sticky header when jumped to */
+/* Wider than the rest of the site: the map needs the room */
+.web-wide { max-width: 100rem; margin: 0 auto; padding: 0 clamp(1rem, 2.5vw, 2.5rem); }
+.web { scroll-margin-top: 5rem; padding-top: 1.5rem; padding-bottom: 4rem; }   /* room for the sticky header when jumped to */
+.page-head--web h1 { max-width: none; }
+.page-head--web .lede { max-width: 46rem; }
 
-/* ---- Highlight buttons, which double as the color key ---- */
-.web-key { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-.web-key button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.6rem;
-  padding: 0.3rem 0.95rem;
-  background: var(--band);
-  border: 1.5px solid color-mix(in srgb, var(--band-text) 40%, transparent);
+/* ---- Search box and checklist buttons ---- */
+.web-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem 3rem; margin-bottom: 2rem; }
+.web-search { min-width: 0; flex: 1 1 min(24rem, 100%); max-width: 40rem; }
+.web-search label { display: block; margin-bottom: 0.5rem; font: 700 1.15rem var(--body); color: var(--heading); }
+.web-search div { display: flex; gap: 0.6rem; }
+.web-search input {
+  flex: 1; width: 100%; min-width: 0;
+  padding: 0.7rem 1rem;
+  background: var(--tint);
+  border: 1.5px solid var(--link);
+  border-radius: 1.1rem 0.3rem 1.1rem 0.3rem;
+  color: var(--text);
+  font: 400 1.05rem var(--body);
+}
+.web-search input::placeholder { color: var(--text); opacity: 0.65; }
+.web-search p { margin: 0.5rem 0 0; }
+.web-search p:empty { display: none; }
+.web-lens { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.web-lens span { flex-basis: 100%; font-weight: 700; color: var(--heading); }
+
+/* Every button that picks something: technologies, checklist, problems */
+.web [data-pick] {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  background: var(--page);
+  border: 1.5px solid var(--link);
   border-radius: 1rem 0.3rem 1rem 0.3rem;
-  color: var(--band-text);
-  font: 500 1rem var(--body);
+  color: var(--heading);
+  font: 500 1rem/1.2 var(--body);
   cursor: pointer;
+  transition: border-radius 0.3s, background-color 0.2s;
 }
-.web-key button:hover { border-color: var(--band-text); }
-.web-key button[aria-pressed="true"] { background: var(--page); color: var(--heading); border-color: var(--band-text); }
-.dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid transparent; }
-.dot--lab { background: var(--page); border-color: var(--blue); }
-.dot--tech { background: var(--river); }
-.dot--case { background: var(--green); }
-.dot--partner { background: var(--brown); }
-.dot--need { background: var(--need); border-color: var(--need-ring); }
-.dash { width: 1.5rem; border-top: 3px dashed var(--band-accent); }
-.web-key button[aria-pressed="true"] .dash { border-color: var(--heading); }
-
-/* ---- Drawing on the left, details on the right ---- */
-.web-body { display: grid; gap: 1.5rem; }
-.web-svg { display: block; width: 100%; height: auto; }
-.web-svg--wide { display: none; }              /* phones get the tall one */
-@media (min-width: 48rem) {
-  .web-svg--wide { display: block; }
-  .web-svg--tall { display: none; }
-}
-@media (min-width: 68rem) {
-  .web-body { grid-template-columns: 1fr 21rem; gap: 2.5rem; align-items: start; }
+.web [data-pick]:hover { background: var(--tint); }
+.web [data-pick].is-reached { background: var(--tint); box-shadow: inset 0 0 0 1.5px var(--link); }
+.web [data-pick][aria-pressed="true"] {
+  background: var(--deep); border-color: var(--deep); color: var(--deep-text);
+  border-radius: 0.3rem 1rem 0.3rem 1rem;
 }
 
-/* ---- Lines ---- */
-.web-links path {
+/* ---- Map on the left, details on the right ---- */
+.web-body { display: grid; gap: 2rem; }
+.web-main { min-width: 0; }
+.web-threads { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.web-map { position: relative; }
+.web-drawing, .web-mist { display: none; }
+
+/* ---- Stones ---- */
+.stone {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--page);
+  border: 2px solid var(--link);
+  border-radius: 1.3rem 1rem 1.5rem 0.9rem;
+  color: var(--heading);
+  font: 500 1rem/1.2 var(--body);
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.35s, transform 0.25s, visibility 0.35s, background-color 0.35s, color 0.35s;
+}
+.stone--story { background: var(--deep); border-color: var(--deep); color: var(--deep-text); font-weight: 700; }
+.stone--idea { border-style: dashed; border-color: color-mix(in srgb, var(--link) 65%, var(--page)); }
+.stone:hover { transform: translateY(-2px); }
+.stone.is-open { outline: 3px solid var(--link); outline-offset: 3px; }
+.stone.is-dim:not(:hover, :focus-visible) {   /* pale but solid, so no thread shows through */
+  background: color-mix(in srgb, var(--river) 22%, var(--page));
+  border-color: color-mix(in srgb, var(--river) 60%, var(--page));
+  color: color-mix(in srgb, var(--text) 78%, var(--page));
+}
+.stone small { font: 400 0.9rem var(--body); }
+
+/* ---- The slider that moves the mist ---- */
+.web-mist-control span { display: block; font-weight: 700; color: var(--heading); }
+.web-mist-control input { appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: ew-resize; }
+.web-mist-control input::-webkit-slider-runnable-track { height: 0.4rem; border-radius: 1rem; background: var(--river); }
+.web-mist-control input::-moz-range-track { height: 0.4rem; border-radius: 1rem; background: var(--river); }
+.web-mist-control input::-webkit-slider-thumb {
+  appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -0.68rem;
+  background: var(--lime); border: 3px solid var(--heading); border-radius: 50%;
+}
+.web-mist-control input::-moz-range-thumb {
+  box-sizing: border-box; width: 1.75rem; height: 1.75rem;
+  background: var(--lime); border: 3px solid var(--heading); border-radius: 50%;
+}
+
+/* ---- Phones and small tablets: a list, one river after another ---- */
+.web-axis ol { display: none; }
+.web-axis output { display: block; }
+.web-title { margin: 0; }
+.web .web-title button { font: 400 calc(var(--display-scale) * 1.5rem)/1.1 var(--display); }
+@media (max-width: 59.99rem) {
+  .web-axis { margin-top: 1.5rem; }
+  .web-group { position: relative; display: grid; gap: 0.7rem; padding: 1.5rem 0 0 1.5rem; }
+  .web-group::before {                       /* the river, running down the side */
+    content: ""; position: absolute; left: 0; top: 1.5rem; bottom: 0; width: 0.6rem;
+    background: var(--river); border-radius: 1rem;
+  }
+  .web-title button { justify-self: start; }
+  .stone.is-misty, .is-active .stone.is-dim { display: none; }
+}
+
+/* ---- Wide screens: the map ---- */
+@media (min-width: 60rem) {
+  .web-threads { display: grid; grid-template-columns: repeat(var(--count), 1fr); gap: 0; }
+  .web-threads button { margin: 0 0.25rem; padding: 0.4rem; font-size: 0.95rem; }
+  .web-map { height: var(--height); }
+  .web-drawing { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .web-axis { position: absolute; inset: 0 0 auto; z-index: 4; }
+  .web-mist-control { position: absolute; left: 0; right: 0; top: 0.5rem; }
+  .web-mist-control span { display: inline-block; padding: 0.1rem 0.5rem; margin-left: -0.5rem; background: var(--page); border-radius: 0.5rem; }
+  /* The handle's middle must line up with the edges between columns. The input
+     has one column less than the map, and sticks out half a handle each side. */
+  .web-mist-control input { display: block; margin-left: -0.875rem; width: calc(100% * (var(--columns) - 1) / var(--columns) + 1.75rem); }
+  .web-axis ol { position: absolute; left: 0; right: 0; top: 4.6rem; display: grid; grid-template-columns: repeat(var(--columns), 1fr); margin: 0; padding: 0; list-style: none; }
+  .web-axis li { justify-self: center; padding: 0.1rem 0.4rem; background: var(--page); border-radius: 0.5rem; text-align: center; font-size: 0.95rem; line-height: 1.2; }
+  .web-axis .is-idea { font-style: italic; }
+  .web-axis output { display: none; }       /* the stage names say it */
+  .web-axis small { display: block; font-size: 0.85rem; }
+
+  .web-title { position: absolute; left: 0; top: var(--y); z-index: 3; }
+  .stone {
+    position: absolute; left: var(--x); top: var(--y); z-index: 1;
+    width: calc(100% / var(--columns) - 0.9rem);
+    translate: -50% -50%;                    /* --x and --y mark its middle */
+    padding: 0.55rem 0.6rem;
+    font-size: 0.95rem;
+    hyphens: auto; hyphenate-limit-chars: 9; /* split only long words */
+  }
+  .stone small { display: none; }            /* its place on the map says this */
+  .stone.is-misty { opacity: 0; visibility: hidden; }
+
+  /* The mist: an edge that fades out, plus three slow clouds */
+  .web-mist {
+    display: block; position: absolute; z-index: 2;
+    left: 0; top: 7.5rem; bottom: 0;
+    width: calc(100% * var(--mist) / var(--columns));
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--page);
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.94) calc(100% - 8rem), transparent);   /* fades the edge */
+    transition: width 0.6s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .web-mist i { position: absolute; left: -10%; width: 90%; height: 22rem; background: radial-gradient(closest-side, color-mix(in srgb, var(--river) 28%, var(--page)), transparent); }
+  .web-mist i:nth-child(1) { top: 4%; }
+  .web-mist i:nth-child(2) { top: 36%; left: 15%; }
+  .web-mist i:nth-child(3) { top: 66%; }
+}
+
+/* ---- Rivers and threads ---- */
+.web-river path { fill: color-mix(in srgb, var(--river) 38%, var(--page)); }
+.web-river path + path { fill: color-mix(in srgb, var(--river) 62%, var(--page)); }
+.web-river { transition: opacity 0.35s; }
+.web-river.is-dim { opacity: 0.35; }
+.web-thread, .web-visitor-line {
   fill: none;
-  stroke: color-mix(in srgb, var(--blue) 60%, var(--band-text));
-  stroke-width: 2;
-  transition: opacity 0.3s, stroke 0.3s;
+  stroke: var(--link);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;         /* the drawing stretches, its lines don't */
+  opacity: 0.35;
+  transition: opacity 0.35s;
 }
-.web-links .is-gap { stroke: var(--band-accent); stroke-width: 2.4; stroke-dasharray: 7 8; }
-.web-links .is-on { stroke: var(--band-text); stroke-width: 3; }
-.web-links .is-gap.is-on { stroke: var(--band-accent); stroke-width: 4; }
-.web .is-dim { opacity: 0.16; }
-
-/* ---- Circles ---- */
-.node { cursor: pointer; transition: opacity 0.3s; }
-.node:focus { outline: none; }
-.node .hit { fill: transparent; }              /* invisible, easier to tap */
-.node .disc { stroke: transparent; stroke-width: 4; transition: stroke 0.2s; }
-.node--lab .disc { fill: var(--page); stroke: var(--blue); }
-.node--tech .disc { fill: var(--river); }
-.node--case .disc { fill: var(--green); stroke: var(--green); }
-.node--partner .disc { fill: var(--brown); }
-.node--need .disc { fill: var(--need); stroke: var(--need-ring); }
-.node.is-new:not(.node--you) .disc { stroke: var(--band-text); stroke-width: 2.5; stroke-dasharray: 5 4; }   /* added by a visitor */
-.node--you .disc { fill: var(--sun); stroke: var(--band-text); }
-.node:hover .disc, .node.is-on .disc { stroke: var(--band-text); }
-.node:focus-visible .disc { stroke: var(--band-text); stroke-width: 7; }
-/* Rings that spread from the selected circle, like a drop landing in water
-   (section 12 moves them) */
-.ring { fill: none; stroke: var(--band-text); stroke-width: 2; opacity: 0; pointer-events: none; }
-.node text {
-  fill: var(--band-text);
-  font: 500 14.5px var(--body);
-  text-anchor: middle;                         /* centered under the circle */
-  /* An outline in the background color, painted behind the letters, keeps
-     labels readable where a line passes underneath. */
-  stroke: var(--band);
-  stroke-width: 5px;
-  stroke-linejoin: round;
-  paint-order: stroke;
+.web-thread.is-dim { opacity: 0.08; }
+.web-thread.is-on { opacity: 1; stroke-width: 3.5; }
+.web-visitor-line { opacity: 1; stroke: var(--heading); stroke-width: 2.5; stroke-dasharray: 2 7; stroke-linecap: round; }
+.web-visitor {
+  margin: 1rem 0 0; padding: 0.5rem 1.1rem;
+  background: var(--lime); color: var(--lime-text);
+  border-radius: 2rem; font-weight: 700;
 }
-.node--case text { font-size: 16px; font-weight: 700; }
-.node--you text { font-weight: 700; }
+@media (min-width: 60rem) {
+  .web-visitor { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; margin: 0; z-index: 3; white-space: nowrap; }
+}
 
 /* ---- Details panel ---- */
 .web-panel {
   background: var(--panel);
   color: var(--panel-text);
-  padding: 1.75rem;
-  border-radius: 3rem 0.6rem 3rem 0.6rem;
+  border: 1.5px solid color-mix(in srgb, var(--panel-text) 22%, transparent);
+  padding: 1.5rem;
+  border-radius: 2.5rem 0.6rem 2.5rem 0.6rem;
 }
-.web-panel h3 { font-size: calc(var(--display-scale) * 1.95rem); margin: 0 0 0.75rem; color: inherit; }
-.web-panel .kicker { color: var(--panel-accent); }
-.web-panel > p { margin: 0 0 1rem; }
-.web-panel > .kicker { margin-bottom: 0.4rem; }
-.web-list { list-style: none; margin: 1rem 0 0; padding: 0; }
-.web-list li { display: grid; gap: 0.1rem; padding: 0.7rem 0; border-top: 1px solid color-mix(in srgb, var(--panel-text) 25%, transparent); font-size: 0.98rem; line-height: 1.4; }
-.web-list strong, .web-list button { font: 700 1.08rem var(--body); color: inherit; }
-.web-list .is-gap strong, .web-list .is-gap button { color: var(--panel-accent); }
-.web-list button, .web-clear {
-  justify-self: start;
-  padding: 0.15rem 0;
-  background: none; border: 0;
-  text-align: left;
-  cursor: pointer;
+@media (min-width: 84rem) {                  /* beside the map, always in view */
+  .web-body { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; }
+  .web-panel { position: sticky; top: 5.5rem; max-height: calc(100vh - 7rem); overflow-y: auto; }
 }
-.web-list button { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em; }
-.web-list button:hover { text-decoration-color: currentColor; }
-.web-clear { margin-top: 1rem; color: inherit; font: 500 1rem var(--body); text-decoration: underline; }
+@media (max-width: 83.99rem) {
+  /* A sheet at the bottom of the screen once something is selected */
+  .is-active .web-panel {
+    position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+    max-height: 42vh; overflow-y: auto;
+    border-radius: 2rem 0.6rem 0 0;
+    box-shadow: 0 -0.5rem 2rem color-mix(in srgb, var(--deep) 30%, transparent);
+  }
+}
+@media (min-width: 48rem) and (max-width: 83.99rem) {
+  .is-active .web-panel { left: auto; right: 1rem; bottom: 1rem; width: 23rem; max-height: 62vh; border-radius: 2rem 0.6rem 2rem 0.6rem; }
+  .is-active .web-panel.is-left { left: 1rem; right: auto; }      /* out of the way of the open stone */
+}
+.web-panel h3 { font-size: calc(var(--display-scale) * 1.75rem); margin: 0 0 0.6rem; color: inherit; text-wrap: balance; }
+.web-panel h4 { margin: 1.25rem 0 0.3rem; font: 700 1.05rem var(--body); color: var(--panel-accent); }
+.web-panel .kicker { color: var(--panel-accent); margin: 0 0 0.4rem; }
+.web-panel p { margin: 0 0 0.75rem; }
+.web-panel a:not(.button) { color: var(--panel-accent); }
+.web-panel .web-guess { padding: 0.6rem 0.9rem; border: 1.5px dashed currentColor; border-radius: 0.9rem; }
+.web-panel ul { list-style: none; margin: 0; padding: 0; }
+.web-legend li { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.6rem; }
+.web-legend .stone { position: static; translate: none; flex: none; width: 2.4rem; height: 1.6rem; padding: 0; pointer-events: none; }
+.web-legend + p { margin: 1rem 0 0; }
 
-.web-text { margin-top: 1.5rem; }
-.web-text summary { cursor: pointer; padding: 0.4rem 0; }
-.web-text ul { columns: 20rem; column-gap: 2.5rem; padding-left: 1.1rem; }
-.web-text li { break-inside: avoid; margin-bottom: 0.5rem; }
+.web-list li, .web-checks li { padding: 0.6rem 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); line-height: 1.4; }
+.web-list li { display: grid; gap: 0.2rem; }
+.web-list button, .web-clear { justify-self: start; padding: 0.2rem 0; background: none; border: 0; color: inherit; font: 700 1.05rem var(--body); text-align: left; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+.web-clear { display: block; margin-top: 1rem; font-weight: 500; }
+.web-back { margin: 0 0 0.75rem; }
+
+/* One checklist answer: name, three-part bar, the word, and why */
+.web-checks { list-style: none; padding: 0; }
+.web-checks li { display: grid; grid-template-columns: 1fr auto auto; gap: 0.1rem 0.6rem; align-items: center; }
+.web-checks em { font-style: normal; min-width: 5.6rem; }
+.web-checks .web-why { grid-column: 1 / -1; font-size: 0.98rem; }
+.web-bar { display: inline-flex; gap: 0.2rem; }
+.web-bar i { width: 1.1rem; height: 0.55rem; border: 1.5px solid currentColor; border-radius: 0.4rem 0.15rem; }
+.web-bar .is-full { background: currentColor; }
+.web-jumps { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.web-sources { padding-left: 0; font-size: 0.95rem; }
+.web-sources li { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+
+/* ---- Everything as a list ---- */
+.web-text { margin-top: 2.5rem; }
+.web-text summary { cursor: pointer; padding: 0.6rem 0; font-weight: 700; color: var(--heading); }
+.web-text > * { max-width: 44rem; }
+.web-text article { padding: 1rem 0; border-top: 1px solid var(--river); }
+
+/* ---- The five questions under the map ---- */
+.checklist { margin-top: 6rem; }
+.checklist-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem 2.5rem; list-style: none; margin: 0 0 2.5rem; padding: 0; }
+.checklist-items h3 { margin: 0 0 0.4rem; color: var(--band-accent); }
+.checklist-items p { margin: 0 0 0.6rem; font-size: 1.1rem; }
+.checklist a { color: var(--band-text); }
+
+/* ---- The rivers on the homepage: five links into the web ---- */
+.home-rivers { list-style: none; margin: 0 0 2.5rem; padding: 0; }
+.home-rivers a { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.5rem; padding: 1.4rem 0; color: var(--band-text); text-decoration: none; }
+.home-rivers svg { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(to right, transparent 12%, black 60%); }   /* fades in, so it doesn't strike through the title */
+.home-rivers path { fill: color-mix(in srgb, var(--blue) 30%, var(--band)); transition: fill 0.3s; }
+.home-rivers a:is(:hover, :focus-visible) path { fill: color-mix(in srgb, var(--blue) 42%, var(--band)); }
+.home-rivers strong { position: relative; font: 400 calc(var(--display-scale) * clamp(1.7rem, 3.6vw, 2.8rem))/1.1 var(--display); }
+.home-rivers span { position: relative; font-size: 1.05rem; }
 
 /* =====================================================================
    10. INTEREST FORM (connect.html)
@@ -921,20 +1065,18 @@ fieldset:has([data-other]:checked) .other-text { display: grid; }
   .is-waiting .strand--top { transform: translate(-60px, -26px); }
   .is-waiting .strand--bottom { transform: translate(60px, 26px); }
 
-  /* The web's lines draw themselves. Each line is "1 unit" long (pathLength),
-     so a dash of 1 shifted by 1 is invisible, and shifting back reveals it. */
-  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  @keyframes draw-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  @keyframes draw-back { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 0; } }
-  .web-links .is-built { stroke-dasharray: 1; }
-  .is-seen .web-links .is-built { animation: draw 1.6s ease-out backwards; }
-  .is-seen .web-links .is-built.is-on { animation: draw-again 0.7s ease-out; }
-  .is-seen .web-links .is-built.is-on.is-reversed { animation: draw-back 0.7s ease-out; }
+  /* The web's threads run down the page. clip-path hides what lies outside a
+     rectangle, and here the rectangle's lower edge moves down. The second name
+     is a copy: a new name makes the browser play it again. */
+  @keyframes unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes unroll-again { from { clip-path: inset(0 -20px 100% -20px); } to { clip-path: inset(0 -20px 0 -20px); } }
+  .is-seen .web-strings { animation: unroll 2.2s ease-out; }
+  .is-seen .web-thread.is-on { animation: unroll-again 1.1s ease-out; }
 
-  /* Missing links: dashes travel from the lab toward the need, three times */
-  @keyframes travel { to { stroke-dashoffset: -60; } }
-  .is-seen .web-links .is-gap { animation: travel 3s linear 3; }
-  .is-seen .web-links .is-gap.is-on { animation: travel 2.5s linear 4; }
+  /* The mist drifts, very slowly */
+  @keyframes drift { from { transform: translateX(-12%); } to { transform: translateX(25%); } }
+  .web-mist i { animation: drift 14s ease-in-out infinite alternate; }
+  .web-mist i:nth-child(2) { animation-duration: 19s; animation-direction: alternate-reverse; }
 
   /* ---- Case study drawings: templates/drawings/README.md explains these ---- */
   .a-fade, .a-gone { transition: opacity 0.7s ease var(--d, 0s); }
@@ -972,7 +1114,7 @@ fieldset:has([data-other]:checked) .other-text { display: grid; }
 }
 
 /* =====================================================================
-   12. WATER: wavy edges, ripples (shapes from water.py)
+   12. WATER: wavy edges (shapes from water.py)
    ===================================================================== */
 .wave {
   position: absolute;
@@ -999,10 +1141,6 @@ fieldset:has([data-other]:checked) .other-text { display: grid; }
     .wave-front { animation: drift-left linear both; animation-timeline: view(); }
     .wave-back { animation: drift-right linear both; animation-timeline: view(); }
   }
-
-  @keyframes ripple { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.9); opacity: 0; } }
-  .node.is-on .ring { animation: ripple 1.3s ease-out; }
-  .node.is-on .ring + .ring { animation-delay: 0.35s; }
 }
 
 /* =====================================================================

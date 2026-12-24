@@ -24,6 +24,8 @@ look:
 
 # Main menu, in order. href is relative; the template adds base_url.
 nav:
+  - label: The web
+    href: /web.html
   - label: For researchers
     href: /researchers.html
   - label: For practitioners

@@ -9,18 +9,18 @@ import markdown                      # converts Markdown text -> HTML
 import yaml                          # parses front matter and home.yml
 from jinja2 import Environment, FileSystemLoader  # fills HTML templates with data
 
-from stories import load_stories     # our own files: the case studies,
+from riverweb import load_web        # our own files: the map of the web,
+from stories import load_stories     # the case studies,
 from themes import load_themes       # colors and fonts,
-from water import meander, wave      # wavy edges and rivers,
-from webgraph import load_web        # and the layout of the interactive web
+from water import meander, wave      # and the wavy edges and timelines
 
 ROOT = Path(__file__).parent
 CASES = ROOT / "content" / "case-studies"   # one .yml per case study
-PROBLEMS = ROOT / "content" / "problems.yml"  # how the case studies are sorted
+PROBLEMS = ROOT / "content" / "problems.yml"  # the problems and stages
 PAGES = ROOT / "content" / "pages"          # researchers, practitioners, about
 HOME = ROOT / "content" / "home.yml"        # landing-page wording
 SITE = ROOT / "content" / "site.yml"        # site name and menu, used everywhere
-WEB = ROOT / "content" / "web.yml"          # circles and lines of the web
+WEB = ROOT / "content" / "web.yml"          # technologies and ideas on the web
 CONNECT = ROOT / "content" / "connect.yml"  # choices on the interest form
 THEMES = ROOT / "content" / "themes.yml"    # color palettes and font sets
 OUT = ROOT / "docs"                         # GitHub Pages will serve this folder
@@ -133,7 +133,9 @@ def main() -> None:
 
     pages = [load_markdown(p, env, base) for p in sorted(PAGES.glob("*.md"))]
     home = load_yaml(HOME)
-    web = load_web(WEB)
+    # The map of the web. Like the problems, it is visible in every template,
+    # because several pages use it.
+    env.globals["web"] = load_web(WEB, sorting, studies)
 
     # Start clean so deleted pages don't linger in the output
     if OUT.exists():
@@ -152,12 +154,12 @@ def main() -> None:
 
     # Landing page
     write_page(env, "index.html", OUT / "index.html",
-               studies=studies, home=home, web=web,
+               studies=studies, home=home,
                pairs=base_pairs(home["strands"]["sequence"]))
 
-    # The interest form, with the same web underneath it
-    write_page(env, "connect.html", OUT / "connect.html",
-               web=web, form=load_yaml(CONNECT))
+    # The big web, and the interest form with the same web underneath it
+    write_page(env, "web.html", OUT / "web.html")
+    write_page(env, "connect.html", OUT / "connect.html", form=load_yaml(CONNECT))
 
     # Case-study index at /case-studies/index.html
     write_page(env, "case_index.html", OUT / "case-studies" / "index.html")

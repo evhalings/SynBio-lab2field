@@ -15,4 +15,4 @@ Academic synthetic biology labs are often genuinely looking for real-world probl
 - Willingness to co-design from the start, with local staff or scientists as genuine partners — not just field-test hosts
 - Realistic timelines — meaningful field-ready technology takes years, not months
 
-For a look at why partnership design matters as much as the science, read the [gene drive story]({{ base_url }}/case-studies/gene-drive.html).
+For a look at why partnership design matters as much as the science, read the [gene drive story]({{ base_url }}/case-studies/gene-drive.html). To start from the problem you face, open [the web]({{ base_url }}/web.html).

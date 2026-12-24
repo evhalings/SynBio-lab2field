@@ -6,7 +6,6 @@
 
 {% block scripts %}
 <script src="{{ base_url }}/static/js/hero.js?v={{ version }}" defer></script>
-<script src="{{ base_url }}/static/js/web.js?v={{ version }}" defer></script>
 {% endblock %}
 
 {# ---------- HERO ----------
@@ -27,7 +26,7 @@
     <p class="hero-subtitle">{{ home.hero.subtitle }}</p>
     <p class="button-row">
       {% for b in home.hero.buttons %}
-      <a class="button button--{{ b.style }}" href="{{ b.href }}">{{ b.label }}</a>
+      <a class="button button--{{ b.style }}" href="{{ base_url if b.href.startswith('/') }}{{ b.href }}">{{ b.label }}</a>
       {% endfor %}
     </p>
   </div>
@@ -95,14 +94,25 @@
   {{ water.edge("band") }}
 </section>
 
-<!-- The interactive web -->
+<!-- The way into the interactive web: one river per problem. The shapes come
+     from riverweb.py. Each viewBox cuts one river out of the big map. -->
 <section class="band" id="web">
   <div class="wide">
     <header class="section-head">
       <h2>{{ home.web_title }}</h2>
       <p>{{ home.web_text }}</p>
     </header>
-    {% include "_web.html" %}
+    <ul class="home-rivers">
+      {% for r in web.rivers %}
+      {% set stories = r.stones | selectattr("study") | list | length %}
+      <li><a href="{{ base_url }}/web.html#{{ r.id }}">
+        <svg viewBox="0 {{ (r.y - r.half - 20) | round }} {{ web.width }} {{ (2 * r.half + 40) | round }}" preserveAspectRatio="none" aria-hidden="true"><path d="{{ r.banks[0] }}"/></svg>
+        <strong>{{ r.title }}</strong>
+        <span>{% if stories %}{{ stories }} stories and {{ r.stones | length - stories }} more to explore{% else %}No story yet, {{ r.stones | length }} early efforts and ideas{% endif %}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    <a class="button button--lime" href="{{ base_url }}/web.html">{{ home.web_button }}</a>
   </div>
   {{ water.edge("page") }}
 </section>

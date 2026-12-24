@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% import "_water.html" as water with context %}
+{% block title %}The web · {% endblock %}
+
+{% block scripts %}
+<script src="{{ base_url }}/static/js/web.js?v={{ version }}" defer></script>
+{% endblock %}
+
+{% block hero %}
+<div class="page-head page-head--web">
+  <div class="web-wide">
+    <h1>The web between lab and field</h1>
+    <p class="lede">Each river is a problem. Each thread is a technology. The further right something sits, the closer it is to everyday use.</p>
+  </div>
+  {{ water.edge("page") }}
+</div>
+{% endblock %}
+
+{% block main_class %}{% endblock %}
+
+{% block content %}
+{% include "_web.html" %}
+
+<!-- The checklist. Each question lights up the web above. -->
+<section class="band checklist" id="checklist">
+  {{ water.top("band") }}
+  <div class="wide">
+    <header class="section-head">
+      <h2>Five questions for any technology</h2>
+      <p>Most tools here did not stall on the science. Pick a question to see who has answered it and who is still stuck.</p>
+    </header>
+    <ol class="checklist-items">
+      {% for f in web.factors %}
+      <li>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.question }}</p>
+        <a href="#{{ f.id }}">See it on the web</a>
+      </li>
+      {% endfor %}
+    </ol>
+    <p>Building something? <a href="{{ base_url }}/researchers.html">The researcher side</a> goes through these in order. Choosing something? <a href="{{ base_url }}/practitioners.html">The practitioner side</a> says how to start the conversation.</p>
+  </div>
+  {{ water.edge("page") }}
+</section>
+{% endblock %}

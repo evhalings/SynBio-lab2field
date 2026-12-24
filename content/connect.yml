@@ -1,10 +1,10 @@
 # The choices on the "Join the web" form (templates/connect.html).
 # Every group also gets an "Other" box automatically.
 #
-# Technologies and needs that are already circles in web.yml appear in the form
-# by themselves. List only EXTRA ones here. Choosing one of these, or typing
-# something under "Other", adds a new circle to the web in the visitor's own
-# browser.
+# The technologies in web.yml and the problems in problems.yml appear in the
+# form by themselves. List only EXTRA ones here. If one of these, or something
+# typed under "Other", contains a word that the web listens for, it counts as
+# that topic. If not, the visitor is told they are the first.
 #
 # These are topics to pick from, not claims that a tool exists or works.
 
@@ -21,10 +21,6 @@ roles:
   - Student
 
 tech:
-  - CRISPR-based diagnostics
-  - Whole-cell biosensors
-  - Local biomanufacturing
-  - Engineered microbes
   - Vaccines
   - Crop engineering
   - Low-cost lab equipment
@@ -34,7 +30,6 @@ need:
   - Maternal and child health
   - Drug-resistant infections
   - Nutrition
-  - Soil and crop health
   - Waste and pollution
   - Climate resilience
   - Access to medicines

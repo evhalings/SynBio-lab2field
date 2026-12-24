@@ -2,7 +2,8 @@
    page.html. `problems` comes from content/problems.yml, and stories.py gives
    each problem its list of `studies`. #}
 {% import "_story_bits.html" as bits with context %}
-{% for problem in problems %}
+{# A problem without a story yet appears only on the web #}
+{% for problem in problems if problem.studies %}
 <section class="problem" id="{{ problem.id }}">
   <header>
     <h2>{{ problem.title }}</h2>

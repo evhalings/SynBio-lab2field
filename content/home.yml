@@ -7,7 +7,7 @@ hero:
   subtitle: An initiative connecting synthetic biology and global development.
   buttons:
     - label: Explore the web
-      href: "#web"
+      href: /web.html
       style: lime
     - label: Case studies
       href: "#case-studies"
@@ -46,8 +46,9 @@ audiences:
 
 web_title: The web between lab and field
 web_text: >-
-  Solid lines are partnerships and tools that exist today. Dashed lines are
-  where the connections aren't built yet. Select anything to trace it.
+  Five problems, and the technologies that run through them. Start with the
+  one you care about, or bring your own work and see where it fits.
+web_button: Open the whole web
 
 questions_title: Three questions to ask throughout the process
 questions_image: photo-field-julius.webp
