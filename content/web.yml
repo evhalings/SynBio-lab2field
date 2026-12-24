@@ -135,6 +135,7 @@ stones:
       Checking water for sewage germs usually means growing them for 18 to 24
       hours. UNICEF has published what it wants instead: an answer within six
       hours, for $1 to $6, with no lab and no fridge. Cell-free tests might fit.
+      That match is our own suggestion.
     missing: Someone to build it. Most of the recent work we found uses light or electronics, not engineered biology.
     threads: [cell-free, freeze-drying]
     checks:
@@ -213,6 +214,7 @@ stones:
       stopped making it. In parts of the Horn of Africa those tests miss up to 80%
       of cases. A test read from genetic material could be pointed at a new target
       by changing one ingredient, as the paper Zika test was for chikungunya.
+      Using it this way is our own suggestion.
     missing: Price and speed. Rapid tests cost very little and need no lab, and new ones for a different protein were approved in 2026.
     threads: [cell-free, crispr]
     sources:
@@ -361,6 +363,7 @@ stones:
       Aflatoxin is a poison made by mold on maize and peanuts. Quick strip tests
       exist, but cost and supply limit them on small farms. A cell-free test, using
       the same two-step trick as the weedkiller test, might be cheaper.
+      That is our own suggestion.
     missing: >-
       A sensor that recognizes it. A better test is also only half the answer:
       experts say most errors come from how the grain is sampled, not from the test.
