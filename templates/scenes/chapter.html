@@ -1,0 +1,19 @@
+{# A part of the story in words: `title` and `text`. Beside it, optionally,
+   either a photo (`image`, `alt`, `caption`) or one big fact (`number`,
+   `caption`). Chapters take turns having it on the left and on the right. #}
+{% set aside = scene.image or scene.number %}
+<div class="wide chapter{% if aside %} chapter--aside{% endif %}">
+  <h2>{{ scene.title | safe }}</h2>
+  <div class="chapter-text">{{ scene.text | safe }}</div>
+  {% if scene.image %}
+  <figure class="chapter-aside">
+    <img src="{{ base_url }}/static/img/{{ scene.image }}" alt="{{ scene.alt }}" loading="lazy">
+    {% if scene.caption %}<figcaption>{{ scene.caption | safe }}</figcaption>{% endif %}
+  </figure>
+  {% elif scene.number %}
+  <div class="chapter-aside chapter-fact">
+    <span class="number">{{ scene.number | safe }}</span>
+    <span>{{ scene.caption | safe }}</span>
+  </div>
+  {% endif %}
+</div>

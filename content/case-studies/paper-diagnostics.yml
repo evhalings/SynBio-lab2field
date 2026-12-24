@@ -1,0 +1,139 @@
+order: 3
+featured: true
+title: A Zika test on paper
+problem: diagnosis
+summary: A paper disc that changes color closely matched the standard laboratory test on patient samples in Recife, Brazil. Now the ingredients can be made locally too.
+lede: When Zika hit Brazil, a handful of laboratories had to test a whole country. Could a paper disc do the same job somewhere closer?
+where: Recife, Brazil
+when: Invented 2016, tested on patient samples 2022
+who: University of Toronto and Fiocruz, with teams in Brazil, Colombia, Ecuador and beyond
+image: photo-paper-diagnostic.webp
+image_alt: A paper-based diagnostic test strip held in a hand
+stat: 98.5%
+stat_caption: agreement with the standard laboratory test on 268 patient samples
+stage: 2
+stage_note: >-
+  Tested in a laboratory in Recife on stored samples from real patients. It is
+  not yet used to diagnose people at a clinic.
+
+story:
+  - kind: chapter
+    title: An outbreak and five laboratories
+    text: |
+      In 2015 and 2016 Zika spread through Brazil, and babies were born with
+      brain damage. The standard test, PCR, needs costly machines, trained staff
+      and a cold supply chain.
+
+      The country leaned on five national reference laboratories. Recife was at the
+      center of the outbreak.[@karlikow]
+    number: 210,000
+    caption: people infected in the outbreak, by one estimate[@karlikow]
+
+  - kind: how
+    title: How paper reads a virus
+    drawing: paper
+    alt: "Animation: two paper discs. The one given a sample with Zika turns from yellow to purple, and the one without stays yellow"
+    steps:
+      - "**A folded switch.** Each disc holds a strand of RNA folded shut, like a hairpin."
+      - "**Only one key.** Genetic material from Zika pulls the hairpin open. Other viruses don't fit.[@pardee]"
+      - "**Yellow to purple.** Once open, the strand makes an enzyme that changes the color. A small $500 reader calls the result, so nobody has to judge the shade.[@karlikow]"
+
+  - kind: dots
+    title: Tested where Zika had been
+    text: The team trained partners in Latin America and ran the study in Recife, on samples from real patients.[@karlikow]
+    groups:
+      - filled: 69
+        total: 73
+        title: Infections found
+        text: Of the Zika infections the standard test found, the paper test missed four. It raised no false alarms.
+      - filled: 64
+        total: 65
+        title: A second virus, chikungunya
+        text: The team changed the RNA switch and kept the rest. It agreed with the standard test on all but one sample.
+
+  - kind: split
+    left:
+      title: What helped
+      points:
+        - The study ran where the disease was, led in Brazil by the public health institute Fiocruz
+        - The test itself needs no PCR machine
+        - A new target needs a new RNA switch, not a new test
+    right:
+      title: What still holds it back
+      points:
+        - A skilled person still has to extract RNA from each sample
+        - It takes over two hours, longer than PCR once a sample reaches the lab
+        - "It isn't dirt cheap: $5.48 in reagents plus about $5 for the extraction[@karlikow]"
+
+  - kind: chapter
+    title: The real bottleneck was the mail
+    text: |
+      A cheap test doesn't help if its ingredients are stuck at the border. The
+      researchers say laboratories in the Global South often wait one to four
+      months for supplies and pay two to three times more.
+
+      So the next project didn't make a better test. It asked whether partners
+      could **make the ingredients themselves**, in a day, from a freeze-dried
+      mix.[@dasilva]
+    image: photo-pardee-team.webp
+    alt: The research team on a hillside
+
+  - kind: timeline
+    title: Making it there, not shipping it there
+    events:
+      - date: "2016"
+        title: The first paper Zika test
+        text: Built in a North American laboratory while the outbreak was still going on.[@pardee]
+      - date: "2022"
+        title: The Recife study
+        text: 268 patient samples, compared with the standard test.[@karlikow]
+      - date: Along the way
+        title: Lost, stolen, stuck
+        tone: setback
+        text: The freeze-dried mix goes out to five countries. Customs holds it for six weeks in India and four months in Brazil. Some packages never arrive, and some of the mix no longer works well.[@dasilva]
+      - date: May 2026
+        title: Made on site, tested on patients
+        text: Teams in Canada, Chile, Colombia and Brazil make the enzymes for a simpler kind of test and check 116 patient samples. Accuracy is 90 to 100%.[@dasilva]
+
+  - kind: bars
+    title: What a locally made test costs
+    text: Materials for one reaction in the 2026 study. The commercial prices also cover research, shipping and profit, so this is not a like-for-like comparison.[@dasilva]
+    max: 8
+    rows:
+      - label: Made on site
+        value: 0.27
+        shown: $0.27
+        tone: ours
+      - label: Commercial kit, same method
+        value: 1.40
+        shown: $1.40
+      - label: Standard PCR test
+        value: 8
+        shown: $8
+
+  - kind: quote
+    text: Access to bioreagents is a real limit in the Global South — antibodies and enzymes get stuck in customs, and cost far more once they arrive.
+    name: Keith Pardee
+    role: University of Toronto, interviewed for this project
+
+takeaways:
+  researchers: |
+    The test was ready long before the supply chain was. Who can make the
+    ingredients is part of the design.
+  practitioners: |
+    Local production of test ingredients has now been shown in several
+    laboratories, though not yet as a regular supply. If you run a laboratory
+    that waits months for enzymes, this is worth a conversation.
+
+sources:
+  karlikow:
+    text: "Karlikow et al. (2022). Field validation of the performance of paper-based tests for the detection of the Zika and chikungunya viruses in serum samples. Nature Biomedical Engineering."
+    url: https://doi.org/10.1038/s41551-022-00850-0
+    note: The Recife study.
+  pardee:
+    text: "Pardee et al. (2016). Rapid, low-cost detection of Zika virus using programmable biomolecular components. Cell."
+    url: https://doi.org/10.1016/j.cell.2016.04.059
+  dasilva:
+    text: "da Silva et al. (2026). International multisite implementation of distributed cell-free protein biomanufacturing to advance health and research equity. Science Advances."
+    url: https://doi.org/10.1126/sciadv.aeb7039
+    note: The local production study.

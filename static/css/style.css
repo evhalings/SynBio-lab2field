@@ -234,9 +234,8 @@ main:has(> .band:last-child, > .join:last-child) + .site-footer { margin-top: 0;
   margin: 1.75rem 0;
 }
 
-/* Stat pair: big number + small caption */
-.stats { display: flex; flex-wrap: wrap; gap: 2rem; margin: 1.75rem 0; }
-.stat .number {
+/* Stat: big number + small caption */
+.stat .number, .leaf .number, .chapter-fact .number, .dot-group .number {
   font-family: var(--display);
   font-weight: var(--display-weight);
   font-size: calc(var(--display-scale) * 3.4rem);
@@ -294,13 +293,6 @@ main:has(> .band:last-child, > .join:last-child) + .site-footer { margin-top: 0;
   font-weight: 700;
   font-size: 1rem;
   color: var(--link);
-}
-
-/* Card: used by the case-study index and the practitioners page */
-.card {
-  background: var(--soft);
-  padding: 1.5rem 1.75rem;
-  border-radius: 3rem 0.6rem 3rem 0.6rem;
 }
 
 /* =====================================================================
@@ -525,7 +517,7 @@ main:has(> .band:last-child, > .join:last-child) + .site-footer { margin-top: 0;
   transition: border-radius 0.5s, background-color 0.3s;
 }
 .case-row:hover { border-radius: 0.8rem 4rem 0.8rem 4rem; background: var(--tint); }
-.case-row img {
+.case-row img, .case-row .art {
   width: 100%; height: 15rem;
   object-fit: cover;
   border-radius: 3.2rem 0.5rem 3.2rem 0.5rem;
@@ -548,6 +540,7 @@ main:has(> .band:last-child, > .join:last-child) + .site-footer { margin-top: 0;
   .case-row > div { padding: 0; }
   .case-row .stat { padding-bottom: 0; }
 }
+.cases-all { margin: 2rem 0 0; }
 /* "Read with care": reversed colors */
 .case-row--care, .case-row--care:hover { background: var(--deep); color: var(--deep-text); }
 .case-row--care h3 { color: var(--deep-text); }
@@ -617,17 +610,6 @@ main:has(> .band:last-child, > .join:last-child) + .site-footer { margin-top: 0;
 .panel-dark .pull-quote:last-child { margin-bottom: 0; }
 .panel-dark .pull-quote cite { color: var(--deep-accent); }
 
-/* ---- Case page header ---- */
-.case-head { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
-.case-head h1 { margin: 0; }
-main > .kicker:first-child { padding-top: 2rem; }
-.case-head .kicker { margin-bottom: 0.25rem; }
-.case-meta {
-  font-weight: 700;
-  color: var(--link);
-  margin: 0 0 1rem;
-}
-
 /* Icon well: colored circle behind an icon */
 .icon-well {
   flex: none;
@@ -647,20 +629,6 @@ main > .kicker:first-child { padding-top: 2rem; }
   -webkit-mask: center / contain no-repeat;
   mask: center / contain no-repeat;
 }
-
-/* ---- Photos and diagrams ---- */
-.photo-pair { display: grid; gap: 0.75rem; margin: 1.75rem 0; }
-@media (min-width: 36rem) { .photo-pair { grid-template-columns: 1fr 1fr; } }
-.photo-pair figure { margin: 0; }
-.photo-pair img { display: block; width: 100%; height: 15rem; object-fit: cover; }
-/* Leaf corners, mirrored left to right (radius order: TL TR BR BL) */
-.photo-pair figure:first-child img { border-radius: 0.5rem 3rem 0.5rem 0.5rem; }
-.photo-pair figure:last-child  img { border-radius: 3rem 0.5rem 0.5rem 0.5rem; }
-
-/* The diagram files have white backgrounds. "multiply" mixes each pixel with
-   the card behind it, which turns white into the card's own color. */
-.diagram { margin: 1.75rem 0; padding: 1.25rem; background: var(--tint); border-radius: 2rem 0.6rem 2rem 0.6rem; }
-.diagram img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 
 /* ---- Side-by-side cards (Tanzania/Burkina Faso, Agriculture/Sanitation) ---- */
 .compare { display: grid; gap: 1.25rem; margin: 1.5rem 0; }
@@ -688,33 +656,40 @@ main > .kicker:first-child { padding-top: 2rem; }
 .case-pager a { text-decoration: none; }
 .case-pager .next { margin-left: auto; text-align: right; }  /* stay right even if alone */
 
-/* ---- Case cards (index page and practitioners page) ---- */
-.case-cards { display: grid; gap: 1.25rem; margin: 1.5rem 0 2.5rem; }
-.case-card { position: relative; }       /* anchor for the stretched link below */
-.case-card h2 { margin-top: 0; font-size: calc(var(--display-scale) * 2.1rem); }
-.case-card h2 a { color: var(--heading); text-decoration: none; }
-.case-card h2 a:hover { color: var(--link); }
-.case-card h2 a::after {                 /* invisible layer covering the whole card */
-  content: "";
-  position: absolute;
-  inset: 0;
+/* ---- Case cards: two under each problem (index and practitioners pages) ---- */
+.problem { margin: 0 0 clamp(3rem, 7vw, 5.5rem); scroll-margin-top: 6rem; }
+.problem header { display: grid; gap: 0.4rem 3rem; margin-bottom: 1.5rem; }
+.problem h2 { margin: 0; text-wrap: balance; }
+.problem header p { margin: 0; max-width: 36rem; }
+.case-cards { display: grid; gap: 1.5rem; }
+@media (min-width: 48rem) {
+  .problem header { grid-template-columns: 1fr 1.4fr; align-items: end; }
+  .case-cards { grid-template-columns: 1fr 1fr; }
 }
-.case-card h2 a:focus-visible { outline: none; }
+.case-card {
+  position: relative;                    /* anchor for the stretched link below */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;                      /* the picture follows the leaf shape */
+  background: var(--soft);
+  border-radius: 4rem 0.8rem 4rem 0.8rem;
+  transition: border-radius 0.5s, background-color 0.3s;
+}
+.case-card:nth-child(even) { border-radius: 0.8rem 4rem 0.8rem 4rem; }
+.case-card:hover { border-radius: 0.8rem 4rem 0.8rem 4rem; background: var(--tint); }
+.case-card:nth-child(even):hover { border-radius: 4rem 0.8rem 4rem 0.8rem; }
+.case-card > img, .case-card > .art { display: block; width: 100%; height: clamp(12rem, 24vw, 17rem); object-fit: cover; }
+.case-card-text { display: flex; flex-direction: column; flex: 1; padding: 1.4rem 1.9rem 1.8rem; }
+.case-card h3 { font-size: calc(var(--display-scale) * 2rem); text-wrap: balance; }
+.case-card h3 a { color: inherit; text-decoration: none; }
+.case-card h3 a::after { content: ""; position: absolute; inset: 0; }  /* whole card clickable */
+.case-card h3 a:focus-visible { outline: none; }
 .case-card:focus-within { outline: 3px solid var(--link); outline-offset: 3px; }
-.case-card .stat { margin: 1rem 0 0; }
-.case-card .stat .number { font-size: calc(var(--display-scale) * 2.9rem); }
-.case-card p:last-child { margin-bottom: 0; }
-
-/* "Read with care" variant: dark card, mirrored corners, lime accents */
-.case-card--care {
-  background: var(--deep);
-  color: var(--deep-text);
-  border-radius: 0.6rem 3rem 0.6rem 3rem;
-}
-.case-card--care .kicker { color: var(--deep-accent); }
-.case-card--care h2 a { color: var(--deep-text); }
-.case-card--care h2 a:hover { color: var(--deep-accent); }
-.case-card--care .stat .number { color: var(--deep-accent); }
+.case-card p { margin: 0 0 1.1rem; }
+.case-card .stage { margin-top: auto; }
+/* "Read with care" */
+.case-card--care, .case-card--care:hover { background: var(--deep); color: var(--deep-text); }
+.case-card--care h3 { color: var(--deep-text); }
 
 /* =====================================================================
    8. HUB DIAGRAM (Researchers page): platform at center, six applications
@@ -960,6 +935,37 @@ fieldset:has([data-other]:checked) .other-text { display: grid; }
   @keyframes travel { to { stroke-dashoffset: -60; } }
   .is-seen .web-links .is-gap { animation: travel 3s linear 3; }
   .is-seen .web-links .is-gap.is-on { animation: travel 2.5s linear 4; }
+
+  /* ---- Case study drawings: templates/drawings/README.md explains these ---- */
+  .a-fade, .a-gone { transition: opacity 0.7s ease var(--d, 0s); }
+  .a-grow { transform-box: fill-box; transform-origin: bottom; transition: transform 1.1s cubic-bezier(0.3, 0, 0.2, 1) var(--d, 0s); }
+  .a-move { transition: transform 1.2s cubic-bezier(0.5, 0, 0.15, 1) var(--d, 0s); }
+  .a-tint { transition: fill 1.2s ease var(--d, 0s), color 1.2s ease var(--d, 0s); }
+  /* One shape in the water test both rises and changes color */
+  .a-grow.a-tint { transition: transform 1.1s cubic-bezier(0.3, 0, 0.2, 1) var(--d, 0s), fill 1.6s ease 2.3s; }
+  .is-waiting .a-fade { opacity: 0; }
+  .is-waiting .a-gone { opacity: 1; }
+  .is-waiting .a-grow { transform: scaleY(0); }
+  .is-waiting .a-move { transform: translate(var(--dx, 0), var(--dy, 0)); }
+  .is-waiting .a-tint { fill: var(--from); color: var(--from); }
+  .is-rewinding * { transition: none !important; }
+
+  /* ---- Case study scenes ---- */
+  /* Dots fill in one by one. --i is each dot's position, set in dots.html */
+  .dots i { transition: background-color 0.3s ease calc(var(--i) * 18ms); }
+  .is-waiting .dots i, .dots.is-waiting i { background: var(--dot-off); }
+  /* Bars grow from the left */
+  .bar i { transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 0.15s); transform-origin: left; }
+  .is-waiting .bar i { transform: scaleX(0); }
+  /* The river flows down to the next event. clip-path hides what lies outside
+     a rectangle, and here the rectangle's lower edge moves down. */
+  .river-bend { transition: clip-path 1.2s ease-in-out; clip-path: inset(0 -50% 0 -50%); }
+  .is-waiting .river-bend { clip-path: inset(0 -50% 100% -50%); }
+  .river-stop { transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.6, 1) 0.45s; }
+  .is-waiting .river-stop { transform: translate(-50%, -50%) scale(0); }
+  /* The stage line fills up to where the technology has got to */
+  .stage ol::after { transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s; }
+  .stage.is-waiting ol::after { transform: scale(var(--start-x), var(--start-y)); }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
@@ -1043,3 +1049,365 @@ fieldset:has([data-other]:checked) .other-text { display: grid; }
 .looks small { display: block; font-size: 0.88rem; line-height: 1.35; }
 .swatches { display: flex; margin: 0.15rem 0 0.25rem; border-radius: 0.5rem; overflow: hidden; }
 .swatches i { flex: 1; height: 1.35rem; }
+
+/* =====================================================================
+   14. CASE STUDY STORIES
+   templates/case_study.html is the frame. Each scene has its own template in
+   templates/scenes/ and a matching block here.
+   ===================================================================== */
+
+/* ---- Opening ---- */
+.story-head {
+  position: relative;
+  background: radial-gradient(circle at 100% 100%, var(--sky-low), transparent 55%) var(--sky);
+  color: var(--sky-text);
+  padding: clamp(2rem, 5vw, 4rem) 0 clamp(6rem, 11vw, 9rem);
+}
+.story-head--care { background: var(--deep); color: var(--deep-text); }
+.story-head-inner { display: grid; gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.story-head h1 { color: inherit; text-wrap: balance; font-size: calc(var(--display-scale) * clamp(2.9rem, 6.4vw, 5rem)); }
+.story-head .kicker, .story-head .kicker a { color: inherit; }
+.story-head .kicker a { text-underline-offset: 0.25em; }
+.story-head .lede { font-size: clamp(1.2rem, 1.8vw, 1.4rem); max-width: 34rem; }
+.story-facts { margin: 0; display: grid; gap: 0.5rem; }
+.story-facts div { display: grid; grid-template-columns: 4.5rem 1fr; }
+.story-facts dt { font-weight: 700; }
+.story-facts dd { margin: 0; }
+.story-picture img, .story-picture .art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 7rem 1rem 7rem 1rem;
+}
+@media (min-width: 56rem) { .story-head-inner { grid-template-columns: 1.1fr 1fr; } }
+
+/* ---- The drawings in templates/art/, in the palette's colors ---- */
+.art-sky { fill: var(--tint); }
+.art-sun { fill: var(--sun); }
+.art-far { fill: var(--hill-far); }
+.art-near { fill: color-mix(in srgb, var(--soil-near) 82%, var(--leaf)); }   /* a little lighter, so it stands out on dark headers */
+.art-river { fill: var(--river); }
+.art-water { fill: color-mix(in srgb, var(--river) 55%, var(--page)); }
+.art-page { fill: var(--page); }
+.art-dark { fill: var(--deep); color: var(--deep); }   /* color: for outlines drawn in currentColor */
+.art-leaf { fill: var(--leaf); }
+.art-leaf-dark { fill: var(--green); }
+.art-glow { fill: var(--lime); }
+
+/* ---- How far from the lab? ---- */
+.story-stage { padding-top: 1.5rem; }
+.story-stage h2 { margin: 0 0 1.75rem; font-size: calc(var(--display-scale) * 1.9rem); }
+.story-stage > p { max-width: 40rem; margin: 1.5rem 0 0; }
+/* A line of five equal steps with a stop in the middle of each. ::before is
+   the empty line and ::after the filled part. It runs from the first stop to
+   the one that was reached, which is (reached - 1) of the 4 gaps. */
+.stage ol { --gaps: calc((var(--reached) - 1) / 4); --start-x: 0; --start-y: 1; position: relative; display: flex; list-style: none; margin: 0; padding: 0; }
+.stage ol::before, .stage ol::after {
+  content: "";
+  position: absolute;
+  left: 10%; top: 0.8rem;
+  width: 80%; height: 0.6rem;
+  border-radius: 1rem;
+  background: var(--tint);
+}
+.stage ol::after { width: calc(80% * var(--gaps)); background: var(--river); transform-origin: top left; }
+.stage li { position: relative; z-index: 1; flex: 1; padding: 3rem 0.5rem 0; text-align: center; line-height: 1.3; }
+.stage li::before {                      /* the stop itself */
+  content: "";
+  position: absolute;
+  left: 50%; top: 1.1rem;
+  width: 1.5rem; height: 1.5rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3px solid var(--river);
+  background: var(--page);
+}
+.stage li.is-reached::before { background: var(--river); }
+.stage li.is-here { font-weight: 700; color: var(--heading); }
+.stage li.is-here::before { width: 2.2rem; height: 2.2rem; background: var(--lime); border-color: var(--heading); }
+/* Phones: the same line, running down */
+@media (max-width: 40rem) {
+  .stage ol { --start-x: 1; --start-y: 0; flex-direction: column; }
+  .stage ol::before, .stage ol::after { left: 0.8rem; top: 10%; width: 0.6rem; height: 80%; }
+  .stage ol::after { width: 0.6rem; height: calc(80% * var(--gaps)); }
+  .stage li { display: flex; align-items: center; min-height: 3.2rem; padding: 0 0 0 3rem; text-align: left; }
+  .stage li::before { left: 1.1rem; top: 50%; }
+}
+/* Small version, on the cards */
+.stage--small { display: flex; align-items: center; gap: 0.7rem; font-weight: 700; font-size: 0.98rem; }
+.stage-dots { display: inline-flex; gap: 0.3rem; }
+.stage-dots i { width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid var(--river); }
+.stage-dots .is-reached { background: var(--river); }
+
+/* ---- All scenes ---- */
+.scene { position: relative; padding: clamp(3rem, 7vw, 5.5rem) 0 0; }
+.scene h2, .takeaways h2 { margin: 0 0 1.5rem; font-size: calc(var(--display-scale) * clamp(2.2rem, 4.4vw, 3.4rem)); text-wrap: balance; }
+.scene h3 { font-size: calc(var(--display-scale) * 1.6rem); }
+.scene-intro { max-width: 40rem; margin: 0 0 1.75rem; font-size: 1.15rem; }
+.cite { line-height: 0; font-size: 0.72em; }
+.cite a { padding: 0 0.12em; color: inherit; text-decoration-thickness: 1px; }
+
+/* ---- Chapter: words, with a photo or one fact on alternating sides ---- */
+.chapter { display: grid; gap: 0 clamp(2rem, 6vw, 5.5rem); }
+.chapter-text { font-size: 1.15rem; max-width: 38rem; }
+.chapter-text p:first-child { margin-top: 0; }
+.chapter-aside { margin: 1rem 0 0; }
+.chapter-aside img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1rem 6rem 1rem 6rem; }
+.chapter-fact {
+  display: grid;
+  align-content: center;
+  gap: 0.8rem;
+  padding: 2.2rem clamp(1.75rem, 4vw, 3rem);
+  background: var(--soft);
+  border-radius: 5rem 1rem 5rem 1rem;
+  font-size: 1.15rem;
+}
+.chapter-fact .number { font-size: calc(var(--display-scale) * clamp(3.4rem, 6vw, 5rem)); text-wrap: balance; }
+@media (min-width: 56rem) {
+  .chapter { grid-template-columns: 1fr 1.25fr; }
+  /* The aside takes one column and spans both rows. The words take the other */
+  .chapter--aside { grid-template-columns: 1.25fr 1fr; grid-template-rows: auto 1fr; }
+  .chapter-aside { grid-column: 2; grid-row: 1 / 3; margin: 0; align-self: center; }
+  /* Every second scene of the page is mirrored */
+  .scene:nth-of-type(even) .chapter--aside { grid-template-columns: 1fr 1.25fr; }
+  .scene:nth-of-type(even) .chapter--aside > h2, .scene:nth-of-type(even) .chapter-text { grid-column: 2; }
+  .scene:nth-of-type(even) .chapter--aside .chapter-aside { grid-column: 1; }
+  .scene:nth-of-type(even) .chapter:not(.chapter--aside) .chapter-text { grid-column: auto; }
+}
+
+/* ---- Timeline: a river down the page ---- */
+.river { list-style: none; margin: 0; padding: 0; }
+.river-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 0 1.25rem;
+  padding: 1.25rem 0;
+}
+.river-bend { position: absolute; left: 0; top: 0; width: 3.5rem; height: calc(100% + 1px); overflow: visible; }
+/* non-scaling-stroke: the drawing is stretched, the width of its line is not */
+.river-bend path { fill: none; vector-effect: non-scaling-stroke; }
+.river-bank { stroke: var(--tint); stroke-width: 26px; }
+.river-water { stroke: var(--river); stroke-width: 12px; }
+.river-stop {
+  position: absolute;
+  top: 50%;
+  width: 1.6rem; height: 1.6rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 4px solid var(--heading);
+  background: var(--lime);
+}
+.river-event--left .river-stop { left: calc(3.5rem * 0.15); }
+.river-event--right .river-stop { left: calc(3.5rem * 0.85); }
+.river-event--setback .river-stop { background: var(--page); border-color: var(--brown); border-width: 6px; }
+.river-date, .river-text { grid-column: 2; margin: 0; }
+.river-date { font-weight: 700; color: var(--link); }
+.river-text h3 { margin: 0.1rem 0 0.35rem; }
+.river-text p { margin: 0; }
+@media (min-width: 56rem) {
+  /* Date on one side of the river, words on the other, taking turns */
+  .river-event { grid-template-columns: 1fr 9rem 1fr; gap: 0 1.5rem; align-items: center; padding: 1.6rem 0; }
+  .river-bend { left: calc(50% - 4.5rem); width: 9rem; }
+  .river-event--left .river-stop { left: calc(50% - 4.5rem + 9rem * 0.15); }
+  .river-event--right .river-stop { left: calc(50% - 4.5rem + 9rem * 0.85); }
+  .river-date, .river-text { grid-row: 1; }
+  .river-date { font: var(--display-weight) calc(var(--display-scale) * 2.2rem)/1.1 var(--display); font-stretch: var(--display-width); color: var(--number); }
+  .river-event--left .river-text { grid-column: 1; }
+  .river-event--left .river-date { grid-column: 3; }
+  .river-event--right .river-text { grid-column: 3; }
+  .river-event--right .river-date { grid-column: 1; text-align: right; }
+}
+
+/* ---- How it works: a drawing beside its steps, in the dark band ---- */
+.scene--how {
+  margin-top: clamp(6rem, 11vw, 9rem);
+  padding: 1rem 0 clamp(5.5rem, 10vw, 8rem);
+  background: var(--band);
+  color: var(--band-text);
+}
+.scene--how h2 { color: var(--band-text); }
+.how { display: grid; gap: 1.5rem clamp(2rem, 4vw, 4rem); }
+.how h2 { margin: 0; }
+.how-drawing {
+  position: relative;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.25rem) clamp(0.75rem, 3vw, 2.25rem) 4rem;
+  background: var(--page);
+  color: var(--text);
+  border-radius: 5rem 1rem 5rem 1rem;
+}
+.how-drawing svg { display: block; width: 100%; height: auto; }
+.replay {
+  position: absolute;
+  right: 1.5rem; bottom: 1rem;
+  padding: 0.45rem 1rem;
+  background: none;
+  border: 1.5px solid var(--link);
+  border-radius: 1rem 0.3rem 1rem 0.3rem;
+  color: var(--link);
+  font: 700 0.98rem var(--body);
+  cursor: pointer;
+}
+.replay:hover { background: var(--tint); }
+.how-drawing .replay:focus-visible { outline-color: var(--link); }
+.how-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; align-content: center; font-size: 1.12rem; }
+.how-steps li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.75rem; }
+.how-steps strong { display: block; font-size: 1.2rem; }
+.how-steps .badge { margin: 0.4rem 0 0 0.3rem; }
+@media (min-width: 60rem) {
+  .how { grid-template-columns: 1.35fr 1fr; }
+  .how h2 { grid-column: 1 / -1; }
+}
+/* Parts of the drawings */
+.how-drawing {
+  --river-pale: color-mix(in srgb, var(--river) 30%, var(--page));
+  --bug-plain: color-mix(in srgb, var(--heading) 26%, var(--page));
+  /* The real colors of the tests, the same in every palette */
+  --assay-yellow: #EBCB3E;
+  --assay-purple: #7A3F86;
+}
+.how-drawing text { text-anchor: middle; font-family: var(--body); fill: var(--heading); }
+.how-drawing .label { font-size: 23px; font-weight: 700; }
+.how-drawing .note { font-size: 20px; fill: var(--text); }
+.how-drawing .label--left { text-anchor: start; }
+.how-drawing .note--right { text-anchor: end; }
+.how-drawing .on-solid { font-size: 20px; font-weight: 700; fill: var(--page); }
+.assay-yellow { fill: var(--assay-yellow); }
+.assay-purple { fill: var(--assay-purple); }
+.water { fill: var(--river-pale); }
+.solid { fill: var(--heading); }
+.outline { fill: none; stroke: var(--heading); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.glass { fill: var(--page); stroke: var(--heading); stroke-width: 4; }
+.paper { fill: var(--soft); stroke: var(--brown); stroke-width: 3; }
+.powder { fill: var(--brown); }
+.glow { fill: var(--lime); opacity: var(--most); }
+.bug { fill: var(--heading); }
+.bug-body { fill: var(--bug-plain); color: var(--bug-plain); }
+.bug-body--has { fill: var(--leaf-dark); color: var(--leaf-dark); }
+.strand-line, .strand-rungs { fill: none; stroke: var(--link); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.strand-rungs { stroke-width: 4; stroke: var(--blue); }
+.strand-line--match { stroke: var(--green); }
+.tag { fill: var(--lime); stroke: var(--heading); stroke-width: 2.5; }
+.sugar { fill: var(--page); stroke: var(--brown); stroke-width: 3; }
+.yeast { fill: var(--sun); stroke: var(--brown); stroke-width: 2.5; }
+.brew { fill: color-mix(in srgb, var(--leaf) 75%, var(--page)); }
+.tablet { fill: var(--leaf-dark); }
+.arrow { fill: none; stroke: var(--link); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.link { stroke: var(--river); stroke-width: 4; }
+.partner { fill: var(--leaf); stroke: var(--leaf-dark); stroke-width: 4; }
+.a-gone { opacity: 0.15; }
+.a-gone--fully { opacity: 0; }
+
+/* ---- Dots you can count ---- */
+.dot-groups { display: grid; gap: 2.5rem clamp(1.75rem, 4vw, 4rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.dot-group { --dot-on: var(--river); --dot-off: color-mix(in srgb, var(--river) 16%, var(--page)); }
+.dot-group--miss { --dot-on: var(--brown); --dot-off: color-mix(in srgb, var(--brown) 22%, var(--page)); }
+.dot-group .number { margin: 0 0 0.5rem; font-size: calc(var(--display-scale) * 4rem); }
+.dot-group small { font-size: 0.5em; }
+.dot-group p:last-child { margin-bottom: 0; }
+.dots { display: flex; flex-wrap: wrap; gap: 0.35rem; max-width: 17rem; }
+.dots i { width: 1.05rem; height: 1.05rem; border-radius: 0.6rem 0.15rem 0.6rem 0.15rem; background: var(--dot-off); }
+.dots .is-on { background: var(--dot-on); }
+
+/* ---- Bars ---- */
+.bars { display: grid; gap: 1rem clamp(2rem, 6vw, 5rem); }
+.bars dl { margin: 0; display: grid; gap: 1.1rem; align-content: center; }
+.bar dt { margin-bottom: 0.3rem; }
+.bar dd { margin: 0; display: flex; align-items: center; gap: 0.75rem; padding-right: 8.5rem; }
+.bar i { flex: none; height: 2rem; min-width: 0.35rem; border-radius: 0.2rem 1rem 0.2rem 1rem; background: var(--brown); }
+.bar--ours i { background: var(--river); }
+.bar b { flex: none; margin-right: -8.5rem; font-size: 1.15rem; color: var(--heading); }
+@media (min-width: 56rem) { .bars { grid-template-columns: 1fr 1.3fr; } }
+
+/* ---- Leaves: a few numbers in different sizes ---- */
+.leaves { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); align-items: end; }
+.leaf { display: grid; align-content: center; gap: 0.5rem; padding: 1.75rem 2rem; background: var(--tint); border-radius: 4rem 0.8rem 4rem 0.8rem; }
+.leaf:nth-child(even) { background: var(--soft); border-radius: 0.8rem 4rem 0.8rem 4rem; }
+@media (min-width: 60rem) {
+  .leaf:nth-child(4n + 1) { min-height: 15rem; }
+  .leaf:nth-child(4n + 2) { min-height: 11rem; }
+  .leaf:nth-child(4n + 3) { min-height: 13rem; }
+  .leaf:nth-child(4n + 4) { min-height: 17rem; }
+}
+
+/* ---- Two lists, the second one lower than the first ---- */
+.split { display: grid; gap: 1.25rem; }
+.split-side { padding: clamp(1.75rem, 4vw, 3rem); background: var(--tint); border-radius: 5rem 1rem 5rem 1rem; }
+.split-side--right { background: var(--soft); border-radius: 1rem 5rem 1rem 5rem; }
+.scene .split h2 { font-size: calc(var(--display-scale) * 2.2rem); margin-bottom: 1.1rem; }
+.split ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+.split li { position: relative; padding-left: 1.7rem; }
+.split li::before {                      /* a small leaf for a bullet */
+  content: "";
+  position: absolute;
+  left: 0; top: 0.4em;
+  width: 0.85rem; height: 0.85rem;
+  border-radius: 0.6rem 0.1rem 0.6rem 0.1rem;
+  background: var(--green);
+}
+.split-side--right li::before { background: var(--brown); }
+@media (min-width: 52rem) {
+  .split { grid-template-columns: 1fr 1fr; align-items: start; }
+  .split-side--right { margin-top: 4rem; }
+}
+
+/* ---- Quote ---- */
+.big-quote { margin-top: 0; margin-bottom: 0; }
+.big-quote blockquote {
+  margin: 0;
+  max-width: 58rem;
+  font: var(--display-weight) calc(var(--display-scale) * clamp(2rem, 4.4vw, 3.5rem))/calc(var(--leading) + 0.12) var(--display);
+  font-stretch: var(--display-width);
+  text-wrap: balance;
+  color: var(--number);
+}
+.big-quote blockquote::before { content: "\201C"; }   /* curly quotation marks */
+.big-quote blockquote::after { content: "\201D"; }
+.big-quote figcaption { margin-top: 1.2rem; }
+.big-quote strong { display: block; color: var(--heading); font-size: 1.15rem; }
+
+/* ---- Read with care ---- */
+.care { display: grid; gap: 0.5rem 4rem; padding: clamp(1.9rem, 5vw, 3.5rem); background: var(--deep); color: var(--deep-text); border-radius: 1rem 5rem 1rem 5rem; font-size: 1.15rem; }
+.care h2 { color: var(--deep-accent); margin: 0; }
+.care p:first-child { margin-top: 0; }
+.care p:last-child { margin-bottom: 0; }
+@media (min-width: 56rem) { .care { grid-template-columns: 1fr 1.6fr; } }
+
+/* ---- What to take from this ---- */
+.takeaways { position: relative; margin-top: clamp(8rem, 14vw, 11rem); padding: 1.5rem 0 clamp(6rem, 11vw, 9rem); background: var(--deep); color: var(--deep-text); }
+.takeaways h2 { color: var(--deep-text); }
+.takeaways h3 { color: var(--deep-accent); }
+.takeaways a { color: inherit; }
+.takeaways-pair { display: grid; gap: 2rem 4rem; font-size: 1.2rem; }
+.takeaways-pair > div { padding-top: 1.1rem; border-top: 3px solid var(--deep-accent); }
+@media (min-width: 52rem) { .takeaways-pair { grid-template-columns: 1fr 1fr; } }
+
+/* ---- The other case on the same problem, and the sources ---- */
+.story-partner { padding-top: 1.5rem; }
+.story-partner a {
+  display: grid;
+  gap: 1rem 2.5rem;
+  align-items: center;
+  overflow: hidden;
+  background: var(--soft);
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 4rem 0.8rem 4rem 0.8rem;
+  transition: border-radius 0.5s, background-color 0.3s;
+}
+.story-partner a:hover { background: var(--tint); color: var(--text); border-radius: 0.8rem 4rem 0.8rem 4rem; }
+.story-partner img, .story-partner .art { display: block; width: 100%; height: 15rem; object-fit: cover; }
+.story-partner-text { display: grid; gap: 0.5rem; padding: 0.5rem 2rem 2rem; }
+.story-partner .kicker { margin: 0; }
+.story-partner-title { font: var(--display-weight) calc(var(--display-scale) * 2.4rem)/var(--leading) var(--display); font-stretch: var(--display-width); color: var(--heading); }
+@media (min-width: 52rem) {
+  .story-partner a { grid-template-columns: 1fr 1.4fr; }
+  .story-partner-text { padding: 1.5rem 2.5rem 1.5rem 0; }
+}
+.story-sources { padding-top: 3.5rem; }
+.story-sources h2 { margin-top: 0; }
+.story-sources ol { padding-left: 1.6rem; columns: 26rem; column-gap: 3.5rem; font-size: 0.98rem; }
+.story-sources li { break-inside: avoid; margin-bottom: 0.8rem; overflow-wrap: break-word; scroll-margin-top: 7rem; }
+.story-sources li:target { background: var(--tint); box-shadow: 0 0 0 0.4rem var(--tint); border-radius: 0.2rem; }

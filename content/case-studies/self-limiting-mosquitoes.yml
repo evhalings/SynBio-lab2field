@@ -1,0 +1,140 @@
+order: 6
+title: Mosquitoes built to disappear
+problem: mosquitoes
+summary: Engineered males whose daughters never grow up. Approved in Brazil, on trial in Djibouti, and argued over along the way.
+lede: These mosquitoes do the opposite of a gene drive. Stop releasing them, and their gene fades away. That makes them easier to approve, and means someone has to keep paying.
+where: Brazil and Djibouti
+when: 2011 to today
+who: The company Oxitec, now called Flyttr, with local health programs
+image_alt: Drawing of a city at dusk with rooftop water tanks and mosquitoes in the air
+stat: 88 to 96%
+stat_caption: fewer dengue mosquitoes at the peak of a company-run trial in Indaiatuba, Brazil
+stage: 4
+stage_note: >-
+  Approved for commercial use in Brazil. In Djibouti, against a malaria
+  mosquito, it is a pilot with no published results yet.
+
+story:
+  - kind: chapter
+    title: Only the females bite
+    text: |
+      A male mosquito drinks nectar. A female needs blood, and that is how
+      dengue and malaria travel. So a company releases only males, and
+      lets them find the wild females.
+
+      Their daughters inherit a gene that kills them before they grow up. Their
+      sons survive and pass it on for a few generations.[@spinner]
+
+  - kind: how
+    title: How a gene fades out
+    drawing: selflimiting
+    alt: "Animation: the share of males carrying the gene halves with every generation after releases stop"
+    steps:
+      - "**Release.** Engineered males mate with wild females."
+      - "**Daughters die young.** Fewer females, fewer bites, fewer eggs."
+      - "**Then it fades.** Once releases stop, simple inheritance halves the gene in each generation. The chart shows that rule, not field data."
+
+  - kind: bars
+    title: Do the numbers drop?
+    text: Drop in dengue mosquitoes compared with places without releases. These trials counted mosquitoes. They did not measure whether fewer people fell ill, and company staff are among the authors of both.
+    max: 100
+    rows:
+      - label: "Juazeiro, first version, counting adults[@carvalho]"
+        value: 95
+        shown: 95%
+      - label: "Juazeiro, first version, counting eggs[@carvalho]"
+        value: 81
+        shown: 81%
+      - label: "Indaiatuba, newer version, best four weeks[@spinner]"
+        value: 96
+        shown: 88 to 96%
+        tone: ours
+      - label: "Indaiatuba, newer version, whole season[@spinner]"
+        value: 81
+        shown: 72 to 81%
+        tone: ours
+
+  - kind: timeline
+    title: The argument in Jacobina
+    events:
+      - date: 2013 to 2015
+        title: 450,000 males a week
+        text: The first version is released in the city of Jacobina for 27 months.[@evans]
+      - date: "2019"
+        title: A surprising paper
+        tone: setback
+        text: Scientists report that pieces of the released strain's DNA have turned up in local mosquitoes. Headlines talk of super mosquitoes.[@evans]
+      - date: "2020"
+        title: A formal warning on that paper
+        tone: setback
+        text: The journal adds an expression of concern. Samples were taken only during and shortly after the releases, so the study can't show that the DNA stayed. The authors themselves disagree about it.[@concern]
+      - date: "2020"
+        title: Brazil approves the newer version
+        text: National regulators clear it for release across the country.[@approval]
+
+  - kind: chapter
+    title: A malaria mosquito moves to the city
+    text: |
+      In 2012 a mosquito from Asia turned up in Djibouti. *Anopheles stephensi*
+      breeds in city water tanks, and the country had almost beaten malaria.
+
+      Djibouti's government went to the company for help.[@independent] The first males were released in the Ambouli district in May
+      2024.[@allafrica] A local production unit opened in November
+      2025.[@djibouti]
+    number: 27 → 73,000
+    caption: malaria cases a year in Djibouti, 2012 and 2020[@who]
+
+  - kind: split
+    left:
+      title: Why people choose it
+      points:
+        - It targets one species, with no insecticide
+        - It fades out when releases stop, so a mistake isn't permanent
+        - "Djibouti's health ministry runs the program on the ground[@independent]"
+    right:
+      title: What to ask
+      points:
+        - Who pays for releases every season, and what happens when they stop?
+        - Where are the results on disease, not only on mosquitoes?
+        - Who checks the numbers besides the company that sells it?
+
+takeaways:
+  researchers: |
+    Building in an ending made this easier to approve. It doesn't end the need
+    for independent data, as Jacobina showed.
+  practitioners: |
+    This is closer to a service than a one-time fix. Before signing, ask for
+    results measured by someone else, and a budget for year five.
+
+sources:
+  spinner:
+    text: "Spinner et al. (2022). New self-sexing Aedes aegypti strain eliminates barriers to scalable and sustainable vector control for governments and communities in dengue-prone environments. Frontiers in Bioengineering and Biotechnology."
+    url: https://doi.org/10.3389/fbioe.2022.975786
+    note: Written by the company.
+  carvalho:
+    text: "Carvalho et al. (2015). Suppression of a field population of Aedes aegypti in Brazil by sustained release of transgenic male mosquitoes. PLOS Neglected Tropical Diseases."
+    url: https://doi.org/10.1371/journal.pntd.0003864
+    note: Some authors worked for the company.
+  evans:
+    text: "Evans et al. (2019). Transgenic Aedes aegypti mosquitoes transfer genes into a natural population. Scientific Reports."
+    url: https://doi.org/10.1038/s41598-019-49660-6
+    note: Read it together with the next source.
+  concern:
+    text: "Editorial expression of concern on Evans et al. (2020). Scientific Reports."
+    url: https://doi.org/10.1038/s41598-020-62398-w
+  approval:
+    text: "Oxitec (2020). Announcement of full biosafety approval in Brazil."
+    url: https://pressat.co.uk/releases/oxitecs-new-friendly-aedes-aegypti-mosquito-technology-receives-full-biosafety-approval-in-brazil-5e25bb9fe634f57bf4a5ca5293d42116/
+    note: A company press release.
+  who:
+    text: "World Health Organization. Mosquito on the move."
+    url: https://www.who.int/news-room/feature-stories/detail/mosquito-on-the-move
+  allafrica:
+    text: "allAfrica (2024). On the first release in Djibouti."
+    url: https://allafrica.com/stories/202405240409.html
+  independent:
+    text: "The Independent (2025). On the mosquito factory in Djibouti."
+    url: https://ca.news.yahoo.com/mosquito-factory-breeding-genetically-engineered-142225341.html
+  djibouti:
+    text: "Geographical (2025). East Africa is fighting back against malaria."
+    url: https://geographical.co.uk/science-environment/east-africa-is-fighting-back-against-malaria-heres-how

@@ -1,50 +1,90 @@
 {% extends "base.html" %}
+{% import "_water.html" as water with context %}
+{% import "_story_bits.html" as bits with context %}
 {% block title %}{{ study.title }} · {% endblock %}
+{% block main_class %}story{% endblock %}
+
+{% block hero %}
+<div class="story-head{% if study.care %} story-head--care{% endif %}">
+  <div class="wide story-head-inner">
+    <div>
+      <p class="kicker"><a href="{{ base_url }}/case-studies/index.html#{{ study.problem.id }}">{{ study.problem.title }}</a></p>
+      <h1>{{ study.title }}</h1>
+      <div class="rule"></div>
+      <p class="lede">{{ study.lede }}</p>
+      <dl class="story-facts">
+        <div><dt>Where</dt><dd>{{ study.where }}</dd></div>
+        <div><dt>When</dt><dd>{{ study.when }}</dd></div>
+        <div><dt>Who</dt><dd>{{ study.who }}</dd></div>
+      </dl>
+    </div>
+    <div class="story-picture">{{ bits.picture(study) }}</div>
+  </div>
+  {{ water.edge("page") }}
+</div>
+{% endblock %}
 
 {% block content %}
-<p class="kicker"><a href="{{ base_url }}/case-studies/index.html">&larr; All case studies</a></p>
+<!-- How far has it come? -->
+<section class="wide story-stage">
+  <h2>How far from the lab?</h2>
+  {{ bits.stage(study) }}
+  <p>{{ study.stage_note | safe }}</p>
+</section>
 
-<header class="case-head">
-  {# Icon well: a colored circle holding the case's icon. `well` picks the
-     color (mist / sand / dark). Icons are decorative, so alt="" #}
-  <div class="icon-well icon-well--{{ study.well }}">
-    {% if study.icon_recolor %}
-    {# A black drawing: used as a stencil so it takes the palette's color #}
-    <span class="icon" style="-webkit-mask-image: url({{ base_url }}/static/img/{{ study.icon }}); mask-image: url({{ base_url }}/static/img/{{ study.icon }})"></span>
-    {% else %}
-    <img src="{{ base_url }}/static/img/{{ study.icon }}" alt="">
+{# The story itself. Each scene is drawn by templates/scenes/<kind>.html, which
+   can use `scene` (this scene's fields) and `loop` (its position). #}
+{% for scene in study.story %}
+<section class="scene scene--{{ scene.kind }}">
+  {% include "scenes/" ~ scene.kind ~ ".html" %}
+</section>
+{% endfor %}
+
+<!-- What to remember, one side per audience -->
+<section class="takeaways">
+  {{ water.top("deep") }}
+  <div class="wide">
+    <h2>What to take from this</h2>
+    <div class="takeaways-pair">
+      <div><h3>If you build the technology</h3>{{ study.takeaways.researchers | safe }}</div>
+      <div><h3>If you work where it would be used</h3>{{ study.takeaways.practitioners | safe }}</div>
+    </div>
+  </div>
+  {{ water.edge("page") }}
+</section>
+
+{# The other case that tackles the same problem (found by stories.py) #}
+{% if study.partner %}
+<section class="wide story-partner">
+  <a href="{{ base_url }}/case-studies/{{ study.partner.slug }}.html">
+    <span class="story-partner-picture">{{ bits.picture(study.partner) }}</span>
+    <span class="story-partner-text">
+      <span class="kicker">Same problem, a different approach</span>
+      <span class="story-partner-title">{{ study.partner.title }}</span>
+      <span>{{ study.partner.summary }}</span>
+    </span>
+  </a>
+</section>
+{% endif %}
+
+<section class="wide story-sources">
+  <h2>Sources</h2>
+  <ol>
+    {% for s in study.sources %}
+    <li id="source-{{ loop.index }}"><a href="{{ s.url }}">{{ s.text }}</a>{% if s.note %} <span>{{ s.note }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</section>
+
+{# prev / next were added to each study by stories.py; None means no neighbor #}
+<nav class="wide" aria-label="More case studies">
+  <div class="case-pager">
+    {% if study.prev %}
+    <a class="prev" href="{{ base_url }}/case-studies/{{ study.prev.slug }}.html">&larr; {{ study.prev.title }}</a>
+    {% endif %}
+    {% if study.next %}
+    <a class="next" href="{{ base_url }}/case-studies/{{ study.next.slug }}.html">{{ study.next.title }} &rarr;</a>
     {% endif %}
   </div>
-  <div>
-    <p class="kicker">{{ study.label }}</p>
-    <h1>{{ study.title }}</h1>
-  </div>
-</header>
-<div class="rule"></div>
-
-{% if study.meta %}<p class="case-meta">{{ study.meta }}</p>{% endif %}
-{% if study.lede %}<p class="lede">{{ study.lede }}</p>{% endif %}
-
-<div class="prose">
-  {{ study.html | safe }}
-
-  {# `sources` in the front matter: where this page's numbers come from #}
-  {% if study.sources %}
-  <h2>Sources</h2>
-  <ul class="sources">
-    {% for s in study.sources %}<li><a href="{{ s.url }}">{{ s.text }}</a></li>
-    {% endfor %}
-  </ul>
-  {% endif %}
-</div>
-
-{# prev / next were added to each study by build.py; None means no neighbor #}
-<nav class="case-pager" aria-label="More case studies">
-  {% if study.prev %}
-  <a class="prev" href="{{ base_url }}/case-studies/{{ study.prev.slug }}.html">&larr; {{ study.prev.title }}</a>
-  {% endif %}
-  {% if study.next %}
-  <a class="next" href="{{ base_url }}/case-studies/{{ study.next.slug }}.html">{{ study.next.title }} &rarr;</a>
-  {% endif %}
 </nav>
 {% endblock %}

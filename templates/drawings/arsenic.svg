@@ -1,0 +1,16 @@
+{# Four vials. The number is arsenic in micrograms per liter, `glow` is how
+   brightly the vial ends up, from 0 to 1 (an illustration, not data) #}
+{% for vial in [{"level": 0, "glow": 0.05}, {"level": 10, "glow": 0.3}, {"level": 50, "glow": 0.6}, {"level": 200, "glow": 1}] %}
+<g transform="translate({{ 45 + loop.index0 * 140 }} 0)">
+  <circle class="a-fade glow" style="--d: {{ 1 + loop.index0 * 0.5 }}s; --most: {{ vial.glow * 0.55 }}" cx="45" cy="185" r="{{ 60 + vial.glow * 25 }}"/>
+  <rect class="glass" x="10" y="90" width="70" height="170" rx="16"/>
+  <rect class="water a-grow" style="--d: 0.2s" x="16" y="130" width="58" height="124" rx="11"/>
+  <rect class="a-fade glow" style="--d: {{ 1 + loop.index0 * 0.5 }}s; --most: {{ vial.glow }}" x="16" y="130" width="58" height="124" rx="11"/>
+  {% for x, y, turn in [(32, 160, 20), (56, 178, -30), (34, 205, -10), (57, 228, 35)] %}
+  <rect class="bug" x="{{ x - 9 }}" y="{{ y - 4 }}" width="18" height="8" rx="4" transform="rotate({{ turn }} {{ x }} {{ y }})"/>
+  {% endfor %}
+  <rect class="solid" x="20" y="72" width="50" height="22" rx="5"/>
+  <text class="label" x="45" y="300">{{ vial.level }}</text>
+</g>
+{% endfor %}
+<text class="note" x="300" y="345">micrograms of arsenic per liter</text>

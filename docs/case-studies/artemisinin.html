@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>The malaria drug brewed by yeast · Anneal: From Lab to Field</title>
+  <meta name="description" content="An initiative connecting synthetic biology and global development.">
+
+  <!-- What messaging apps and social sites show when someone shares a link -->
+  <meta property="og:title" content="The malaria drug brewed by yeast · Anneal: From Lab to Field">
+  <meta property="og:description" content="An initiative connecting synthetic biology and global development.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts: chosen in content/themes.yml.
+       preconnect warms up the connection to Google before the CSS asks for fonts.
+       display=swap shows fallback text immediately instead of blank text. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Yellowtail&display=swap" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="/SynBio-lab2field/static/css/look.css?v=f8ad6c63">
+  <link rel="stylesheet" href="/SynBio-lab2field/static/css/style.css?v=f8ad6c63">
+  
+  <!-- defer: download now, run after the page has been read -->
+  <script src="/SynBio-lab2field/static/js/site.js?v=f8ad6c63" defer></script>
+  
+</head>
+<body class="inner">
+  <!-- Skip link: invisible until a keyboard user tabs to it, then lets them
+       jump past the nav straight to the content. -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wide header-inner">
+      <a class="site-title" href="/SynBio-lab2field/index.html">Anneal</a>
+      <!-- Phones only: opens and closes the menu (static/js/site.js).
+           It stays hidden until that script runs, so the menu can never be
+           stuck closed. -->
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+      <nav id="menu" aria-label="Main">
+        <ul class="nav-list">
+          
+          <li><a href="/SynBio-lab2field/researchers.html">For researchers</a></li>
+          
+          <li><a href="/SynBio-lab2field/practitioners.html">For practitioners</a></li>
+          
+          <li><a href="/SynBio-lab2field/case-studies/index.html">Case studies</a></li>
+          
+          <li><a href="/SynBio-lab2field/about.html">About</a></li>
+          
+          <li><a class="button button--lime" href="/SynBio-lab2field/connect.html">Join the web</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Full-width band at the top of the page. It sits outside <main> because
+       most pages limit <main> to a readable column. -->
+  
+<div class="story-head">
+  <div class="wide story-head-inner">
+    <div>
+      <p class="kicker"><a href="/SynBio-lab2field/case-studies/index.html#medicines">Making medicines and vaccines</a></p>
+      <h1>The malaria drug brewed by yeast</h1>
+      <div class="rule"></div>
+      <p class="lede">Synthetic biology's first big medicine worked in every technical sense. Then the farmers' version got cheaper.</p>
+      <dl class="story-facts">
+        <div><dt>Where</dt><dd>Berkeley, California, and Garessio, Italy</dd></div>
+        <div><dt>When</dt><dd>2004 to 2016</dd></div>
+        <div><dt>Who</dt><dd>UC Berkeley, Amyris, PATH and the drug company Sanofi, funded by the Gates Foundation</dd></div>
+      </dl>
+    </div>
+    <div class="story-picture">
+
+<svg class="art" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a field of sweet wormwood with a steel brewing tank behind it">
+  
+<rect class="art-sky" width="640" height="440"/>
+<circle class="art-sun" cx="120" cy="100" r="50"/>
+<path class="art-far" d="M0 245 Q170 180 340 235 T640 205 V440 H0 Z"/>
+<g class="art-dark"><path d="M412 300 V330 H428 V300 Z M532 300 V330 H548 V300 Z M470 62 H490 V92 H470 Z"/></g>
+<path class="art-page" d="M395 120 Q480 60 565 120 V275 Q480 335 395 275 Z"/>
+<path class="art-river" d="M395 170 Q440 158 480 170 T565 170 V275 Q480 335 395 275 Z"/>
+<g class="art-page"><ellipse cx="430" cy="205" rx="14" ry="11"/><circle cx="443" cy="197" r="6"/><ellipse cx="475" cy="225" rx="14" ry="11"/><circle cx="488" cy="217" r="6"/><ellipse cx="525" cy="208" rx="14" ry="11"/><circle cx="538" cy="200" r="6"/><ellipse cx="450" cy="255" rx="14" ry="11"/><circle cx="463" cy="247" r="6"/><ellipse cx="505" cy="262" rx="14" ry="11"/><circle cx="518" cy="254" r="6"/></g>
+<path class="art-near" d="M0 310 Q200 285 400 318 T640 305 V440 H0 Z"/>
+
+<g transform="translate(70 330) scale(0.8)">
+  <path class="art-dark" d="M0 10 V-95" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  <path class="art-leaf" d="M0 -4 Q46 -34 50 -10 Q24 2 0 -4 Q-24 2 -50 -10 Q-46 -34 0 -4 Z"/><path class="art-leaf-dark" d="M0 -22 Q39 -52 42 -28 Q24 -16 0 -22 Q-24 -16 -42 -28 Q-39 -52 0 -22 Z"/><path class="art-leaf" d="M0 -40 Q32 -70 34 -46 Q24 -34 0 -40 Q-24 -34 -34 -46 Q-32 -70 0 -40 Z"/><path class="art-leaf-dark" d="M0 -58 Q25 -88 26 -64 Q24 -52 0 -58 Q-24 -52 -26 -64 Q-25 -88 0 -58 Z"/><path class="art-leaf" d="M0 -76 Q18 -106 18 -82 Q24 -70 0 -76 Q-24 -70 -18 -82 Q-18 -106 0 -76 Z"/>
+</g>
+
+<g transform="translate(190 325) scale(0.8)">
+  <path class="art-dark" d="M0 10 V-95" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  <path class="art-leaf" d="M0 -4 Q46 -34 50 -10 Q24 2 0 -4 Q-24 2 -50 -10 Q-46 -34 0 -4 Z"/><path class="art-leaf-dark" d="M0 -22 Q39 -52 42 -28 Q24 -16 0 -22 Q-24 -16 -42 -28 Q-39 -52 0 -22 Z"/><path class="art-leaf" d="M0 -40 Q32 -70 34 -46 Q24 -34 0 -40 Q-24 -34 -34 -46 Q-32 -70 0 -40 Z"/><path class="art-leaf-dark" d="M0 -58 Q25 -88 26 -64 Q24 -52 0 -58 Q-24 -52 -26 -64 Q-25 -88 0 -58 Z"/><path class="art-leaf" d="M0 -76 Q18 -106 18 -82 Q24 -70 0 -76 Q-24 -70 -18 -82 Q-18 -106 0 -76 Z"/>
+</g>
+
+<g transform="translate(310 332) scale(0.8)">
+  <path class="art-dark" d="M0 10 V-95" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  <path class="art-leaf" d="M0 -4 Q46 -34 50 -10 Q24 2 0 -4 Q-24 2 -50 -10 Q-46 -34 0 -4 Z"/><path class="art-leaf-dark" d="M0 -22 Q39 -52 42 -28 Q24 -16 0 -22 Q-24 -16 -42 -28 Q-39 -52 0 -22 Z"/><path class="art-leaf" d="M0 -40 Q32 -70 34 -46 Q24 -34 0 -40 Q-24 -34 -34 -46 Q-32 -70 0 -40 Z"/><path class="art-leaf-dark" d="M0 -58 Q25 -88 26 -64 Q24 -52 0 -58 Q-24 -52 -26 -64 Q-25 -88 0 -58 Z"/><path class="art-leaf" d="M0 -76 Q18 -106 18 -82 Q24 -70 0 -76 Q-24 -70 -18 -82 Q-18 -106 0 -76 Z"/>
+</g>
+
+<g transform="translate(125 415) scale(1.15)">
+  <path class="art-dark" d="M0 10 V-95" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  <path class="art-leaf" d="M0 -4 Q46 -34 50 -10 Q24 2 0 -4 Q-24 2 -50 -10 Q-46 -34 0 -4 Z"/><path class="art-leaf-dark" d="M0 -22 Q39 -52 42 -28 Q24 -16 0 -22 Q-24 -16 -42 -28 Q-39 -52 0 -22 Z"/><path class="art-leaf" d="M0 -40 Q32 -70 34 -46 Q24 -34 0 -40 Q-24 -34 -34 -46 Q-32 -70 0 -40 Z"/><path class="art-leaf-dark" d="M0 -58 Q25 -88 26 -64 Q24 -52 0 -58 Q-24 -52 -26 -64 Q-25 -88 0 -58 Z"/><path class="art-leaf" d="M0 -76 Q18 -106 18 -82 Q24 -70 0 -76 Q-24 -70 -18 -82 Q-18 -106 0 -76 Z"/>
+</g>
+
+<g transform="translate(285 418) scale(1.15)">
+  <path class="art-dark" d="M0 10 V-95" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  <path class="art-leaf" d="M0 -4 Q46 -34 50 -10 Q24 2 0 -4 Q-24 2 -50 -10 Q-46 -34 0 -4 Z"/><path class="art-leaf-dark" d="M0 -22 Q39 -52 42 -28 Q24 -16 0 -22 Q-24 -16 -42 -28 Q-39 -52 0 -22 Z"/><path class="art-leaf" d="M0 -40 Q32 -70 34 -46 Q24 -34 0 -40 Q-24 -34 -34 -46 Q-32 -70 0 -40 Z"/><path class="art-leaf-dark" d="M0 -58 Q25 -88 26 -64 Q24 -52 0 -58 Q-24 -52 -26 -64 Q-25 -88 0 -58 Z"/><path class="art-leaf" d="M0 -76 Q18 -106 18 -82 Q24 -70 0 -76 Q-24 -70 -18 -82 Q-18 -106 0 -76 Z"/>
+</g>
+
+<g transform="translate(445 415) scale(1.15)">
+  <path class="art-dark" d="M0 10 V-95" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  <path class="art-leaf" d="M0 -4 Q46 -34 50 -10 Q24 2 0 -4 Q-24 2 -50 -10 Q-46 -34 0 -4 Z"/><path class="art-leaf-dark" d="M0 -22 Q39 -52 42 -28 Q24 -16 0 -22 Q-24 -16 -42 -28 Q-39 -52 0 -22 Z"/><path class="art-leaf" d="M0 -40 Q32 -70 34 -46 Q24 -34 0 -40 Q-24 -34 -34 -46 Q-32 -70 0 -40 Z"/><path class="art-leaf-dark" d="M0 -58 Q25 -88 26 -64 Q24 -52 0 -58 Q-24 -52 -26 -64 Q-25 -88 0 -58 Z"/><path class="art-leaf" d="M0 -76 Q18 -106 18 -82 Q24 -70 0 -76 Q-24 -70 -18 -82 Q-18 -106 0 -76 Z"/>
+</g>
+
+<g transform="translate(590 410) scale(1.15)">
+  <path class="art-dark" d="M0 10 V-95" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  <path class="art-leaf" d="M0 -4 Q46 -34 50 -10 Q24 2 0 -4 Q-24 2 -50 -10 Q-46 -34 0 -4 Z"/><path class="art-leaf-dark" d="M0 -22 Q39 -52 42 -28 Q24 -16 0 -22 Q-24 -16 -42 -28 Q-39 -52 0 -22 Z"/><path class="art-leaf" d="M0 -40 Q32 -70 34 -46 Q24 -34 0 -40 Q-24 -34 -34 -46 Q-32 -70 0 -40 Z"/><path class="art-leaf-dark" d="M0 -58 Q25 -88 26 -64 Q24 -52 0 -58 Q-24 -52 -26 -64 Q-25 -88 0 -58 Z"/><path class="art-leaf" d="M0 -76 Q18 -106 18 -82 Q24 -70 0 -76 Q-24 -70 -18 -82 Q-18 -106 0 -76 Z"/>
+</g>
+
+</svg>
+
+</div>
+  </div>
+  
+<svg class="wave" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--page)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
+</div>
+
+
+  
+  <main id="main" class="story">
+    
+<!-- How far has it come? -->
+<section class="wide story-stage">
+  <h2>How far from the lab?</h2>
+  
+<div class="stage" data-reveal style="--reached: 4">
+  
+  <ol>
+    
+    <li class="is-reached">Works in a lab</li>
+    
+    <li class="is-reached">Made or tested in the region</li>
+    
+    <li class="is-reached">Tried in the field</li>
+    
+    <li class="is-reached is-here" aria-current="step">Approved and used</li>
+    
+    <li class="">Routine</li>
+    
+  </ol>
+  
+</div>
+
+  <p>Approved, manufactured and shipped to patients. Production then stopped in 2015 because the plant was cheaper. We could not confirm its status today.</p>
+</section>
+
+
+
+<section class="scene scene--chapter">
+  
+
+<div class="wide chapter chapter--aside">
+  <h2>A medicine that grows in a field</h2>
+  <div class="chapter-text"><p>The best malaria treatments depend on artemisinin, which comes from sweet
+wormwood. From planting to finished ingredient takes about a year.</p>
+<p>Farmers plant when prices are high and stop when they crash. So the supply
+swings between shortage and glut.<sup class="cite"><a href="#source-1" aria-label="Source 1">1</a></sup></p></div>
+  
+  <div class="chapter-aside chapter-fact">
+    <span class="number">$350 → $1,000+</span>
+    <span>per kilogram, the jump in artemisinin's price during the 2004 shortage. By 2007 it was near $200.<sup class="cite"><a href="#source-1" aria-label="Source 1">1</a></sup></span>
+  </div>
+  
+</div>
+</section>
+
+<section class="scene scene--how">
+  
+
+
+<svg class="wave wave--top" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--band)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
+<div class="wide how">
+  <h2>How to brew a plant's chemistry</h2>
+  <figure class="how-drawing" data-reveal>
+    <svg viewBox="0 0 600 380" role="img" aria-label="Animation: sugar goes into a tank of yeast, the yeast makes artemisinic acid, and chemists turn it into medicine">
+      
+
+<rect class="sugar" x="45" y="175" width="24" height="24" rx="4" transform="rotate(0 57 187)"/>
+
+<rect class="sugar" x="75" y="190" width="24" height="24" rx="4" transform="rotate(17 87 202)"/>
+
+<rect class="sugar" x="55" y="210" width="24" height="24" rx="4" transform="rotate(34 67 222)"/>
+
+<rect class="sugar" x="88" y="160" width="24" height="24" rx="4" transform="rotate(51 100 172)"/>
+
+<text class="label" x="80" y="300">Sugar</text>
+<path class="arrow a-fade" style="--d: 0.4s" d="M135 190 H185 M172 178 L186 190 L172 202"/>
+
+<clipPath id="tank"><path d="M212 70 Q290 35 368 70 V240 Q290 275 212 240 Z"/></clipPath>
+<path class="glass" d="M212 70 Q290 35 368 70 V240 Q290 275 212 240 Z"/>
+<g clip-path="url(#tank)">
+  <rect class="a-tint brew" style="--d: 1.2s; --from: var(--river-pale)" x="205" y="110" width="170" height="170"/>
+  
+  <g class="a-fade" style="--d: 0.8s"><ellipse class="yeast" cx="240" cy="150" rx="15" ry="12"/><circle class="yeast" cx="254" cy="141" r="6"/></g>
+  
+  <g class="a-fade" style="--d: 0.92s"><ellipse class="yeast" cx="285" cy="140" rx="15" ry="12"/><circle class="yeast" cx="299" cy="131" r="6"/></g>
+  
+  <g class="a-fade" style="--d: 1.04s"><ellipse class="yeast" cx="330" cy="158" rx="15" ry="12"/><circle class="yeast" cx="344" cy="149" r="6"/></g>
+  
+  <g class="a-fade" style="--d: 1.1600000000000001s"><ellipse class="yeast" cx="255" cy="195" rx="15" ry="12"/><circle class="yeast" cx="269" cy="186" r="6"/></g>
+  
+  <g class="a-fade" style="--d: 1.28s"><ellipse class="yeast" cx="305" cy="188" rx="15" ry="12"/><circle class="yeast" cx="319" cy="179" r="6"/></g>
+  
+  <g class="a-fade" style="--d: 1.4s"><ellipse class="yeast" cx="343" cy="205" rx="15" ry="12"/><circle class="yeast" cx="357" cy="196" r="6"/></g>
+  
+  <g class="a-fade" style="--d: 1.52s"><ellipse class="yeast" cx="275" cy="230" rx="15" ry="12"/><circle class="yeast" cx="289" cy="221" r="6"/></g>
+  
+  <g class="a-fade" style="--d: 1.6400000000000001s"><ellipse class="yeast" cx="322" cy="235" rx="15" ry="12"/><circle class="yeast" cx="336" cy="226" r="6"/></g>
+  
+</g>
+<path class="outline" d="M212 70 Q290 35 368 70 V240 Q290 275 212 240 Z M235 250 V275 M345 250 V275"/>
+<text class="label" x="290" y="300">Yeast</text>
+<text class="note" x="290" y="330">artemisinic acid</text>
+<path class="arrow a-fade" style="--d: 2.2s" d="M392 190 H442 M429 178 L443 190 L429 202"/>
+
+<circle class="tablet a-fade" style="--d: 2.5s" cx="495" cy="140" r="17"/>
+
+<circle class="tablet a-fade" style="--d: 2.62s" cx="541" cy="140" r="17"/>
+
+<circle class="tablet a-fade" style="--d: 2.74s" cx="495" cy="186" r="17"/>
+
+<circle class="tablet a-fade" style="--d: 2.86s" cx="541" cy="186" r="17"/>
+
+<circle class="tablet a-fade" style="--d: 2.98s" cx="495" cy="232" r="17"/>
+
+<circle class="tablet a-fade" style="--d: 3.1s" cx="541" cy="232" r="17"/>
+
+<rect class="outline" x="466" y="108" width="104" height="156" rx="14"/>
+<text class="label" x="518" y="300">Medicine</text>
+<text class="note" x="518" y="330">artemisinin</text>
+    </svg>
+    <button class="replay" type="button" hidden>Play it again</button>
+  </figure>
+  <ol class="how-steps">
+    
+    <li><span class="badge" aria-hidden="true"><span>1</span></span><div><strong>Move the recipe.</strong> Scientists copied the plant's genes for the job into baker's yeast.<sup class="cite"><a href="#source-2" aria-label="Source 2">2</a></sup></div></li>
+    
+    <li><span class="badge" aria-hidden="true"><span>2</span></span><div><strong>Brew.</strong> The yeast eats sugar and makes artemisinic acid, one step short of the drug.</div></li>
+    
+    <li><span class="badge" aria-hidden="true"><span>3</span></span><div><strong>Finish.</strong> Chemists turn the acid into artemisinin, the same molecule the plant makes.<sup class="cite"><a href="#source-3" aria-label="Source 3">3</a></sup></div></li>
+    
+  </ol>
+</div>
+
+<svg class="wave" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--page)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
+</section>
+
+<section class="scene scene--timeline">
+  
+<div class="wide">
+  <h2>From a test tube to a factory</h2>
+  <ol class="river">
+    
+    
+    <li class="river-event river-event--left" data-reveal>
+      <svg class="river-bend" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="river-bank" d="M50 0 C50 28 15 22 15 50 C15 78 50 72 50 100"/>
+        <path class="river-water" d="M50 0 C50 28 15 22 15 50 C15 78 50 72 50 100"/>
+      </svg>
+      <span class="river-stop" aria-hidden="true"></span>
+      <p class="river-date">2004</p>
+      <div class="river-text">
+        <h3>A partnership with a promise</h3>
+        <p>PATH, Amyris, UC Berkeley and Sanofi team up with Gates Foundation money.<sup class="cite"><a href="#source-4" aria-label="Source 4">4</a></sup> The rights to the yeast are later given away free of charge.<sup class="cite"><a href="#source-3" aria-label="Source 3">3</a></sup></p>
+      </div>
+    </li>
+    
+    
+    <li class="river-event river-event--right" data-reveal>
+      <svg class="river-bend" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="river-bank" d="M50 0 C50 28 85 22 85 50 C85 78 50 72 50 100"/>
+        <path class="river-water" d="M50 0 C50 28 85 22 85 50 C85 78 50 72 50 100"/>
+      </svg>
+      <span class="river-stop" aria-hidden="true"></span>
+      <p class="river-date">2006 to 2013</p>
+      <div class="river-text">
+        <h3>250 times more</h3>
+        <p>The first yeast makes 100 milligrams per liter.<sup class="cite"><a href="#source-2" aria-label="Source 2">2</a></sup> Seven years later the best one makes 25 grams.<sup class="cite"><a href="#source-3" aria-label="Source 3">3</a></sup></p>
+      </div>
+    </li>
+    
+    
+    <li class="river-event river-event--left" data-reveal>
+      <svg class="river-bend" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="river-bank" d="M50 0 C50 28 15 22 15 50 C15 78 50 72 50 100"/>
+        <path class="river-water" d="M50 0 C50 28 15 22 15 50 C15 78 50 72 50 100"/>
+      </svg>
+      <span class="river-stop" aria-hidden="true"></span>
+      <p class="river-date">May 2013</p>
+      <div class="river-text">
+        <h3>Approved</h3>
+        <p>The World Health Organization accepts it for use in medicines, a month after the factory in Garessio starts commercial production.<sup class="cite"><a href="#source-4" aria-label="Source 4">4</a></sup></p>
+      </div>
+    </li>
+    
+    
+    <li class="river-event river-event--right" data-reveal>
+      <svg class="river-bend" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="river-bank" d="M50 0 C50 28 85 22 85 50 C85 78 50 72 50 100"/>
+        <path class="river-water" d="M50 0 C50 28 85 22 85 50 C85 78 50 72 50 100"/>
+      </svg>
+      <span class="river-stop" aria-hidden="true"></span>
+      <p class="river-date">August 2014</p>
+      <div class="river-text">
+        <h3>The first shipment</h3>
+        <p>1.7 million treatments leave for African countries.<sup class="cite"><a href="#source-4" aria-label="Source 4">4</a></sup></p>
+      </div>
+    </li>
+    
+    
+    <li class="river-event river-event--left river-event--setback" data-reveal>
+      <svg class="river-bend" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="river-bank" d="M50 0 C50 28 15 22 15 50 C15 78 50 72 50 100"/>
+        <path class="river-water" d="M50 0 C50 28 15 22 15 50 C15 78 50 72 50 100"/>
+      </svg>
+      <span class="river-stop" aria-hidden="true"></span>
+      <p class="river-date">2015</p>
+      <div class="river-text">
+        <h3>The tank goes quiet</h3>
+        <p>Sanofi makes none at all this year. The plant version now costs less.<sup class="cite"><a href="#source-5" aria-label="Source 5">5</a></sup></p>
+      </div>
+    </li>
+    
+    
+    <li class="river-event river-event--right river-event--setback" data-reveal>
+      <svg class="river-bend" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="river-bank" d="M50 0 C50 28 85 22 85 50 C85 78 50 72 50 100"/>
+        <path class="river-water" d="M50 0 C50 28 85 22 85 50 C85 78 50 72 50 100"/>
+      </svg>
+      <span class="river-stop" aria-hidden="true"></span>
+      <p class="river-date">2016</p>
+      <div class="river-text">
+        <h3>Factory for sale</h3>
+        <p>The Garessio plant is being sold to another company, Huvepharma, which says it plans to start again.<sup class="cite"><a href="#source-5" aria-label="Source 5">5</a></sup></p>
+      </div>
+    </li>
+    
+  </ol>
+</div>
+</section>
+
+<section class="scene scene--bars">
+  
+<div class="wide bars">
+  <div>
+    <h2>The numbers that decided it</h2>
+    <p class="scene-intro">Price per kilogram around 2016. Sanofi had promised to make neither a profit nor a loss.<sup class="cite"><a href="#source-5" aria-label="Source 5">5</a></sup></p>
+  </div>
+  <dl data-reveal>
+    
+    <div class="bar" style="--i: 0">
+      <dt>From the plant</dt>
+      <dd><i style="width: 62.5%"></i><b>under $250</b></dd>
+    </div>
+    
+    <div class="bar bar--ours" style="--i: 1">
+      <dt>From yeast</dt>
+      <dd><i style="width: 100.0%"></i><b>$350 to $400</b></dd>
+    </div>
+    
+  </dl>
+</div>
+</section>
+
+<section class="scene scene--chapter">
+  
+
+<div class="wide chapter chapter--aside">
+  <h2>So did it fail?</h2>
+  <div class="chapter-text"><p>It depends on what you wanted. As a replacement for farmers, yes. Rival drug
+makers were also slow to buy from a competitor, and better testing meant
+fewer people were treated without need.<sup class="cite"><a href="#source-5" aria-label="Source 5">5</a></sup></p>
+<p>As a safety net, PATH calls it a success: a second source helped keep
+prices steady.<sup class="cite"><a href="#source-4" aria-label="Source 4">4</a></sup> That still matters. PATH says 97% of
+the plant artemisinin used in global health supply comes from a single
+country.<sup class="cite"><a href="#source-4" aria-label="Source 4">4</a></sup></p></div>
+  
+  <div class="chapter-aside chapter-fact">
+    <span class="number">10%</span>
+    <span>of demand, about, was met by the yeast version over its first years<sup class="cite"><a href="#source-5" aria-label="Source 5">5</a></sup></span>
+  </div>
+  
+</div>
+</section>
+
+<section class="scene scene--split">
+  
+<div class="wide split">
+  <div class="split-side">
+    <h2>What went right</h2>
+    <ul><li>One partner for each job, from discovery to factory</li><li>Rights to the yeast given free of charge</li><li>The same molecule as before, so doctors had nothing new to learn</li></ul>
+  </div>
+  <div class="split-side split-side--right">
+    <h2>What went wrong</h2>
+    <ul><li>The price target was set during a shortage, and the shortage ended</li><li>The buyers were the manufacturer's competitors</li><li>Nobody was paid for keeping a backup ready</li></ul>
+  </div>
+</div>
+</section>
+
+
+<!-- What to remember, one side per audience -->
+<section class="takeaways">
+  
+<svg class="wave wave--top" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--deep)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
+  <div class="wide">
+    <h2>What to take from this</h2>
+    <div class="takeaways-pair">
+      <div><h3>If you build the technology</h3>You aren't competing with today's price. You are competing with the price the
+old way can reach by the time you are ready.</div>
+      <div><h3>If you work where it would be used</h3>A second source is a kind of insurance. If it matters, someone has to pay for
+it in the years when it looks unnecessary.</div>
+    </div>
+  </div>
+  
+<svg class="wave" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--page)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
+</section>
+
+
+
+<section class="wide story-partner">
+  <a href="/SynBio-lab2field/case-studies/mrna-hub.html">
+    <span class="story-partner-picture">
+
+<svg class="art" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of vaccine vials in front of a flat-topped mountain and the sea">
+  
+<rect class="art-sky" width="640" height="440"/>
+<circle class="art-sun" cx="530" cy="95" r="48"/>
+<path class="art-far" d="M0 290 L70 250 L125 145 Q135 128 160 130 L430 124 Q452 124 460 142 L515 235 L590 200 L640 240 V330 H0 Z"/>
+<path class="art-page" opacity="0.75" d="M120 152 Q130 118 175 126 T290 116 T410 118 Q455 112 464 150 Q440 138 410 146 T300 142 T190 148 Q150 140 120 152 Z"/>
+<path class="art-river" d="M0 285 Q110 268 220 285 T440 285 T640 280 V440 H0 Z"/>
+<path class="art-near" d="M0 372 Q160 345 330 372 T640 362 V440 H0 Z"/>
+
+<g transform="translate(150 280)">
+  <rect class="art-dark" x="20" y="-34" width="52" height="24" rx="5"/>
+  <rect class="art-page" x="26" y="-12" width="40" height="16"/>
+  <rect class="art-page" y="2" width="92" height="128" rx="16"/>
+  <rect class="art-water" x="8" y="51.2" width="76" height="70.8" rx="11"/>
+  <path class="art-dark" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M20 87.04 q9 -14 18 0 t18 0 t17 0" style="fill: none"/>
+</g>
+
+<g transform="translate(262 240)">
+  <rect class="art-dark" x="20" y="-34" width="52" height="24" rx="5"/>
+  <rect class="art-page" x="26" y="-12" width="40" height="16"/>
+  <rect class="art-page" y="2" width="92" height="168" rx="16"/>
+  <rect class="art-water" x="8" y="67.2" width="76" height="94.8" rx="11"/>
+  <path class="art-dark" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M20 114.24000000000001 q9 -14 18 0 t18 0 t17 0" style="fill: none"/>
+</g>
+
+<g transform="translate(386 280)">
+  <rect class="art-dark" x="20" y="-34" width="52" height="24" rx="5"/>
+  <rect class="art-page" x="26" y="-12" width="40" height="16"/>
+  <rect class="art-page" y="2" width="92" height="128" rx="16"/>
+  <rect class="art-water" x="8" y="51.2" width="76" height="70.8" rx="11"/>
+  <path class="art-dark" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M20 87.04 q9 -14 18 0 t18 0 t17 0" style="fill: none"/>
+</g>
+
+</svg>
+
+</span>
+    <span class="story-partner-text">
+      <span class="kicker">Same problem, a different approach</span>
+      <span class="story-partner-title">The vaccine recipe South Africa worked out for itself</span>
+      <span>Without help from the companies, scientists in Cape Town made their own mRNA vaccine and began teaching 15 partners how. No product has reached people yet.</span>
+    </span>
+  </a>
+</section>
+
+
+<section class="wide story-sources">
+  <h2>Sources</h2>
+  <ol>
+    
+    <li id="source-1"><a href="https://doi.org/10.1186/1475-2875-6-125">Kindermans et al. (2007). Ensuring sustained ACT production and reliable artemisinin supply. Malaria Journal.</a></li>
+    
+    <li id="source-2"><a href="https://doi.org/10.1038/nature04640">Ro et al. (2006). Production of the antimalarial drug precursor artemisinic acid in engineered yeast. Nature.</a> <span>We read the abstract, not the full paper.</span></li>
+    
+    <li id="source-3"><a href="https://doi.org/10.1038/nature12051">Paddon et al. (2013). High-level semi-synthetic production of the potent antimalarial artemisinin. Nature.</a> <span>We read the abstract, not the full paper.</span></li>
+    
+    <li id="source-4"><a href="https://www.path.org/who-we-are/programs/market-dynamics/semi-synthetic-artemisinin/">PATH. Semi-synthetic artemisinin.</a> <span>The partnership's own account. It counts 51 million treatments by the end of 2015.</span></li>
+    
+    <li id="source-5"><a href="https://doi.org/10.1038/530390a">Peplow (2016). Synthetic biology's first malaria drug meets market resistance. Nature.</a> <span>News report. It counts more than 39 million treatments.</span></li>
+    
+  </ol>
+</section>
+
+
+<nav class="wide" aria-label="More case studies">
+  <div class="case-pager">
+    
+    <a class="prev" href="/SynBio-lab2field/case-studies/self-limiting-mosquitoes.html">&larr; Mosquitoes built to disappear</a>
+    
+    
+    <a class="next" href="/SynBio-lab2field/case-studies/mrna-hub.html">The vaccine recipe South Africa worked out for itself &rarr;</a>
+    
+  </div>
+</nav>
+
+  </main>
+
+  <footer class="site-footer">
+    
+<svg class="wave wave--top" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--deep)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
+    <div class="wide footer-inner">
+      <p>Supported by NSF SynBAS NRT Training Grant No. 2021900.
+         Northwestern Center for Synthetic Biology · Engineers Without Borders Chicagoland Professional Chapter</p>
+      <!-- Logos are black SVGs; CSS inverts them to white on the dark footer.
+           Alt text is the organization name, per image-inventory.md. -->
+      <div class="footer-logos">
+        <img src="/SynBio-lab2field/static/img/ewb-globe.svg" alt="Engineers Without Borders">
+        <img src="/SynBio-lab2field/static/img/csb-logo.svg" alt="Center for Synthetic Biology">
+        <img src="/SynBio-lab2field/static/img/nu-n.svg" alt="Northwestern University">
+      </div>
+    </div>
+  </footer>
+  
+</body>
+</html>

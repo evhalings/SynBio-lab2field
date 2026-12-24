@@ -1,0 +1,17 @@
+{# Lengths to compare. `max` is the value of a full-width bar. `rows` is a list
+   of {label, value, shown}: `value` sets the length and `shown` is the text at
+   its end. `tone: ours` highlights a row. #}
+<div class="wide bars">
+  <div>
+    <h2>{{ scene.title | safe }}</h2>
+    <p class="scene-intro">{{ scene.text | safe }}</p>
+  </div>
+  <dl data-reveal>
+    {% for row in scene.rows %}
+    <div class="bar{% if row.tone %} bar--{{ row.tone }}{% endif %}" style="--i: {{ loop.index0 }}">
+      <dt>{{ row.label | safe }}</dt>
+      <dd><i style="width: {{ (row.value / scene.max * 100) | round(1) }}%"></i><b>{{ row.shown | safe }}</b></dd>
+    </div>
+    {% endfor %}
+  </dl>
+</div>

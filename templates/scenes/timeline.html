@@ -1,0 +1,23 @@
+{# A river running down the page with one event at each bend.
+   `events`: a list of {date, title, text}, and `tone: setback` for the ones
+   that went wrong. The bends come from meander() in water.py. #}
+<div class="wide">
+  <h2>{{ scene.title | safe }}</h2>
+  <ol class="river">
+    {% for event in scene.events %}
+    {% set side = loop.cycle("left", "right") %}
+    <li class="river-event river-event--{{ side }}{% if event.tone %} river-event--{{ event.tone }}{% endif %}" data-reveal>
+      <svg class="river-bend" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="river-bank" d="{{ rivers[side] }}"/>
+        <path class="river-water" d="{{ rivers[side] }}"/>
+      </svg>
+      <span class="river-stop" aria-hidden="true"></span>
+      <p class="river-date">{{ event.date }}</p>
+      <div class="river-text">
+        <h3>{{ event.title | safe }}</h3>
+        <p>{{ event.text | safe }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</div>

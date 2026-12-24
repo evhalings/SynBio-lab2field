@@ -1,0 +1,15 @@
+{# Rows of sweet wormwood with a steel tank behind them #}
+<rect class="art-sky" width="640" height="440"/>
+<circle class="art-sun" cx="120" cy="100" r="50"/>
+<path class="art-far" d="M0 245 Q170 180 340 235 T640 205 V440 H0 Z"/>
+<g class="art-dark"><path d="M412 300 V330 H428 V300 Z M532 300 V330 H548 V300 Z M470 62 H490 V92 H470 Z"/></g>
+<path class="art-page" d="M395 120 Q480 60 565 120 V275 Q480 335 395 275 Z"/>
+<path class="art-river" d="M395 170 Q440 158 480 170 T565 170 V275 Q480 335 395 275 Z"/>
+<g class="art-page">{% for x, y in [(430, 205), (475, 225), (525, 208), (450, 255), (505, 262)] %}<ellipse cx="{{ x }}" cy="{{ y }}" rx="14" ry="11"/><circle cx="{{ x + 13 }}" cy="{{ y - 8 }}" r="6"/>{% endfor %}</g>
+<path class="art-near" d="M0 310 Q200 285 400 318 T640 305 V440 H0 Z"/>
+{% for x, y, s in [(70, 330, 0.8), (190, 325, 0.8), (310, 332, 0.8), (125, 415, 1.15), (285, 418, 1.15), (445, 415, 1.15), (590, 410, 1.15)] %}
+<g transform="translate({{ x }} {{ y }}) scale({{ s }})">
+  <path class="art-dark" d="M0 10 V-95" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  {% for k in range(5) %}<path class="{{ loop.cycle('art-leaf', 'art-leaf-dark') }}" d="M0 {{ -4 - k * 18 }} Q{{ 46 - k * 7 }} {{ -34 - k * 18 }} {{ 50 - k * 8 }} {{ -10 - k * 18 }} Q24 {{ 2 - k * 18 }} 0 {{ -4 - k * 18 }} Q-24 {{ 2 - k * 18 }} {{ -50 + k * 8 }} {{ -10 - k * 18 }} Q{{ -46 + k * 7 }} {{ -34 - k * 18 }} 0 {{ -4 - k * 18 }} Z"/>{% endfor %}
+</g>
+{% endfor %}

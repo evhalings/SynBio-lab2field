@@ -1,0 +1,110 @@
+order: 8
+title: The vaccine recipe South Africa worked out for itself
+problem: medicines
+summary: Without help from the companies, scientists in Cape Town made their own mRNA vaccine and began teaching 15 partners how. No product has reached people yet.
+lede: In 2021, countries that could pay were vaccinated first. A team in Cape Town decided the answer wasn't more donations. It was knowing how.
+where: Cape Town, with partners on several continents
+when: 2021 to today
+who: Afrigen, Biovac and South African universities, with the World Health Organization and the Medicines Patent Pool
+image_alt: Drawing of vaccine vials in front of a flat-topped mountain and the sea
+stat: "15"
+stat_caption: partner manufacturers learning the method
+stage: 2
+stage_note: >-
+  The team can now make material good enough for early human trials. No vaccine
+  from the program has been sold, and its COVID vaccine never entered a trial.
+
+story:
+  - kind: chapter
+    title: At the back of the line
+    text: |
+      mRNA vaccines were the breakthrough of the pandemic. Two groups of
+      companies knew how to make them, and wealthy countries bought most of what
+      they made.
+
+      In June 2021 the World Health Organization chose a small Cape Town company,
+      Afrigen, to learn the method and share it. Moderna, Pfizer and BioNTech
+      didn't respond when the organization asked them for help.[@maxmen]
+    number: 70%+
+    caption: of doses from the leading mRNA makers had gone to wealthy nations by early 2022[@maxmen]
+
+  - kind: how
+    title: What is being shared
+    drawing: mrna
+    alt: "Animation: a hub in Cape Town connects to 15 partner manufacturers around it"
+    steps:
+      - "**A message.** mRNA is a short-lived set of instructions. It teaches your cells to recognize a germ, then breaks down."
+      - "**A wrapper.** Each strand is packed in a tiny ball of fat, which protects it on the way into the body."
+      - "**A method, not a product.** Change the message and the same equipment can make a different vaccine. That is why the skill is worth sharing."
+
+  - kind: quote
+    text: We didn't have help from the major COVID-vaccine producers, so we did it ourselves to show the world that it can be done, and be done here, on the African continent.
+    name: Gerhardt Boukes
+    role: Chief scientist at Afrigen, speaking to Nature in 2022[@maxmen]
+
+  - kind: timeline
+    title: Learning without a teacher
+    events:
+      - date: June 2021
+        title: Cape Town is chosen
+        text: Afrigen will develop the process, the manufacturer Biovac will scale it up, and universities will do the research.[@who2021]
+      - date: Late 2021
+        title: Ten weeks for the first piece
+        text: A university team in Johannesburg builds the template from Moderna's sequence, which researchers at Stanford had worked out and posted online.[@maxmen]
+      - date: January 2022
+        title: A few drops that matter
+        text: The team wraps its first mRNA in fat. It makes only microliters, enough to prove the point and far from a factory batch.[@maxmen]
+      - date: November 2025
+        title: The pandemic is over, the bills aren't
+        tone: setback
+        text: No partner is selling an mRNA vaccine. Demand for COVID shots has collapsed, and only eight of Africa's 54 countries have a regulator that the World Health Organization rates as stable and working well.[@geneva]
+      - date: May 2026
+        title: A certificate
+        text: South Africa's regulator certifies Afrigen to make material for early human trials.[@hpw]
+
+  - kind: split
+    left:
+      title: What it has built
+      points:
+        - A working method that its partners can learn
+        - A network of 15 partner manufacturers
+        - A site certified for making trial material[@hpw]
+    right:
+      title: What it still lacks
+      points:
+        - A product. Vaccines for diseases other than COVID are still in development
+        - A buyer. Its vaccines will probably cost more than those of the big companies[@hpw]
+        - Money after the first grants run out[@geneva]
+
+  - kind: chapter
+    title: Why keep a factory ready?
+    text: |
+      A vaccine plant that only wakes up for a pandemic won't be there when one
+      comes. So the partners need everyday products, and buyers willing to pay a
+      little more for a supply that is close to home.
+
+      It is the same question the yeast-made malaria drug ran into. A backup is
+      valuable, but who pays for it in a quiet year?
+
+takeaways:
+  researchers: |
+    A published sequence let a team on another continent get started. What you
+    leave out of a paper decides who can follow you.
+  practitioners: |
+    Training is the start of independence, not the end. Regulators, regular orders
+    and running costs decide whether it lasts.
+
+sources:
+  maxmen:
+    text: "Maxmen (2022). South African scientists copy Moderna's COVID vaccine. Nature."
+    url: https://doi.org/10.1038/d41586-022-00293-2
+    note: News report.
+  who2021:
+    text: "World Health Organization (2021). WHO supporting South African consortium to establish first COVID mRNA vaccine technology transfer hub."
+    url: https://www.who.int/news/item/21-06-2021-who-supporting-south-african-consortium-to-establish-first-covid-mrna-vaccine-technology-transfer-hub
+  geneva:
+    text: "Geneva Health Files (2025). Beyond the breakthrough: the uneven geography of mRNA vaccine production."
+    url: https://newsletter.genevahealthfiles.com/beyond-the-breakthrough-the-uneven-geography-for-mrna-vaccine-production-afrigen-petro-terblanche-mpp-who-ghf-plus-global-health-policy-intelligence/
+  hpw:
+    text: "Health Policy Watch (May 2026). South Africa's mRNA hub awarded good manufacturing practice certification."
+    url: https://healthpolicy-watch.news/failure-was-never-an-option-south-africas-mrna-hub-awarded-good-manufacturing-practice-certification/

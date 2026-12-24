@@ -1,17 +1,25 @@
-{# Shared by case_index.html and page.html. Needs `studies` and `base_url`. #}
-<div class="case-cards">
-  {% for s in studies %}
-  {# `care: true` in a case's front matter adds the dark "read with care" look #}
-  <article class="card case-card{% if s.care %} case-card--care{% endif %}">
-    <p class="kicker">{{ s.label }}</p>
-    <h2><a href="{{ base_url }}/case-studies/{{ s.slug }}.html">{{ s.title }}</a></h2>
-    <p>{{ s.summary }}</p>
-    {% if s.stat %}
-    <div class="stat">
-      <div class="number">{{ s.stat }}</div>
-      <div class="caption">{{ s.stat_caption }}</div>
-    </div>
-    {% endif %}
-  </article>
-  {% endfor %}
-</div>
+{# The case studies, two under each problem. Shared by case_index.html and
+   page.html. `problems` comes from content/problems.yml, and stories.py gives
+   each problem its list of `studies`. #}
+{% import "_story_bits.html" as bits with context %}
+{% for problem in problems %}
+<section class="problem" id="{{ problem.id }}">
+  <header>
+    <h2>{{ problem.title }}</h2>
+    <p>{{ problem.text }}</p>
+  </header>
+  <div class="case-cards">
+    {% for s in problem.studies %}
+    {# `care: true` in a case's file adds the dark "read with care" look #}
+    <article class="case-card{% if s.care %} case-card--care{% endif %}">
+      {{ bits.picture(s) }}
+      <div class="case-card-text">
+        <h3><a href="{{ base_url }}/case-studies/{{ s.slug }}.html">{{ s.title }}</a></h3>
+        <p>{{ s.summary }}</p>
+        {{ bits.stage(s, small=true) }}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}

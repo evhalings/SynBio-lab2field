@@ -1,0 +1,107 @@
+order: 4
+title: CRISPR against Ebola and Lassa
+problem: diagnosis
+summary: A paper strip that finds deadly viruses, tested with hospitals in Sierra Leone and Nigeria. Promising, and still a small study.
+lede: The best-known tool for editing genes is also good at finding them. Partners in West Africa helped turn it into a strip that shows a line when a deadly virus is present.
+where: Sierra Leone, Nigeria and the United States
+when: Published 2020, extended 2025
+who: The Broad Institute, with Kenema Government Hospital, Irrua Specialist Teaching Hospital and Redeemer's University
+image_alt: Drawing of a hospital with solar panels among palm trees, and a test strip showing two lines
+stat: 23
+stat_caption: diseases covered by the newest version, in three panels
+stage: 2
+stage_note: >-
+  Run in partner laboratories, mostly on small sets of stored samples. It has
+  not been used to manage an outbreak.
+
+story:
+  - kind: chapter
+    title: Two viruses that start with a fever
+    text: |
+      Ebola and Lassa first look like malaria or flu. By the time a sample has
+      travelled to a laboratory, the patient may have passed the virus on.
+
+      Lassa is harder still. It varies so much between regions that a test built
+      for one country can miss the virus next door.[@barnes]
+    number: 4 in 10
+    caption: known Lassa samples from Sierra Leone were caught by a standard PCR test in this small study[@barnes]
+
+  - kind: how
+    title: How scissors become a test
+    drawing: crispr
+    alt: "Animation: a CRISPR protein locks onto virus RNA and starts cutting nearby tags. A second line appears on the test strip"
+    steps:
+      - "**Give it a guide.** The protein Cas13 carries a short RNA that matches one virus and nothing else."
+      - "**It finds a match.** When Cas13 meets that virus, it starts cutting every loose strand of RNA nearby."
+      - "**The cuts show up.** Marked strands are added on purpose. Once cut, they form a line on a paper strip.[@barnes]"
+
+  - kind: dots
+    title: Small numbers, honestly shown
+    text: Blood containing these viruses is dangerous and rare, so early studies are small.[@barnes]
+    groups:
+      - filled: 16
+        total: 16
+        title: Ebola, in Boston
+        text: All 16 samples were called correctly, 12 with the virus and 4 without.
+      - filled: 4
+        total: 4
+        title: Ebola, in Sierra Leone
+        text: Four stored samples from Kenema's hospital, where freezers had lost power. All four were found on strips.
+      - filled: 31
+        total: 90
+        tone: miss
+        title: Lassa, in Nigeria, 2025
+        text: Old samples lose their virus. The new version still found it in 31 of 90, and the standard test in 27.[@kamariza]
+
+  - kind: chapter
+    title: Making it safer to touch
+    text: |
+      The team also worked on the steps around the test. Heating a sample with
+      a few chemicals made live Ebola harmless, so less protective equipment is
+      needed. A phone app reads the strip and can report the result.
+
+      The app wasn't perfect. It read 21 strips with 93% accuracy.[@barnes]
+
+  - kind: split
+    left:
+      title: What helped
+      points:
+        - Hospitals and scientists in Nigeria and Sierra Leone were partners in the study, not only suppliers of samples
+        - Different versions were designed for the Lassa strains in each region
+        - The strip needs no large machine
+    right:
+      title: What got in the way
+      points:
+        - "Power cuts, and reagents that take a month to arrive[@harvard]"
+        - "One spare part took seven months[@harvard]"
+        - "An open question: is it worth switching from PCR, which keeps getting cheaper?[@harvard]"
+
+  - kind: chapter
+    title: From one virus to twenty-three
+    text: |
+      A fever can have dozens of causes. The newest version checks for 23 of them
+      in three panels. It was tried in Nigeria on stored samples from people with
+      Lassa and mpox. For mpox it agreed with the standard test on all 42.
+
+      It isn't a strip any more. This version runs on laboratory equipment, so it
+      suits a national reference laboratory rather than a village clinic.[@kamariza]
+
+takeaways:
+  researchers: |
+    A test for a virus that varies has to be designed with the places where it
+    varies. The partnership was a scientific requirement, not a courtesy.
+  practitioners: |
+    Ask how many patient samples a new test has seen, and whether they were
+    fresh. "Works on Ebola" here means 20 samples.
+
+sources:
+  barnes:
+    text: "Barnes et al. (2020). Deployable CRISPR-Cas13a diagnostic tools to detect and report Ebola and Lassa virus cases in real-time. Nature Communications."
+    url: https://doi.org/10.1038/s41467-020-17994-9
+  kamariza:
+    text: "Kamariza et al. (2025). Multiplexed detection of febrile infections using CARMEN. Nature Communications."
+    url: https://doi.org/10.1038/s41467-025-66243-4
+  harvard:
+    text: "Harvard T.H. Chan School of Public Health (2024). The cutting edge of CRISPR is in Nigeria."
+    url: https://hsph.harvard.edu/news/the-cutting-edge-of-crispr-is-in-nigeria-2/
+    note: Reporting on daily life in the laboratory.

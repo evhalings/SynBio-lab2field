@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>CRISPR against Ebola and Lassa · Anneal: From Lab to Field</title>
+  <meta name="description" content="An initiative connecting synthetic biology and global development.">
+
+  <!-- What messaging apps and social sites show when someone shares a link -->
+  <meta property="og:title" content="CRISPR against Ebola and Lassa · Anneal: From Lab to Field">
+  <meta property="og:description" content="An initiative connecting synthetic biology and global development.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts: chosen in content/themes.yml.
+       preconnect warms up the connection to Google before the CSS asks for fonts.
+       display=swap shows fallback text immediately instead of blank text. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Yellowtail&display=swap" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="/SynBio-lab2field/static/css/look.css?v=f8ad6c63">
+  <link rel="stylesheet" href="/SynBio-lab2field/static/css/style.css?v=f8ad6c63">
+  
+  <!-- defer: download now, run after the page has been read -->
+  <script src="/SynBio-lab2field/static/js/site.js?v=f8ad6c63" defer></script>
+  
+</head>
+<body class="inner">
+  <!-- Skip link: invisible until a keyboard user tabs to it, then lets them
+       jump past the nav straight to the content. -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wide header-inner">
+      <a class="site-title" href="/SynBio-lab2field/index.html">Anneal</a>
+      <!-- Phones only: opens and closes the menu (static/js/site.js).
+           It stays hidden until that script runs, so the menu can never be
+           stuck closed. -->
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+      <nav id="menu" aria-label="Main">
+        <ul class="nav-list">
+          
+          <li><a href="/SynBio-lab2field/researchers.html">For researchers</a></li>
+          
+          <li><a href="/SynBio-lab2field/practitioners.html">For practitioners</a></li>
+          
+          <li><a href="/SynBio-lab2field/case-studies/index.html">Case studies</a></li>
+          
+          <li><a href="/SynBio-lab2field/about.html">About</a></li>
+          
+          <li><a class="button button--lime" href="/SynBio-lab2field/connect.html">Join the web</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Full-width band at the top of the page. It sits outside <main> because
+       most pages limit <main> to a readable column. -->
+  
+<div class="story-head">
+  <div class="wide story-head-inner">
+    <div>
+      <p class="kicker"><a href="/SynBio-lab2field/case-studies/index.html#diagnosis">Finding infections</a></p>
+      <h1>CRISPR against Ebola and Lassa</h1>
+      <div class="rule"></div>
+      <p class="lede">The best-known tool for editing genes is also good at finding them. Partners in West Africa helped turn it into a strip that shows a line when a deadly virus is present.</p>
+      <dl class="story-facts">
+        <div><dt>Where</dt><dd>Sierra Leone, Nigeria and the United States</dd></div>
+        <div><dt>When</dt><dd>Published 2020, extended 2025</dd></div>
+        <div><dt>Who</dt><dd>The Broad Institute, with Kenema Government Hospital, Irrua Specialist Teaching Hospital and Redeemer's University</dd></div>
+      </dl>
+    </div>
+    <div class="story-picture">
+
+<svg class="art" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a hospital with solar panels among palm trees, and a test strip showing two lines">
+  
+<rect class="art-sky" width="640" height="440"/>
+<circle class="art-sun" cx="130" cy="105" r="50"/>
+<path class="art-far" d="M0 250 Q160 190 330 235 T640 215 V440 H0 Z"/>
+<g class="art-dark">
+  <path d="M92 330 Q100 250 88 190" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+  <path d="M88 190 Q55 160 25 186 Q62 176 88 196 Q60 200 46 232 Q72 208 92 198 Q122 204 136 236 Q132 200 100 192 Q124 172 156 184 Q124 154 88 190 Z"/>
+</g>
+<rect class="art-page" x="180" y="205" width="270" height="130"/>
+<rect class="art-page" x="265" y="165" width="100" height="60"/>
+<g class="art-dark"><path d="M308 175 h14 v12 h12 v14 h-12 v12 h-14 v-12 h-12 v-14 h12 Z"/><rect x="296" y="275" width="38" height="60"/></g>
+<rect class="art-river" x="200" y="245" width="30" height="32" rx="4"/><rect class="art-river" x="244" y="245" width="30" height="32" rx="4"/><rect class="art-river" x="352" y="245" width="30" height="32" rx="4"/><rect class="art-river" x="396" y="245" width="30" height="32" rx="4"/>
+<g class="art-dark"><path d="M180 200 L196 168 H252 L236 200 Z M378 200 L394 168 H450 L434 200 Z"/></g>
+<path class="art-near" d="M0 325 Q200 300 400 330 T640 315 V440 H0 Z"/>
+<g transform="rotate(9 545 250)">
+  <rect class="art-page" x="500" y="95" width="88" height="290" rx="16"/>
+  <rect class="art-water" x="514" y="310" width="60" height="58" rx="9"/>
+  <g class="art-dark"><rect x="514" y="150" width="60" height="10" rx="5"/><rect x="514" y="196" width="60" height="10" rx="5"/></g>
+</g>
+</svg>
+
+</div>
+  </div>
+  
+<svg class="wave" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--page)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
+</div>
+
+
+  
+  <main id="main" class="story">
+    
+<!-- How far has it come? -->
+<section class="wide story-stage">
+  <h2>How far from the lab?</h2>
+  
+<div class="stage" data-reveal style="--reached: 2">
+  
+  <ol>
+    
+    <li class="is-reached">Works in a lab</li>
+    
+    <li class="is-reached is-here" aria-current="step">Made or tested in the region</li>
+    
+    <li class="">Tried in the field</li>
+    
+    <li class="">Approved and used</li>
+    
+    <li class="">Routine</li>
+    
+  </ol>
+  
+</div>
+
+  <p>Run in partner laboratories, mostly on small sets of stored samples. It has not been used to manage an outbreak.</p>
+</section>
+
+
+
+<section class="scene scene--chapter">
+  
+
+<div class="wide chapter chapter--aside">
+  <h2>Two viruses that start with a fever</h2>
+  <div class="chapter-text"><p>Ebola and Lassa first look like malaria or flu. By the time a sample has
+travelled to a laboratory, the patient may have passed the virus on.</p>
+<p>Lassa is harder still. It varies so much between regions that a test built
+for one country can miss the virus next door.<sup class="cite"><a href="#source-1" aria-label="Source 1">1</a></sup></p></div>
+  
+  <div class="chapter-aside chapter-fact">
+    <span class="number">4 in 10</span>
+    <span>known Lassa samples from Sierra Leone were caught by a standard PCR test in this small study<sup class="cite"><a href="#source-1" aria-label="Source 1">1</a></sup></span>
+  </div>
+  
+</div>
+</section>
+
+<section class="scene scene--how">
+  
+
+
+<svg class="wave wave--top" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--band)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
+<div class="wide how">
+  <h2>How scissors become a test</h2>
+  <figure class="how-drawing" data-reveal>
+    <svg viewBox="0 0 600 380" role="img" aria-label="Animation: a CRISPR protein locks onto virus RNA and starts cutting nearby tags. A second line appears on the test strip">
+      
+<path class="strand-line strand-line--match a-move" style="--d: 0.2s; --dx: -110px" d="M40 150 C80 130 100 170 140 150 S200 130 235 150"/>
+<path class="solid" d="M95 95 C95 45 205 45 205 95 C205 118 190 126 178 126 H122 C110 126 95 118 95 95 Z"/>
+<path class="solid" d="M112 178 H188 C205 178 212 200 200 214 C185 234 115 234 100 214 C88 200 95 178 112 178 Z"/>
+<text class="on-solid" x="150" y="98">Cas13</text>
+<text class="note" x="135" y="272">virus RNA</text>
+
+
+<g class="a-gone a-gone--fully" style="--d: 1.2s"><path class="strand-line" d="M285 70 h54"/></g>
+<g class="a-fade" style="--d: 1.2s"><path class="strand-line" d="M285 64 h20 M319 78 h20"/></g>
+<circle class="tag" cx="285" cy="70" r="8"/>
+
+<g class="a-gone a-gone--fully" style="--d: 1.45s"><path class="strand-line" d="M320 130 h54"/></g>
+<g class="a-fade" style="--d: 1.45s"><path class="strand-line" d="M320 124 h20 M354 138 h20"/></g>
+<circle class="tag" cx="320" cy="130" r="8"/>
+
+<g class="a-gone a-gone--fully" style="--d: 1.7s"><path class="strand-line" d="M280 190 h54"/></g>
+<g class="a-fade" style="--d: 1.7s"><path class="strand-line" d="M280 184 h20 M314 198 h20"/></g>
+<circle class="tag" cx="280" cy="190" r="8"/>
+
+<g class="a-gone a-gone--fully" style="--d: 1.95s"><path class="strand-line" d="M330 235 h54"/></g>
+<g class="a-fade" style="--d: 1.95s"><path class="strand-line" d="M330 229 h20 M364 243 h20"/></g>
+<circle class="tag" cx="330" cy="235" r="8"/>
+
+<text class="note" x="325" y="272">cut tags</text>
+
+<rect class="paper" x="455" y="30" width="92" height="270" rx="16"/>
+<rect class="water" x="467" y="240" width="68" height="48" rx="8"/>
+<rect class="solid" x="467" y="92" width="68" height="9" rx="4"/>
+<rect class="solid a-fade" style="--d: 2.7s" x="467" y="138" width="68" height="9" rx="4"/>
+<text class="label" x="501" y="332">Two lines</text>
+<text class="note" x="501" y="361">virus found</text>
+    </svg>
+    <button class="replay" type="button" hidden>Play it again</button>
+  </figure>
+  <ol class="how-steps">
+    
+    <li><span class="badge" aria-hidden="true"><span>1</span></span><div><strong>Give it a guide.</strong> The protein Cas13 carries a short RNA that matches one virus and nothing else.</div></li>
+    
+    <li><span class="badge" aria-hidden="true"><span>2</span></span><div><strong>It finds a match.</strong> When Cas13 meets that virus, it starts cutting every loose strand of RNA nearby.</div></li>
+    
+    <li><span class="badge" aria-hidden="true"><span>3</span></span><div><strong>The cuts show up.</strong> Marked strands are added on purpose. Once cut, they form a line on a paper strip.<sup class="cite"><a href="#source-1" aria-label="Source 1">1</a></sup></div></li>
+    
+  </ol>
+</div>
+
+<svg class="wave" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--page)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
+</section>
+
+<section class="scene scene--dots">
+  
+<div class="wide">
+  <h2>Small numbers, honestly shown</h2>
+  <p class="scene-intro">Blood containing these viruses is dangerous and rare, so early studies are small.<sup class="cite"><a href="#source-1" aria-label="Source 1">1</a></sup></p>
+  <div class="dot-groups">
+    
+    <div class="dot-group" data-reveal>
+      <p class="number">16 <small>of 16</small></p>
+      <h3>Ebola, in Boston</h3>
+      
+      <div class="dots" aria-hidden="true"><i class="is-on" style="--i: 0"></i><i class="is-on" style="--i: 1"></i><i class="is-on" style="--i: 2"></i><i class="is-on" style="--i: 3"></i><i class="is-on" style="--i: 4"></i><i class="is-on" style="--i: 5"></i><i class="is-on" style="--i: 6"></i><i class="is-on" style="--i: 7"></i><i class="is-on" style="--i: 8"></i><i class="is-on" style="--i: 9"></i><i class="is-on" style="--i: 10"></i><i class="is-on" style="--i: 11"></i><i class="is-on" style="--i: 12"></i><i class="is-on" style="--i: 13"></i><i class="is-on" style="--i: 14"></i><i class="is-on" style="--i: 15"></i></div>
+      <p>All 16 samples were called correctly, 12 with the virus and 4 without.</p>
+    </div>
+    
+    <div class="dot-group" data-reveal>
+      <p class="number">4 <small>of 4</small></p>
+      <h3>Ebola, in Sierra Leone</h3>
+      
+      <div class="dots" aria-hidden="true"><i class="is-on" style="--i: 0"></i><i class="is-on" style="--i: 1"></i><i class="is-on" style="--i: 2"></i><i class="is-on" style="--i: 3"></i></div>
+      <p>Four stored samples from Kenema's hospital, where freezers had lost power. All four were found on strips.</p>
+    </div>
+    
+    <div class="dot-group dot-group--miss" data-reveal>
+      <p class="number">31 <small>of 90</small></p>
+      <h3>Lassa, in Nigeria, 2025</h3>
+      
+      <div class="dots" aria-hidden="true"><i class="is-on" style="--i: 0"></i><i class="is-on" style="--i: 1"></i><i class="is-on" style="--i: 2"></i><i class="is-on" style="--i: 3"></i><i class="is-on" style="--i: 4"></i><i class="is-on" style="--i: 5"></i><i class="is-on" style="--i: 6"></i><i class="is-on" style="--i: 7"></i><i class="is-on" style="--i: 8"></i><i class="is-on" style="--i: 9"></i><i class="is-on" style="--i: 10"></i><i class="is-on" style="--i: 11"></i><i class="is-on" style="--i: 12"></i><i class="is-on" style="--i: 13"></i><i class="is-on" style="--i: 14"></i><i class="is-on" style="--i: 15"></i><i class="is-on" style="--i: 16"></i><i class="is-on" style="--i: 17"></i><i class="is-on" style="--i: 18"></i><i class="is-on" style="--i: 19"></i><i class="is-on" style="--i: 20"></i><i class="is-on" style="--i: 21"></i><i class="is-on" style="--i: 22"></i><i class="is-on" style="--i: 23"></i><i class="is-on" style="--i: 24"></i><i class="is-on" style="--i: 25"></i><i class="is-on" style="--i: 26"></i><i class="is-on" style="--i: 27"></i><i class="is-on" style="--i: 28"></i><i class="is-on" style="--i: 29"></i><i class="is-on" style="--i: 30"></i><i style="--i: 31"></i><i style="--i: 32"></i><i style="--i: 33"></i><i style="--i: 34"></i><i style="--i: 35"></i><i style="--i: 36"></i><i style="--i: 37"></i><i style="--i: 38"></i><i style="--i: 39"></i><i style="--i: 40"></i><i style="--i: 41"></i><i style="--i: 42"></i><i style="--i: 43"></i><i style="--i: 44"></i><i style="--i: 45"></i><i style="--i: 46"></i><i style="--i: 47"></i><i style="--i: 48"></i><i style="--i: 49"></i><i style="--i: 50"></i><i style="--i: 51"></i><i style="--i: 52"></i><i style="--i: 53"></i><i style="--i: 54"></i><i style="--i: 55"></i><i style="--i: 56"></i><i style="--i: 57"></i><i style="--i: 58"></i><i style="--i: 59"></i><i style="--i: 60"></i><i style="--i: 61"></i><i style="--i: 62"></i><i style="--i: 63"></i><i style="--i: 64"></i><i style="--i: 65"></i><i style="--i: 66"></i><i style="--i: 67"></i><i style="--i: 68"></i><i style="--i: 69"></i><i style="--i: 70"></i><i style="--i: 71"></i><i style="--i: 72"></i><i style="--i: 73"></i><i style="--i: 74"></i><i style="--i: 75"></i><i style="--i: 76"></i><i style="--i: 77"></i><i style="--i: 78"></i><i style="--i: 79"></i><i style="--i: 80"></i><i style="--i: 81"></i><i style="--i: 82"></i><i style="--i: 83"></i><i style="--i: 84"></i><i style="--i: 85"></i><i style="--i: 86"></i><i style="--i: 87"></i><i style="--i: 88"></i><i style="--i: 89"></i></div>
+      <p>Old samples lose their virus. The new version still found it in 31 of 90, and the standard test in 27.<sup class="cite"><a href="#source-2" aria-label="Source 2">2</a></sup></p>
+    </div>
+    
+  </div>
+</div>
+</section>
+
+<section class="scene scene--chapter">
+  
+
+<div class="wide chapter">
+  <h2>Making it safer to touch</h2>
+  <div class="chapter-text"><p>The team also worked on the steps around the test. Heating a sample with
+a few chemicals made live Ebola harmless, so less protective equipment is
+needed. A phone app reads the strip and can report the result.</p>
+<p>The app wasn't perfect. It read 21 strips with 93% accuracy.<sup class="cite"><a href="#source-1" aria-label="Source 1">1</a></sup></p></div>
+  
+</div>
+</section>
+
+<section class="scene scene--split">
+  
+<div class="wide split">
+  <div class="split-side">
+    <h2>What helped</h2>
+    <ul><li>Hospitals and scientists in Nigeria and Sierra Leone were partners in the study, not only suppliers of samples</li><li>Different versions were designed for the Lassa strains in each region</li><li>The strip needs no large machine</li></ul>
+  </div>
+  <div class="split-side split-side--right">
+    <h2>What got in the way</h2>
+    <ul><li>Power cuts, and reagents that take a month to arrive<sup class="cite"><a href="#source-3" aria-label="Source 3">3</a></sup></li><li>One spare part took seven months<sup class="cite"><a href="#source-3" aria-label="Source 3">3</a></sup></li><li>An open question: is it worth switching from PCR, which keeps getting cheaper?<sup class="cite"><a href="#source-3" aria-label="Source 3">3</a></sup></li></ul>
+  </div>
+</div>
+</section>
+
+<section class="scene scene--chapter">
+  
+
+<div class="wide chapter">
+  <h2>From one virus to twenty-three</h2>
+  <div class="chapter-text"><p>A fever can have dozens of causes. The newest version checks for 23 of them
+in three panels. It was tried in Nigeria on stored samples from people with
+Lassa and mpox. For mpox it agreed with the standard test on all 42.</p>
+<p>It isn't a strip any more. This version runs on laboratory equipment, so it
+suits a national reference laboratory rather than a village clinic.<sup class="cite"><a href="#source-2" aria-label="Source 2">2</a></sup></p></div>
+  
+</div>
+</section>
+
+
+<!-- What to remember, one side per audience -->
+<section class="takeaways">
+  
+<svg class="wave wave--top" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--deep)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
+  <div class="wide">
+    <h2>What to take from this</h2>
+    <div class="takeaways-pair">
+      <div><h3>If you build the technology</h3>A test for a virus that varies has to be designed with the places where it
+varies. The partnership was a scientific requirement, not a courtesy.</div>
+      <div><h3>If you work where it would be used</h3>Ask how many patient samples a new test has seen, and whether they were
+fresh. "Works on Ebola" here means 20 samples.</div>
+    </div>
+  </div>
+  
+<svg class="wave" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--page)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
+</section>
+
+
+
+<section class="wide story-partner">
+  <a href="/SynBio-lab2field/case-studies/paper-diagnostics.html">
+    <span class="story-partner-picture">
+
+<img src="/SynBio-lab2field/static/img/photo-paper-diagnostic.webp" alt="A paper-based diagnostic test strip held in a hand" loading="lazy">
+
+</span>
+    <span class="story-partner-text">
+      <span class="kicker">Same problem, a different approach</span>
+      <span class="story-partner-title">A Zika test on paper</span>
+      <span>A paper disc that changes color closely matched the standard laboratory test on patient samples in Recife, Brazil. Now the ingredients can be made locally too.</span>
+    </span>
+  </a>
+</section>
+
+
+<section class="wide story-sources">
+  <h2>Sources</h2>
+  <ol>
+    
+    <li id="source-1"><a href="https://doi.org/10.1038/s41467-020-17994-9">Barnes et al. (2020). Deployable CRISPR-Cas13a diagnostic tools to detect and report Ebola and Lassa virus cases in real-time. Nature Communications.</a></li>
+    
+    <li id="source-2"><a href="https://doi.org/10.1038/s41467-025-66243-4">Kamariza et al. (2025). Multiplexed detection of febrile infections using CARMEN. Nature Communications.</a></li>
+    
+    <li id="source-3"><a href="https://hsph.harvard.edu/news/the-cutting-edge-of-crispr-is-in-nigeria-2/">Harvard T.H. Chan School of Public Health (2024). The cutting edge of CRISPR is in Nigeria.</a> <span>Reporting on daily life in the laboratory.</span></li>
+    
+  </ol>
+</section>
+
+
+<nav class="wide" aria-label="More case studies">
+  <div class="case-pager">
+    
+    <a class="prev" href="/SynBio-lab2field/case-studies/paper-diagnostics.html">&larr; A Zika test on paper</a>
+    
+    
+    <a class="next" href="/SynBio-lab2field/case-studies/gene-drive.html">Gene drive mosquitoes &rarr;</a>
+    
+  </div>
+</nav>
+
+  </main>
+
+  <footer class="site-footer">
+    
+<svg class="wave wave--top" viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true" style="color: var(--deep)">
+  <path class="wave-back" d="M0 27.3 L25 28.7 50 30.7 75 32.9 100 34.6 125 35.9 150 36.8 175 37.8 200 39.6 225 42.5 250 47.0 275 53.1 300 60.2 325 67.8 350 74.8 375 80.2 400 83.1 425 82.9 450 79.5 475 73.3 500 65.0 525 55.6 550 46.4 575 38.4 600 32.4 625 28.6 650 27.2 675 27.7 700 29.3 725 31.5 750 33.5 775 35.1 800 36.2 825 37.1 850 38.3 875 40.4 900 43.8 925 48.9 950 55.4 975 62.8 1000 70.3 1025 76.8 1050 81.5 1075 83.4 1100 82.1 1125 77.7 1150 70.7 1175 61.9 1200 52.5 1225 43.6 1250 36.2 1275 30.9 1300 27.9 1325 27.2 1350 28.1 1375 30.0 1400 32.2 1425 34.1 1450 35.5 1475 36.5 1500 37.4 1525 38.9 1550 41.4 1575 45.3 1600 50.9 1625 57.8 1650 65.3 1675 72.6 1700 78.6 1725 82.4 1750 83.3 1775 81.0 1800 75.7 1825 67.9 1850 58.8 1875 49.4 1900 40.9 1925 34.1 1950 29.6 1975 27.5 2000 27.3 2025 28.7 2050 30.7 2075 32.9 2100 34.6 2125 35.9 2150 36.8 2175 37.8 2200 39.6 V101 H0 Z"/>
+  <path class="wave-front" d="M0 44.1 L25 36.5 50 32.2 75 31.2 100 32.6 125 34.9 150 37.0 175 38.4 200 39.4 225 41.0 250 44.1 275 49.5 300 56.9 325 65.2 350 72.5 375 76.9 400 77.0 425 72.4 450 64.1 475 53.9 500 44.1 525 36.5 550 32.2 575 31.2 600 32.6 625 34.9 650 37.0 675 38.4 700 39.4 725 41.0 750 44.1 775 49.5 800 56.9 825 65.2 850 72.5 875 76.9 900 77.0 925 72.4 950 64.1 975 53.9 1000 44.1 1025 36.5 1050 32.2 1075 31.2 1100 32.6 1125 34.9 1150 37.0 1175 38.4 1200 39.4 1225 41.0 1250 44.1 1275 49.5 1300 56.9 1325 65.2 1350 72.5 1375 76.9 1400 77.0 1425 72.4 1450 64.1 1475 53.9 1500 44.1 1525 36.5 1550 32.2 1575 31.2 1600 32.6 1625 34.9 1650 37.0 1675 38.4 1700 39.4 1725 41.0 1750 44.1 1775 49.5 1800 56.9 1825 65.2 1850 72.5 1875 76.9 1900 77.0 1925 72.4 1950 64.1 1975 53.9 2000 44.1 2025 36.5 2050 32.2 2075 31.2 2100 32.6 2125 34.9 2150 37.0 2175 38.4 2200 39.4 V101 H0 Z"/>
+</svg>
+
+    <div class="wide footer-inner">
+      <p>Supported by NSF SynBAS NRT Training Grant No. 2021900.
+         Northwestern Center for Synthetic Biology · Engineers Without Borders Chicagoland Professional Chapter</p>
+      <!-- Logos are black SVGs; CSS inverts them to white on the dark footer.
+           Alt text is the organization name, per image-inventory.md. -->
+      <div class="footer-logos">
+        <img src="/SynBio-lab2field/static/img/ewb-globe.svg" alt="Engineers Without Borders">
+        <img src="/SynBio-lab2field/static/img/csb-logo.svg" alt="Center for Synthetic Biology">
+        <img src="/SynBio-lab2field/static/img/nu-n.svg" alt="Northwestern University">
+      </div>
+    </div>
+  </footer>
+  
+</body>
+</html>

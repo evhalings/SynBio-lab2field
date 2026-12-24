@@ -27,7 +27,9 @@ python build.py --base-url /SynBio-lab2field
 | Homepage wording | `content/home.yml` |
 | The interactive web: circles and lines | `content/web.yml` |
 | The choices on the "Join the web" form | `content/connect.yml` |
-| A case study | `content/case-studies/*.md` |
+| A case study | `content/case-studies/*.yml` |
+| The problems that case studies are sorted under | `content/problems.yml` |
+| The "How it works" drawings | `templates/drawings/` (its `README.md` explains the animation) |
 | The other pages | `content/pages/*.md` |
 | Which color palette and fonts to use | `look:` in `content/site.yml` |
 | The palettes and font sets themselves | `content/themes.yml` |
@@ -38,9 +40,10 @@ python build.py --base-url /SynBio-lab2field
 | File | What it does |
 |---|---|
 | `build.py` | Reads `content/`, fills `templates/`, writes `docs/` |
+| `stories.py` | Loads the case studies, numbers their sources, and checks for typos |
 | `webgraph.py` | Works out where every circle and line of the web goes |
 | `themes.py` | Turns `content/themes.yml` into CSS and checks that text is readable |
-| `water.py` | Works out the wavy edges |
+| `water.py` | Works out the wavy edges and the river beside a timeline |
 | `make_capsid.py` | Draws the virus icon from the geometry of an icosahedron (run by hand) |
 | `static/js/hero.js` | Homepage animation: lab plate to water to field |
 | `static/js/looks.js` | The "Try a look" panel, only in builds made with `--looks` |
@@ -63,9 +66,27 @@ site do not see the panel and download only the fonts they need.
 
 ## Add a case study
 
-1. Copy a file in `content/case-studies/` and change its text. The top block sets
-   the title, order, photo, headline number and `sources`. Check every number
-   against the original paper.
+1. Copy a file in `content/case-studies/` and change its text. The fields at the
+   top set the title, order, picture and headline number. `story` is a list of
+   scenes. The `kind` of each scene is the name of a template in
+   `templates/scenes/`, and the comment at the top of that template says which
+   fields it takes:
+
+   | Kind | What it shows |
+   |---|---|
+   | `chapter` | words, beside a photo or one big fact |
+   | `timeline` | events along a river |
+   | `how` | an animated drawing with short steps |
+   | `dots` | counts out of a total, such as 51 of 57 |
+   | `bars` | lengths to compare |
+   | `facts` | a few numbers |
+   | `split` | two lists side by side |
+   | `quote`, `care` | someone's words, or a warning |
+
+   A case without a photo needs a drawing in `templates/art/` with the same name.
+   Check every number against the original paper, list the paper under `sources`,
+   and point to it in the text with `[@its-name]`. The build stops if a name has
+   a typo or a source is never used.
 2. In `content/web.yml`, add a node with `kind: case` and `slug:` set to the new
    file's name, plus any new labs, partners or needs, and the links between them.
 3. Build. The web lays itself out again. A misspelled link stops the build with a

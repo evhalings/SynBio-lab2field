@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "_water.html" as water with context %}
+{% import "_story_bits.html" as bits with context %}
 
 {% block page_kind %}home{% endblock %}
 
@@ -124,15 +125,16 @@
   </ol>
 </section>
 
-<!-- Case studies: one full-width row each, so the list can keep growing -->
+<!-- Case studies: a full-width row for each one marked `featured: true`,
+     then a link to all of them -->
 <section class="wide cases" id="case-studies">
   <h2>{{ home.cases_title }}</h2>
-  {% for s in studies %}
+  {% for s in studies if s.featured %}
   {# `care: true` in a case's front matter adds the dark "read with care" look #}
   <article class="case-row{% if s.care %} case-row--care{% endif %}">
-    <img src="{{ base_url }}/static/img/{{ s.image }}" alt="{{ s.image_alt }}" loading="lazy">
+    {{ bits.picture(s) }}
     <div>
-      <p class="kicker">{{ s.label }}</p>
+      <p class="kicker">{{ s.problem.title }}</p>
       <h3><a href="{{ base_url }}/case-studies/{{ s.slug }}.html">{{ s.title }}</a></h3>
       <p>{{ s.summary }}</p>
     </div>
@@ -142,6 +144,7 @@
     </div>
   </article>
   {% endfor %}
+  <p class="cases-all"><a class="button button--dark" href="{{ base_url }}/case-studies/index.html">See all {{ studies | length }} case studies</a></p>
 </section>
 
 <!-- Invitation to the interest form -->

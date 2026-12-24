@@ -1,0 +1,183 @@
+order: 5
+featured: true
+title: Gene drive mosquitoes
+problem: mosquitoes
+care: true                     # dark header and cards: "read with care"
+summary: Mosquitoes engineered in Tanzania to hold back malaria parasites. Still in the lab, and the highest-stakes technology in this guide.
+lede: Imagine a gene that nearly every child inherits, instead of half. It could carry protection against malaria through a whole species. It could also be very hard to take back.
+where: Bagamoyo, Tanzania
+when: Published 2025
+who: Ifakara Health Institute and Imperial College London
+image: photo-mosquito-lab.webp
+image_alt: Mosquito rearing cages in a laboratory
+stat: 94%
+stat_caption: of offspring inherited the trait in the lab, compared with about half normally
+stage: 2
+stage_note: >-
+  Made and tested in Tanzania, inside a sealed laboratory. No gene drive
+  mosquito has ever been released, anywhere.
+
+story:
+  - kind: care
+    title: Read this one with care
+    text: |
+      A water test affects the person who uses it. A gene drive is meant to
+      spread through wild mosquitoes, across borders, to people who were never
+      asked.
+
+      The strain in this story **can't spread by itself**. Half of the machinery
+      is kept in a separate strain, on purpose.[@habtewold]
+
+  - kind: how
+    title: How a gene beats the odds
+    drawing: genedrive
+    alt: "Animation: two rows of 16 young mosquitoes. In the ordinary row 8 inherit the gene. In the gene drive row 15 do"
+    steps:
+      - "**The usual odds.** A parent passes on one of its two copies of each gene, so a new gene reaches about half the young."
+      - "**The drive.** Molecular scissors cut the ordinary copy, and the cell repairs the cut by copying the new gene across."
+      - "**The cargo.** Here the gene makes two small proteins, first found in a frog and in honeybees, that slow the malaria parasite.[@habtewold]"
+
+  - kind: chapter
+    title: Built in two shipping containers
+    text: |
+      Most gene drive work happens far from malaria. This laboratory was built
+      in Spain inside two shipping containers and installed at the Ifakara Health
+      Institute in Bagamoyo.
+
+      Tanzanian scientists engineered local mosquitoes there. Then they tested
+      them against parasites from children in three nearby villages, with the
+      parents' consent and the children's agreement.[@habtewold]
+    image: photo-tz-lab.webp
+    alt: A researcher working at a lab bench in Tanzania
+
+  - kind: bars
+    title: Fewer parasites reach the bite
+    text: A mosquito can only pass malaria on once parasites reach its salivary glands. This is the share that had them there, in two experiments.[@habtewold]
+    max: 60
+    rows:
+      - label: Ordinary, first experiment
+        value: 35
+        shown: 50 of 143
+      - label: Engineered, first experiment
+        value: 0
+        shown: 0 of 42
+        tone: ours
+      - label: Ordinary, second experiment
+        value: 55
+        shown: 57 of 104
+      - label: Engineered, second experiment
+        value: 7
+        shown: 7 of 104
+        tone: ours
+
+  - kind: timeline
+    title: Ten years of cages
+    events:
+      - date: 2016 to 2017
+        title: The first drives, and the first resistance
+        tone: setback
+        text: A drive spreads through caged malaria mosquitoes. Within generations, some evolve a version of the gene that it can't cut.[@hammond2016][@hammond2017]
+      - date: "2018"
+        title: A gene that can't easily change
+        text: Aimed at a gene mosquitoes need to become female, a new drive reaches every mosquito in the cage in 7 to 11 generations. The caged population collapses.[@kyrou]
+      - date: "2021"
+        title: Bigger cages
+        text: It works again in large cages built to be closer to real life. That is still a building, not a village.[@hammond2021]
+      - date: "2025"
+        title: Made in Tanzania
+        text: The study on this page. The team calls it the first strain of its kind developed in Africa.[@imperial]
+
+  - kind: timeline
+    title: Meanwhile, in Burkina Faso
+    events:
+      - date: 2012 to 2019
+        title: Local scientists, small steps
+        text: A Burkinabe institute works with the Target Malaria project for years. In July 2019 it releases sterile males with no gene drive in the village of Bana. They live shorter lives and travel less than wild ones.[@yao]
+      - date: 11 July 2025
+        title: Every approval in hand
+        text: The national biosafety agency authorizes the next small release, again without a gene drive. The environment agency, the ethics committee and the communities at the site have agreed too.[@targetmalaria]
+      - date: 11 August 2025
+        title: The release
+        text: One small release of male mosquitoes takes place.[@targetmalaria]
+      - date: 18 August 2025
+        title: Told to stop
+        tone: setback
+        text: Seven days later, the project is ordered to suspend its work.[@targetmalaria]
+      - date: 22 August 2025
+        title: Ended
+        tone: setback
+        text: The government closes the project. It cites public health, the environment and scientific sovereignty.[@burkina] A coalition of civil society groups had campaigned against it.[@apa]
+
+  - kind: chapter
+    title: Permission is not trust
+    text: |
+      The project had local scientists, years of meetings and signed approvals.
+      It still ended within two weeks of the release.
+
+      That doesn't prove either side right. It shows that agreement in one
+      village and one ministry isn't the same as agreement in a country.
+    number: "46"
+    caption: possible routes to harm that experts mapped for a gene drive release, to be studied before anyone decides[@connolly]
+
+  - kind: split
+    left:
+      title: What we know
+      points:
+        - The gene is inherited far more often than chance, when both strains are crossed
+        - It slows parasites taken from real patients, not only laboratory ones
+        - The engineered mosquitoes lay fewer eggs and die sooner[@habtewold]
+    right:
+      title: What nobody knows yet
+      points:
+        - How they would behave outside a sealed room
+        - Whether mosquitoes or parasites would adapt
+        - "How it would be tracked in the wild. The requirements for a field test were only published in 2026[@verma]"
+        - Who has the right to say yes for a whole region
+
+takeaways:
+  researchers: |
+    Local science is needed, and it isn't enough. Plan for public debate at the
+    national level as seriously as for the biology.
+  practitioners: |
+    Nothing here is ready to use. What matters now is who sits at the table while
+    the rules are written.
+
+sources:
+  habtewold:
+    text: "Habtewold et al. (2025). Gene-drive-capable mosquitoes suppress patient-derived malaria in Tanzania. Nature."
+    url: https://doi.org/10.1038/s41586-025-09685-6
+    note: The Tanzanian study.
+  hammond2016:
+    text: "Hammond et al. (2016). A CRISPR-Cas9 gene drive system targeting female reproduction in the malaria mosquito vector Anopheles gambiae. Nature Biotechnology."
+    url: https://doi.org/10.1038/nbt.3439
+  hammond2017:
+    text: "Hammond et al. (2017). The creation and selection of mutations resistant to a gene drive over multiple generations in the malaria mosquito. PLOS Genetics."
+    url: https://doi.org/10.1371/journal.pgen.1007039
+  kyrou:
+    text: "Kyrou et al. (2018). A CRISPR–Cas9 gene drive targeting doublesex causes complete population suppression in caged Anopheles gambiae mosquitoes. Nature Biotechnology."
+    url: https://doi.org/10.1038/nbt.4245
+  hammond2021:
+    text: "Hammond et al. (2021). Gene-drive suppression of mosquito populations in large cages as a bridge between lab and field. Nature Communications."
+    url: https://doi.org/10.1038/s41467-021-24790-6
+  imperial:
+    text: "Imperial College London (2025). On the first gene drive-compatible strain developed in Africa."
+    url: https://www.imperial.ac.uk/news/articles/natural-sciences/life-sciences/2025/imperial-led-project-brings-gene-drive-mosquitoes-closer-to-reality-in-africa/
+  yao:
+    text: "Yao et al. (2022). Mark-release-recapture experiment in Burkina Faso demonstrates reduced fitness and dispersal of genetically-modified sterile malaria mosquitoes. Nature Communications."
+    url: https://doi.org/10.1038/s41467-022-28419-0
+  targetmalaria:
+    text: "Target Malaria (2025). Target Malaria activities suspended in Burkina Faso."
+    url: https://targetmalaria.org/target-malaria-activities-suspended-in-burkina-faso/
+    note: The project's own account.
+  burkina:
+    text: "Burkina 24 (2025). On the government's decision, in French."
+    url: https://burkina24.com/?p=413901
+  apa:
+    text: "APA News (2025). Burkina Faso ends flagship malaria project."
+    url: https://apanews.net/burkina-faso-ends-flagship-malaria-project/
+  connolly:
+    text: "Connolly et al. (2021). Systematic identification of plausible pathways to potential harm via problem formulation for investigational releases of a population suppression gene drive. Malaria Journal."
+    url: https://doi.org/10.1186/s12936-021-03674-6
+  verma:
+    text: "Verma et al. (2026). A target product profile for a rapid diagnostic test to monitor mosquito gene drive presence and frequency. Malaria Journal."
+    url: https://doi.org/10.1186/s12936-026-06065-x

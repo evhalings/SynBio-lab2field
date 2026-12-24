@@ -1,0 +1,26 @@
+# How the case studies are sorted, on the case study page and at the top of
+# each story. stories.py reads this file.
+
+# ---- The problems. Each case names one of these ids as its `problem`. ----
+problems:
+  - id: water
+    title: Safe water
+    text: Water can hold too much fluoride or arsenic and still look, smell and taste fine. People need a way to see it.
+  - id: diagnosis
+    title: Finding infections
+    text: Standard tests need a laboratory. Outbreaks often start a long way from one.
+  - id: mosquitoes
+    title: Mosquitoes that spread disease
+    text: Two ways to change the mosquito itself. One is built to spread through a wild population, the other to disappear from it.
+  - id: medicines
+    title: Making medicines and vaccines
+    text: Who makes a medicine, and where, decides who gets it. In both stories the science was the easier part.
+
+# ---- How far from the lab? The five stops on the river at the top of a story ----
+# A case's `stage` is a number from 1 to 5. The rating is our own reading.
+stages:
+  - Works in a lab
+  - Made or tested in the region
+  - Tried in the field
+  - Approved and used
+  - Routine

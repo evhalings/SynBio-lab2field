@@ -1,0 +1,15 @@
+{# Males carrying the gene: all of them, then half as many each generation #}
+{% set stops = [(8, "Sons", "all"), (4, "Grandsons", "1 in 2"), (2, "Third", "1 in 4"), (1, "Fourth", "1 in 8")] %}
+{% for count, name, share in stops %}
+{% set left = 80 + loop.index0 * 147 %}
+{% set wait = loop.index0 * 0.8 %}
+{% for i in range(8) %}
+{% set x = left - 28 + (i % 2) * 56 %}
+{% set y = 268 - (i // 2) * 66 %}
+<g transform="translate({{ x }} {{ y }})"><use href="#mosquito" class="bug-body{% if i < count %} bug-body--has a-tint{% endif %}" style="--from: var(--bug-plain); --d: {{ wait }}s"/></g>
+{% endfor %}
+<text class="label" x="{{ left }}" y="328">{{ name }}</text>
+<text class="note a-fade" style="--d: {{ wait }}s" x="{{ left }}" y="357">{{ share }}</text>
+{% endfor %}
+<text class="note" x="300" y="18">Males that carry the gene, generation by generation</text>
+<defs>{% include "drawings/_mosquito.svg" %}</defs>

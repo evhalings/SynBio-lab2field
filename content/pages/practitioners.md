@@ -1,7 +1,7 @@
 ---
 title: What can synthetic biology actually do for you?
 kicker: For global development practitioners
-lede: Synthetic biology is a set of tools for engineering biology to solve practical problems — not just a lab science. Each case below shows what the technology does, what it takes to deploy it, and what a good research partnership looked like from the community side.
+lede: Synthetic biology is a set of tools for engineering biology to solve practical problems — not just a lab science. Each story below shows what the technology does, how far it has come, and what to ask before you say yes.
 show_cases: true
 ---
 ## How to connect with researchers
@@ -15,4 +15,4 @@ Academic synthetic biology labs are often genuinely looking for real-world probl
 - Willingness to co-design from the start, with local staff or scientists as genuine partners — not just field-test hosts
 - Realistic timelines — meaningful field-ready technology takes years, not months
 
-For a look at why partnership design matters as much as the science, read [Case 3]({{ base_url }}/case-studies/gene-drive.html).
+For a look at why partnership design matters as much as the science, read the [gene drive story]({{ base_url }}/case-studies/gene-drive.html).

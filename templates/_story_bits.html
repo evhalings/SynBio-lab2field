@@ -1,0 +1,32 @@
+{# Small macros (functions that return HTML) shared by the case study pages,
+   the case cards and the homepage. #}
+
+{# The picture of a case: a photo if there is one, otherwise a drawing from
+   templates/art/. Drawings are pasted into the page, not linked as image
+   files, so that they can use the palette's colors. #}
+{% macro picture(study) %}
+{% if study.image %}
+<img src="{{ base_url }}/static/img/{{ study.image }}" alt="{{ study.image_alt }}" loading="lazy">
+{% else %}
+<svg class="art" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{{ study.image_alt }}">
+  {% include "art/" ~ study.slug ~ ".svg" %}
+</svg>
+{% endif %}
+{% endmacro %}
+
+{# How far a case has come: five stops, filled up to the one it has reached.
+   The small version, on cards, names only the stop it is at. #}
+{% macro stage(study, small=false) %}
+<div class="stage{% if small %} stage--small{% endif %}"{% if not small %} data-reveal{% endif %} style="--reached: {{ study.stage }}">
+  {% if small %}
+  <span class="stage-dots" aria-hidden="true">{% for name in stages %}<i{% if loop.index <= study.stage %} class="is-reached"{% endif %}></i>{% endfor %}</span>
+  <span>{{ stages[study.stage - 1] }}</span>
+  {% else %}
+  <ol>
+    {% for name in stages %}
+    <li class="{% if loop.index <= study.stage %}is-reached{% endif %}{% if loop.index == study.stage %} is-here{% endif %}"{% if loop.index == study.stage %} aria-current="step"{% endif %}>{{ name }}</li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</div>
+{% endmacro %}

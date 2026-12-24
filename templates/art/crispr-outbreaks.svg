@@ -1,0 +1,19 @@
+{# A hospital with solar panels, palms, and a test strip in front #}
+<rect class="art-sky" width="640" height="440"/>
+<circle class="art-sun" cx="130" cy="105" r="50"/>
+<path class="art-far" d="M0 250 Q160 190 330 235 T640 215 V440 H0 Z"/>
+<g class="art-dark">
+  <path d="M92 330 Q100 250 88 190" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+  <path d="M88 190 Q55 160 25 186 Q62 176 88 196 Q60 200 46 232 Q72 208 92 198 Q122 204 136 236 Q132 200 100 192 Q124 172 156 184 Q124 154 88 190 Z"/>
+</g>
+<rect class="art-page" x="180" y="205" width="270" height="130"/>
+<rect class="art-page" x="265" y="165" width="100" height="60"/>
+<g class="art-dark"><path d="M308 175 h14 v12 h12 v14 h-12 v12 h-14 v-12 h-12 v-14 h12 Z"/><rect x="296" y="275" width="38" height="60"/></g>
+{% for x in [200, 244, 352, 396] %}<rect class="art-river" x="{{ x }}" y="245" width="30" height="32" rx="4"/>{% endfor %}
+<g class="art-dark"><path d="M180 200 L196 168 H252 L236 200 Z M378 200 L394 168 H450 L434 200 Z"/></g>
+<path class="art-near" d="M0 325 Q200 300 400 330 T640 315 V440 H0 Z"/>
+<g transform="rotate(9 545 250)">
+  <rect class="art-page" x="500" y="95" width="88" height="290" rx="16"/>
+  <rect class="art-water" x="514" y="310" width="60" height="58" rx="9"/>
+  <g class="art-dark"><rect x="514" y="150" width="60" height="10" rx="5"/><rect x="514" y="196" width="60" height="10" rx="5"/></g>
+</g>

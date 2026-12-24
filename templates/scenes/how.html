@@ -1,0 +1,20 @@
+{# "How it works": an animated drawing from templates/drawings/ and up to four
+   short `steps`. The drawing plays once when it scrolls into view. The button
+   plays it again (static/js/site.js). #}
+{% import "_water.html" as water with context %}
+{{ water.top("band") }}
+<div class="wide how">
+  <h2>{{ scene.title | safe }}</h2>
+  <figure class="how-drawing" data-reveal>
+    <svg viewBox="0 0 600 380" role="img" aria-label="{{ scene.alt }}">
+      {% include "drawings/" ~ scene.drawing ~ ".svg" %}
+    </svg>
+    <button class="replay" type="button" hidden>Play it again</button>
+  </figure>
+  <ol class="how-steps">
+    {% for step in scene.steps %}
+    <li><span class="badge" aria-hidden="true"><span>{{ loop.index }}</span></span><div>{{ step | safe }}</div></li>
+    {% endfor %}
+  </ol>
+</div>
+{{ water.edge("page") }}
